@@ -7,7 +7,7 @@
     "guides": 1,
     "hooks": 1,
     "apiTables": 215,
-    "demos": 502,
+    "demos": 505,
     "componentTokens": 805,
     "globalTokens": 60
   },
@@ -9402,15 +9402,50 @@
                 "extra": []
               },
               {
-                "name": "precision",
-                "description": "固定显示的小数位数",
+                "name": "integer",
+                "description": "是否只允许整数。默认按整数处理，正数精度时默认允许小数",
+                "type": "boolean",
+                "defaultValue": "按精度推断",
+                "extra": []
+              },
+              {
+                "name": "decimalLength",
+                "description": "固定小数位数，支持 0 到 100",
                 "type": "number | string",
                 "defaultValue": "-",
                 "extra": []
               },
               {
+                "name": "precision",
+                "description": "已废弃，请使用 decimalLength",
+                "type": "number | string",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "allowEmpty",
+                "description": "允许提交空字符串",
+                "type": "boolean",
+                "defaultValue": "true",
+                "extra": []
+              },
+              {
+                "name": "autoFixed",
+                "description": "将手输或受控值校正到当前范围",
+                "type": "boolean",
+                "defaultValue": "true",
+                "extra": []
+              },
+              {
+                "name": "beforeChange",
+                "description": "校验用户提交的候选值",
+                "type": "(value: number | string) => boolean | Promise<boolean>",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
                 "name": "shape",
-                "description": "样式风格，可选值为 square circular",
+                "description": "可选 square、rounded、circular",
                 "type": "string",
                 "defaultValue": "rounded",
                 "extra": []
@@ -9424,16 +9459,23 @@
               },
               {
                 "name": "disabled",
-                "description": "是否禁用步进器",
+                "description": "禁用步进器",
                 "type": "boolean",
                 "defaultValue": "false",
                 "extra": []
               },
               {
                 "name": "longPress",
-                "description": "是否开启长按手势",
+                "description": "长按按钮时连续增减",
                 "type": "boolean",
                 "defaultValue": "true",
+                "extra": []
+              },
+              {
+                "name": "ariaLabel",
+                "description": "步进器的无障碍名称，同时作为输入框的默认名称",
+                "type": "string",
+                "defaultValue": "-",
                 "extra": []
               }
             ]
@@ -9457,15 +9499,29 @@
               },
               {
                 "name": "disabled",
-                "description": "是否禁用输入框",
+                "description": "禁用输入框",
                 "type": "boolean",
                 "defaultValue": "false",
                 "extra": []
               },
               {
                 "name": "cursor",
-                "description": "指定 focus 时的光标位置",
+                "description": "指定聚焦时的光标位置",
                 "type": "number",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "placeholder",
+                "description": "覆盖 Stepper 的占位提示",
+                "type": "string",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "ariaLabel",
+                "description": "输入框的无障碍名称",
+                "type": "string",
                 "defaultValue": "-",
                 "extra": []
               }
@@ -9482,10 +9538,24 @@
             ],
             "rows": [
               {
+                "name": "type",
+                "description": "按钮方向，可选 increase、decrease。省略时依次填入空余的减号和加号位置",
+                "type": "string",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
                 "name": "disabled",
-                "description": "是否禁用按钮",
+                "description": "禁用此按钮",
                 "type": "boolean",
                 "defaultValue": "false",
+                "extra": []
+              },
+              {
+                "name": "ariaLabel",
+                "description": "按钮的无障碍名称",
+                "type": "string",
+                "defaultValue": "增加或减少",
                 "extra": []
               }
             ]
@@ -9501,8 +9571,50 @@
             "rows": [
               {
                 "name": "onChange",
-                "description": "当绑定值变化时触发的事件",
-                "type": "value: string",
+                "description": "值提交或配置校正时触发。固定正数小数位时返回字符串，清空时返回空字符串，其余返回数字",
+                "type": "value: number | string",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onPlus",
+                "description": "加号或键盘增加操作成功提交时触发，每步一次",
+                "type": "-",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onMinus",
+                "description": "减号或键盘减少操作成功提交时触发，每步一次",
+                "type": "-",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onOverlimit",
+                "description": "尝试使用已达边界或被禁用的按钮时触发",
+                "type": "direction: \"increase\" | \"decrease\"",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onInput",
+                "description": "每次编辑时触发，可通过 event.detail.value 读取本次输入的原始文本",
+                "type": "event",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onFocus",
+                "description": "输入框获得焦点时触发",
+                "type": "event",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onBlur",
+                "description": "输入框失去焦点时触发",
+                "type": "event",
                 "defaultValue": "",
                 "extra": []
               }
@@ -9543,24 +9655,42 @@
         },
         {
           "id": "demo6",
-          "title": "固定小数位数",
+          "title": "小数步长与固定精度",
           "language": "tsx",
-          "code": "<Stepper precision={2} />"
+          "code": "<Stepper integer={false} step={0.1} />\n<Stepper decimalLength={2} step={0.25} />\n<Stepper integer decimalLength={2} />"
         },
         {
           "id": "demo7",
+          "title": "空值与越界输入",
+          "language": "tsx",
+          "code": "<Stepper defaultValue=\"\" placeholder=\"请输入数量\" />\n<Stepper min={1} max={10} allowEmpty={false} />\n<Stepper min={1} max={10} autoFixed={false} />"
+        },
+        {
+          "id": "demo8",
+          "title": "异步变更",
+          "language": "tsx",
+          "code": "// checkStock 由业务提供，返回 Promise<boolean>\n<Stepper beforeChange={(quantity) => checkStock(Number(quantity))} />"
+        },
+        {
+          "id": "demo9",
+          "title": "只显示加号",
+          "language": "tsx",
+          "code": "<Stepper onPlus={() => console.log(\"数量已增加\")}>\n  <Stepper.Button type=\"increase\" />\n</Stepper>"
+        },
+        {
+          "id": "demo10",
           "title": "自定义大小",
           "language": "tsx",
           "code": "<Stepper size=\"32\">\n  <Stepper.Button />\n  <Stepper.Input disabled width=\"40\" />\n  <Stepper.Button />\n</Stepper>"
         },
         {
-          "id": "demo8",
+          "id": "demo11",
           "title": "圆角风格",
           "language": "tsx",
           "code": "<Stepper shape=\"circular\" size=\"22\" />"
         }
       ],
-      "demoPage": "import { Cell, Stepper } from \"@taroify/core\"\nimport Block from \"../../../components/block\"\nimport Page from \"../../../components/page\"\nimport \"./index.scss\"\n\nexport default function StepperDemo() {\n  return (\n    <Page title=\"Stepper 步进器\" className=\"stepper-demo\">\n      <Block variant=\"card\">\n        <Cell title=\"基本用法\">\n          <Stepper />\n        </Cell>\n        <Cell title=\"步长设置\">\n          <Stepper step={2} />\n        </Cell>\n        <Cell title=\"限制输入范围\">\n          <Stepper min={5} max={8} />\n        </Cell>\n        <Cell title=\"禁用状态\">\n          <Stepper disabled />\n        </Cell>\n        <Cell title=\"禁用输入框\">\n          <Stepper>\n            <Stepper.Button />\n            <Stepper.Input disabled />\n            <Stepper.Button />\n          </Stepper>\n        </Cell>\n        <Cell title=\"固定小数位数\">\n          <Stepper precision={2} />\n        </Cell>\n        <Cell align=\"center\" title=\"自定义大小\">\n          <Stepper size=\"32\">\n            <Stepper.Button />\n            <Stepper.Input disabled width=\"40\" />\n            <Stepper.Button />\n          </Stepper>\n        </Cell>\n        <Cell title=\"圆角风格\">\n          <Stepper shape=\"circular\" size=\"22\" />\n        </Cell>\n      </Block>\n    </Page>\n  )\n}\n",
+      "demoPage": "import { Cell, Stepper } from \"@taroify/core\"\nimport * as React from \"react\"\nimport Block from \"../../../components/block\"\nimport Page from \"../../../components/page\"\nimport \"./index.scss\"\n\nexport default function StepperDemo() {\n  const [quantity, setQuantity] = React.useState<number | string>(0)\n  return (\n    <Page title=\"Stepper 步进器\" className=\"stepper-demo\">\n      <Block variant=\"card\">\n        <Cell title=\"基本用法\">\n          <Stepper />\n        </Cell>\n        <Cell title=\"步长设置\">\n          <Stepper step={2} />\n        </Cell>\n        <Cell title=\"限制输入范围\">\n          <Stepper min={5} max={8} />\n        </Cell>\n        <Cell title=\"禁用状态\">\n          <Stepper disabled />\n        </Cell>\n        <Cell title=\"禁用输入框\">\n          <Stepper>\n            <Stepper.Button />\n            <Stepper.Input disabled />\n            <Stepper.Button />\n          </Stepper>\n        </Cell>\n        <Cell title=\"小数步长\">\n          <Stepper integer={false} step={0.1} />\n        </Cell>\n        <Cell title=\"固定小数位数\">\n          <Stepper decimalLength={2} step={0.25} />\n        </Cell>\n        <Cell title={`只显示加号（数量 ${quantity}）`}>\n          <Stepper min={0} value={quantity} onChange={setQuantity}>\n            <Stepper.Button type=\"increase\" />\n          </Stepper>\n        </Cell>\n        <Cell align=\"center\" title=\"自定义大小\">\n          <Stepper size=\"32\">\n            <Stepper.Button />\n            <Stepper.Input disabled width=\"40\" />\n            <Stepper.Button />\n          </Stepper>\n        </Cell>\n        <Cell title=\"圆角风格\">\n          <Stepper shape=\"circular\" size=\"22\" />\n        </Cell>\n      </Block>\n    </Page>\n  )\n}\n",
       "tokens": [
         {
           "cssVar": "--stepper-active-background-color",
@@ -9696,7 +9826,7 @@
         }
       ],
       "docs": {
-        "zhCN": "# Stepper 步进器\n\n### 介绍\n\n步进器由增加按钮、减少按钮和输入框组成，用于在一定范围内输入、调整数字。\n\n### 引入\n\n```tsx\nimport { Stepper } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n```tsx\n<Stepper />\n```\n\n### 步长设置\n\n通过 `step` 属性设置每次点击增加或减少按钮时变化的值，默认为 `1`。\n\n```tsx\n<Stepper step={2} />\n```\n\n### 限制输入范围\n\n通过 `min` 和 `max` 属性限制输入值的范围。\n\n```tsx\n<Stepper min={5} max={8} />\n```\n\n### 禁用状态\n\n通过设置 `disabled` 属性来禁用步进器，禁用状态下无法点击按钮或修改输入框。\n\n```tsx\n<Stepper disabled />\n```\n\n### 禁用输入框\n\n通过设置 `Stepper.Input` 组件的 `disabled` 属性来禁用输入框，此时按钮仍然可以点击。\n\n```tsx\n<Stepper>\n  <Stepper.Button />\n  <Stepper.Input disabled />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 固定小数位数\n\n通过设置 `precision` 属性可以保留固定的小数位数。\n\n```tsx\n<Stepper precision={2} />\n```\n\n### 自定义大小\n\n通过 `Stepper.Input` 组件的 `width` 属性设置输入框宽度，通过 `size` 属性设置按钮大小和输入框高度。\n\n```tsx\n<Stepper size=\"32\">\n  <Stepper.Button />\n  <Stepper.Input disabled width=\"40\" />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 圆角风格\n\n将 `shape` 设置为 `circular` 来展示圆角风格的步进器。\n\n```tsx\n<Stepper shape=\"circular\" size=\"22\" />\n```\n\n## API\n\n### Stepper Props\n\n| 参数         | 说明                                    | 类型               | 默认值    |\n| ------------ | --------------------------------------- | ------------------ | --------- |\n| defaultValue | 默认输入的值                            | _number \\| string_ | -         |\n| value        | 当前输入的值                            | _number \\| string_ | -         |\n| min          | 最小值                                  | _number \\| string_ | `1`       |\n| max          | 最大值                                  | _number \\| string_ | -         |\n| step         | 步长，每次点击时改变的值                | _number \\| string_ | `1`       |\n| size         | 按钮大小以及输入框高度，默认单位为 `px` | _number \\| string_ | `28px`    |\n| precision    | 固定显示的小数位数                      | _number \\| string_ | -         |\n| shape        | 样式风格，可选值为 `square` `circular`  | _string_           | `rounded` |\n| placeholder  | 输入框占位提示文字                      | _string_           | -         |\n| disabled     | 是否禁用步进器                          | _boolean_          | `false`   |\n| longPress    | 是否开启长按手势                        | _boolean_          | `true`    |\n\n### Stepper.Input Props\n\n| 参数                     | 说明                        | 类型               | 默认值  |\n| ------------------------ | --------------------------- | ------------------ | ------- |\n| width                    | 输入框宽度，默认单位为 `px` | _number \\| string_ | `32px`  |\n| disabled                 | 是否禁用输入框              | _boolean_          | `false` |\n| cursor | 指定 focus 时的光标位置     | _number_           | -       |\n\n### Stepper.Button Props\n\n| 参数     | 说明         | 类型      | 默认值  |\n| -------- | ------------ | --------- | ------- |\n| disabled | 是否禁用按钮 | _boolean_ | `false` |\n\n### Events\n\n| 事件名   | 说明                     | 回调参数        |\n| -------- | ------------------------ | --------------- |\n| onChange | 当绑定值变化时触发的事件 | _value: string_ |\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                                                | 默认值                                        | 描述 |\n| --------------------------------------------------- | --------------------------------------------- | ---- |\n| --stepper-active-background-color                   | _#e8e8e8_                                     | -    |\n| --stepper-background-color                          | _var(--active-color)_                         | -    |\n| --stepper-input-width                               | _32px \\* $hd_                                 | -    |\n| --stepper-input-height                              | _28px \\* $hd_                                 | -    |\n| --stepper-input-margin                              | _0 2px \\* $hd_                                | -    |\n| --stepper-input-font-size                           | _var(--font-size-md)_                         | -    |\n| --stepper-input-line-height                         | _normal_                                      | -    |\n| --stepper-input-color                               | _var(--text-color)_                           | -    |\n| --stepper-input-background-color                    | _var(--stepper-background-color)_             | -    |\n| --stepper-input-disabled-color                      | _var(--gray-5)_                               | -    |\n| --stepper-input-disabled-background-color           | _var(--active-color)_                         | -    |\n| --stepper-button-icon-color                         | _var(--text-color)_                           | -    |\n| --stepper-button-disabled-color                     | _var(--gray-5)_                               | -    |\n| --stepper-button-disabled-background-color          | _var(--background-color)_                     | -    |\n| --stepper-rounded-button-border-radius              | _var(--border-radius-md)_                     | -    |\n| --stepper-rounded-decrease-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-rounded-increase-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-circular-decrease-button-color            | _var(--danger-color)_                         | -    |\n| --stepper-circular-decrease-button-background-color | _var(--white)_                                | -    |\n| --stepper-circular-decrease-button-border-color     | _var(--danger-color)_                         | -    |\n| --stepper-circular-increase-button-color            | _var(--white)_                                | -    |\n| --stepper-circular-increase-button-background-color | _var(--blue, $blue)_                          | -    |\n"
+        "zhCN": "---\ntitle: Stepper 步进器\ndescription: Taroify 步进器支持整数与小数、范围校正、长按和异步校验，可组合输入框与加减按钮。\n---\n\n# Stepper 步进器\n\n### 介绍\n\n步进器由增加按钮、减少按钮和输入框组成，用于在一定范围内输入、调整数字。\n\n### 引入\n\n```tsx\nimport { Stepper } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n```tsx\n<Stepper />\n```\n\n### 步长设置\n\n通过 `step` 属性设置每次点击增加或减少按钮时变化的值，默认为 `1`。\n\n```tsx\n<Stepper step={2} />\n```\n\n### 限制输入范围\n\n通过 `min` 和 `max` 属性限制输入值的范围。\n\n```tsx\n<Stepper min={5} max={8} />\n```\n\n### 禁用状态\n\n通过设置 `disabled` 属性来禁用步进器，禁用状态下无法点击按钮或修改输入框。\n\n```tsx\n<Stepper disabled />\n```\n\n### 禁用输入框\n\n通过设置 `Stepper.Input` 组件的 `disabled` 属性来禁用输入框，此时按钮仍然可以点击。\n\n```tsx\n<Stepper>\n  <Stepper.Button />\n  <Stepper.Input disabled />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 小数步长与固定精度\n\n默认按整数处理。设置 `integer={false}` 可以使用小数步长，设置 `decimalLength` 可以固定显示位数。正数位数会保留尾零，例如 `2.50`。显式设置 `integer` 时先取整数，再补足显示位数。\n\n```tsx\n<Stepper integer={false} step={0.1} />\n<Stepper decimalLength={2} step={0.25} />\n<Stepper integer decimalLength={2} />\n```\n\n旧属性 `precision` 已废弃，可直接换成 `decimalLength`。同时传入时以 `decimalLength` 为准，包括 `0`。\n\n### 空值与越界输入\n\n默认允许清空，输入过程中可以暂留小数点，失焦时再提交。设置 `allowEmpty={false}` 后，清空提交时会将零按当前范围校正。设置 `autoFixed={false}` 可以保留手动输入的越界值，供表单展示校验提示。加减按钮始终遵守上下限。\n\n```tsx\n<Stepper defaultValue=\"\" placeholder=\"请输入数量\" />\n<Stepper min={1} max={10} allowEmpty={false} />\n<Stepper min={1} max={10} autoFixed={false} />\n```\n\n`min`、`max` 或精度改变使当前值发生校正时，组件会触发一次 `onChange`。受控用法请通过 `onChange` 更新 `value`。例如限购量从 10 降到 5，当前数量为 8 时会收到 5。配置校正直接生效。\n\n### 异步变更\n\n按钮和输入框失焦提交前均会调用 `beforeChange`。返回 `true` 或 Promise 解析为 `true` 时提交。返回 `false`、抛错或 Promise 拒绝时保留原值。校验期间重复操作会被忽略。受控值或数值规则变化后，旧的校验结果失效。\n\n```tsx\n// checkStock 由业务提供，返回 Promise<boolean>\n<Stepper beforeChange={(quantity) => checkStock(Number(quantity))} />\n```\n\n### 只显示加号\n\n给按钮显式设置方向可以独立使用加号或减号。原有的两个无方向按钮仍按先减后加排列。\n\n```tsx\n<Stepper onPlus={() => console.log(\"数量已增加\")}>\n  <Stepper.Button type=\"increase\" />\n</Stepper>\n```\n\n### 自定义大小\n\n通过 `Stepper.Input` 组件的 `width` 属性设置输入框宽度，通过 `size` 属性设置按钮大小和输入框高度。\n\n```tsx\n<Stepper size=\"32\">\n  <Stepper.Button />\n  <Stepper.Input disabled width=\"40\" />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 圆角风格\n\n将 `shape` 设置为 `circular` 来展示圆角风格的步进器。\n\n```tsx\n<Stepper shape=\"circular\" size=\"22\" />\n```\n\n## API\n\n### Stepper Props\n\n| 参数         | 说明                                    | 类型               | 默认值    |\n| ------------ | --------------------------------------- | ------------------ | --------- |\n| defaultValue | 默认输入的值                            | _number \\| string_ | -         |\n| value        | 当前输入的值                            | _number \\| string_ | -         |\n| min          | 最小值                                  | _number \\| string_ | `1`       |\n| max          | 最大值                                  | _number \\| string_ | -         |\n| step         | 步长，每次点击时改变的值                | _number \\| string_ | `1`       |\n| size         | 按钮大小以及输入框高度，默认单位为 `px` | _number \\| string_ | `28px`    |\n| integer | 是否只允许整数。默认按整数处理，正数精度时默认允许小数 | _boolean_ | 按精度推断 |\n| decimalLength | 固定小数位数，支持 0 到 100 | _number \\| string_ | - |\n| precision | 已废弃，请使用 decimalLength | _number \\| string_ | - |\n| allowEmpty | 允许提交空字符串 | _boolean_ | `true` |\n| autoFixed | 将手输或受控值校正到当前范围 | _boolean_ | `true` |\n| beforeChange | 校验用户提交的候选值 | _(value: number \\| string) => boolean \\| Promise&lt;boolean&gt;_ | - |\n| shape | 可选 `square`、`rounded`、`circular` | _string_ | `rounded` |\n| placeholder | 输入框占位提示文字 | _string_ | - |\n| disabled | 禁用步进器 | _boolean_ | `false` |\n| longPress | 长按按钮时连续增减 | _boolean_ | `true` |\n| ariaLabel | 步进器的无障碍名称，同时作为输入框的默认名称 | _string_ | - |\n\n### Stepper.Input Props\n\n| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |\n| width | 输入框宽度，默认单位为 px | _number \\| string_ | `32px` |\n| disabled | 禁用输入框 | _boolean_ | `false` |\n| cursor | 指定聚焦时的光标位置 | _number_ | - |\n| placeholder | 覆盖 Stepper 的占位提示 | _string_ | - |\n| ariaLabel | 输入框的无障碍名称 | _string_ | - |\n\n### Stepper.Button Props\n\n| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |\n| type | 按钮方向，可选 `increase`、`decrease`。省略时依次填入空余的减号和加号位置 | _string_ | - |\n| disabled | 禁用此按钮 | _boolean_ | `false` |\n| ariaLabel | 按钮的无障碍名称 | _string_ | 增加或减少 |\n\n### Events\n\n| 事件名 | 说明 | 回调参数 |\n| --- | --- | --- |\n| onChange | 值提交或配置校正时触发。固定正数小数位时返回字符串，清空时返回空字符串，其余返回数字 | _value: number \\| string_ |\n| onPlus | 加号或键盘增加操作成功提交时触发，每步一次 | - |\n| onMinus | 减号或键盘减少操作成功提交时触发，每步一次 | - |\n| onOverlimit | 尝试使用已达边界或被禁用的按钮时触发 | _direction: \"increase\" \\| \"decrease\"_ |\n| onInput | 每次编辑时触发，可通过 event.detail.value 读取本次输入的原始文本 | _event_ |\n| onFocus | 输入框获得焦点时触发 | _event_ |\n| onBlur | 输入框失去焦点时触发 | _event_ |\n\n`onInput`、`onFocus` 和 `onBlur` 也可直接绑定到 `Stepper.Input`。H5 上可用 Tab 聚焦可用按钮，按 Enter 或空格执行加减。输入框支持上、下方向键，读屏软件可读取其名称、当前值和范围。\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                                                | 默认值                                        | 描述 |\n| --------------------------------------------------- | --------------------------------------------- | ---- |\n| --stepper-active-background-color                   | _#e8e8e8_                                     | -    |\n| --stepper-background-color                          | _var(--active-color)_                         | -    |\n| --stepper-input-width                               | _32px \\* $hd_                                 | -    |\n| --stepper-input-height                              | _28px \\* $hd_                                 | -    |\n| --stepper-input-margin                              | _0 2px \\* $hd_                                | -    |\n| --stepper-input-font-size                           | _var(--font-size-md)_                         | -    |\n| --stepper-input-line-height                         | _normal_                                      | -    |\n| --stepper-input-color                               | _var(--text-color)_                           | -    |\n| --stepper-input-background-color                    | _var(--stepper-background-color)_             | -    |\n| --stepper-input-disabled-color                      | _var(--gray-5)_                               | -    |\n| --stepper-input-disabled-background-color           | _var(--active-color)_                         | -    |\n| --stepper-button-icon-color                         | _var(--text-color)_                           | -    |\n| --stepper-button-disabled-color                     | _var(--gray-5)_                               | -    |\n| --stepper-button-disabled-background-color          | _var(--background-color)_                     | -    |\n| --stepper-rounded-button-border-radius              | _var(--border-radius-md)_                     | -    |\n| --stepper-rounded-decrease-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-rounded-increase-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-circular-decrease-button-color            | _var(--danger-color)_                         | -    |\n| --stepper-circular-decrease-button-background-color | _var(--white)_                                | -    |\n| --stepper-circular-decrease-button-border-color     | _var(--danger-color)_                         | -    |\n| --stepper-circular-increase-button-color            | _var(--white)_                                | -    |\n| --stepper-circular-increase-button-background-color | _var(--blue, $blue)_                          | -    |\n"
       },
       "source": {
         "docs": "packages/core/src/stepper/README.md",

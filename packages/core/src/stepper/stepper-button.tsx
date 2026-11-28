@@ -1,95 +1,72 @@
-import { type ITouchEvent, View } from "@tarojs/components"
+import { type CommonEvent, type ITouchEvent, View } from "@tarojs/components"
 import type { ViewProps } from "@tarojs/components/types/View"
 import classNames from "classnames"
 import * as React from "react"
-import { useCallback, useContext, useRef } from "react"
+import { type KeyboardEvent, useEffect, useRef } from "react"
 import { prefixClassname } from "../styles"
 import { preventDefault } from "../utils/dom/event"
 import { getSizeStyle } from "../utils/format/unit"
+import { useToRef } from "../utils/state"
 import StepperContext from "./stepper.context"
 import type { StepperActionType } from "./stepper.shared"
 
 const LONG_PRESS_INTERVAL = 200
-
 const LONG_PRESS_START_TIME = 600
 
-interface StepperButtonProps extends ViewProps {
+export interface StepperButtonProps extends ViewProps {
+  type?: StepperActionType
   disabled?: boolean
-
   onClick?(event: ITouchEvent): void
 }
 
-interface InternalStepperButtonProps extends StepperButtonProps {
-  type?: StepperActionType
-}
-
-function StepperButton(props: StepperButtonProps) {
+function StepperButton({
+  className,
+  style,
+  type = "decrease",
+  disabled: disabledProp,
+  onClick,
+  onTouchStart,
+  onTouchEnd,
+  onTouchCancel,
+  ariaLabel = type === "increase" ? "增加" : "减少",
+  ...restProps
+}: StepperButtonProps) {
   const {
-    className,
-    style,
-    type = "decrease",
-    disabled: disabledProp,
-    onClick,
-    onTouchStart,
-    onTouchEnd,
-    onTouchCancel,
-    ...restProps
-  } = props as InternalStepperButtonProps
-
-  const {
-    value = 0,
-    min = 0,
-    max = 0,
+    value,
+    min,
+    max,
     size,
     disabled: disabledCtx,
     longPress,
     onStep,
-  } = useContext(StepperContext)
-
+  } = React.useContext(StepperContext)
   const disabled =
-    disabledProp ||
-    disabledCtx ||
-    (type === "decrease" && Number(value) <= min) ||
-    (type === "increase" && Number(value) >= max)
+    disabledProp || disabledCtx || (type === "decrease" ? +value <= min : +value >= max)
+  const step = useToRef(() => onStep?.(type))
+  const timer = useRef<ReturnType<typeof setTimeout>>()
+  const repeated = useRef(false)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: changing direction or turning off long press cancels the gesture.
+  useEffect(() => () => clearTimeout(timer.current), [longPress, type])
 
-  const longPressRef = useRef(false)
+  function repeat() {
+    repeated.current = true
+    if (step.current()) timer.current = setTimeout(repeat, LONG_PRESS_INTERVAL)
+  }
 
-  const longPressTimerRef = useRef<NodeJS.Timeout>()
+  function stop(event: CommonEvent) {
+    clearTimeout(timer.current)
+    if (repeated.current) preventDefault(event)
+  }
 
-  const longPressStep = useCallback(() => {
-    longPressTimerRef.current = setTimeout(() => {
-      onStep?.(type)
-      longPressStep()
-    }, LONG_PRESS_INTERVAL)
-  }, [onStep, type])
-
-  const handleTouchStart = useCallback(() => {
-    if (longPress) {
-      longPressRef.current = false
-      if (longPressTimerRef.current) {
-        clearTimeout(longPressTimerRef.current)
-      }
-      longPressTimerRef.current = setTimeout(() => {
-        longPressRef.current = true
-        onStep?.(type)
-        longPressStep()
-      }, LONG_PRESS_START_TIME)
-    }
-  }, [longPress, longPressStep, onStep, type])
-
-  const handleTouchEnd = useCallback(
-    (event) => {
-      if (longPress) {
-        if (longPressTimerRef.current) {
-          clearTimeout(longPressTimerRef.current)
-        }
-        if (longPressRef.current) {
-          preventDefault(event)
-        }
+  const keyboard = {
+    tabIndex: disabled ? -1 : 0,
+    onKeyDown(event: KeyboardEvent<HTMLElement>) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault()
+        step.current()
       }
     },
-    [longPress],
-  )
+  }
 
   return (
     <View
@@ -100,27 +77,32 @@ function StepperButton(props: StepperButtonProps) {
         },
         className,
       )}
-      style={getSizeStyle(size)}
+      style={style ?? getSizeStyle(size)}
+      role="button"
+      ariaRole="button"
+      ariaLabel={ariaLabel}
+      aria-label={ariaLabel}
+      aria-disabled={Boolean(disabled)}
+      {...keyboard}
       onClick={(event) => {
         preventDefault(event)
         onClick?.(event)
-        if (!disabled) {
-          onStep?.(type)
-        }
+        if (!repeated.current) step.current()
+        repeated.current = false
       }}
       onTouchStart={(event) => {
         onTouchStart?.(event)
-        if (!disabled) {
-          handleTouchStart()
-        }
+        clearTimeout(timer.current)
+        repeated.current = false
+        if (longPress && !disabled) timer.current = setTimeout(repeat, LONG_PRESS_START_TIME)
       }}
       onTouchEnd={(event) => {
         onTouchEnd?.(event)
-        handleTouchEnd(event)
+        stop(event)
       }}
       onTouchCancel={(event) => {
         onTouchCancel?.(event)
-        handleTouchEnd(event)
+        stop(event)
       }}
       {...restProps}
     />

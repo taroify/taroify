@@ -1,22 +1,29 @@
+import type { InputProps } from "@tarojs/components/types/Input"
 import { createContext } from "react"
 import type { StepperActionType } from "./stepper.shared"
+import type { StepperValue } from "./stepper-value"
 
-interface StepperContextValue {
-  value?: number | string
-  min?: number
-  max?: number
+export type StepperInputEvents = Pick<InputProps, "onFocus" | "onInput" | "onBlur">
+
+interface StepperContextValue extends StepperInputEvents {
+  value: StepperValue
+  min: number
+  max: number
+  integer: boolean
+  decimals: number
   size?: number | string
   disabled?: boolean
-  precision?: number
   longPress?: boolean
-
-  formatValue?(value?: number | string): number | string
-
-  onStep?(action: StepperActionType): void
-
-  onChange?(value?: number | string): void
+  placeholder?: string
+  ariaLabel?: string
+  onSubmit?(text: string): void
+  onStep?(action: StepperActionType, draft?: string): boolean
 }
 
-const StepperContext = createContext<StepperContextValue>({})
-
-export default StepperContext
+export default createContext<StepperContextValue>({
+  value: 0,
+  min: 0,
+  max: 0,
+  integer: true,
+  decimals: 0,
+})

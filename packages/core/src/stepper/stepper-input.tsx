@@ -1,111 +1,79 @@
 import { Input } from "@tarojs/components"
-import type {
-  BaseEventOrig,
-  CommonEventFunction,
-  ITouchEvent,
-} from "@tarojs/components/types/common"
 import type { InputProps } from "@tarojs/components/types/Input"
 import * as React from "react"
-import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { prefixClassname } from "../styles"
-import { preventDefault } from "../utils/dom/event"
-import { formatNumber } from "../utils/format/number"
+import { inBrowser } from "../utils/base"
 import { addUnitPx } from "../utils/format/unit"
-import StepperContext from "./stepper.context"
+import { formatInput } from "./stepper-value"
+import StepperContext, { type StepperInputEvents } from "./stepper.context"
 
-interface StepperInputProps {
+interface StepperInputProps
+  extends StepperInputEvents,
+    Pick<InputProps, "disabled" | "cursor" | "placeholder" | "ariaLabel"> {
   width?: number | string
-  disabled?: boolean
-  cursor?: number
-  onFocus?: CommonEventFunction<InputProps.inputForceEventDetail>
 }
 
 function StepperInput(props: StepperInputProps) {
-  const { width, disabled: disabledProp, cursor, onFocus } = props
-  const {
-    value: valueProp,
-    size,
-    disabled,
-    precision = 0,
-    formatValue,
-    onChange,
-  } = useContext(StepperContext)
-  const digit = precision > 0
+  const ctx = React.useContext(StepperContext)
+  const { integer, decimals, value } = ctx
+  const disabled = props.disabled || ctx.disabled
+  const [draft, setDraft] = React.useState<string>()
+  // biome-ignore lint/correctness/useExhaustiveDependencies: discard edits when the committed value or its input constraints change.
+  React.useEffect(() => setDraft(undefined), [value, integer, decimals, disabled])
+  const label = props.ariaLabel ?? ctx.ariaLabel ?? "数值"
 
-  const rootRef = useRef<HTMLElement>()
-
-  const [value, setValue] = useState<string | number>()
-
-  useEffect(() => setValue(valueProp), [valueProp])
-
-  const onTouchEnd = useCallback(
-    (event: ITouchEvent) => {
-      // fix mobile safari page scroll down issue
-      // see: https://github.com/youzan/vant/issues/7690
-      if (disabledProp) {
-        preventDefault(event)
+  const text = draft ?? String(value)
+  const currentNumber = Number(text)
+  const keyboard = {
+    onKeyDown(event: Event & { key?: string; detail?: { keyCode: number | string } }) {
+      const key = event.detail?.keyCode ?? event.key
+      if (disabled) return
+      if (key === "ArrowUp" || key === 38 || key === "ArrowDown" || key === 40) {
+        event.preventDefault()
+        setDraft(undefined)
+        ctx.onStep?.(key === "ArrowUp" || key === 38 ? "increase" : "decrease", draft)
       }
     },
-    [disabledProp],
-  )
-
-  const handleFocus = useCallback(
-    (event: BaseEventOrig<InputProps.inputForceEventDetail>) => {
-      // readonly not work in legacy mobile safari
-      if (disabledProp) {
-        rootRef.current?.blur()
-      } else {
-        onFocus?.(event)
-      }
-    },
-    [disabledProp, onFocus],
-  )
-
-  const onInput = useCallback(
-    ({ detail }: BaseEventOrig<InputProps.inputEventDetail>) => {
-      const { value: inputValue } = detail
-
-      let formatted = formatNumber(String(inputValue), digit)
-
-      // limit max decimal length
-      if (precision > 0 && formatted.includes(".")) {
-        const pair = formatted.split(".")
-        formatted = `${pair[0]}.${pair[1].slice(0, precision)}`
-      }
-
-      // prefer number type
-      const isNumeric = formatted === String(+formatted)
-      setValue(isNumeric ? +formatted : formatted)
-    },
-    [digit, precision],
-  )
-
-  const onBlur = useCallback(
-    ({ detail }: BaseEventOrig<InputProps.inputValueEventDetail>) => {
-      const { value: inputValue } = detail
-      const value = formatValue?.(inputValue)
-      setValue(value)
-      onChange?.(value)
-    },
-    [formatValue, onChange],
-  )
-
+  }
   return (
     <Input
-      ref={rootRef}
       className={prefixClassname("stepper__input")}
-      style={{
-        width: width ? addUnitPx(width) : "",
-        height: size ? addUnitPx(size) : "",
+      style={{ width: addUnitPx(props.width), height: addUnitPx(ctx.size) }}
+      disabled={disabled}
+      cursor={props.cursor}
+      type={inBrowser ? "text" : integer ? "number" : "digit"}
+      nativeProps={{
+        inputmode: integer ? "numeric" : "decimal",
+        role: "spinbutton",
+        "aria-label": label,
+        "aria-valuemin": ctx.min,
+        "aria-valuemax": ctx.max,
+        "aria-valuenow": text && Number.isFinite(currentNumber) ? currentNumber : undefined,
       }}
-      disabled={disabledProp || disabled}
-      type={digit ? "digit" : "number"}
-      cursor={cursor}
-      value={value as unknown as string}
-      onTouchEnd={onTouchEnd}
-      onFocus={handleFocus}
-      onInput={onInput}
-      onBlur={onBlur}
+      ariaLabel={label}
+      placeholder={props.placeholder ?? ctx.placeholder}
+      value={text}
+      {...keyboard}
+      onFocus={(event) => {
+        if (disabled) return
+        props.onFocus?.(event)
+        ctx.onFocus?.(event)
+      }}
+      onInput={(event) => {
+        if (disabled) return
+        const formatted = formatInput(event.detail.value, integer, decimals)
+        setDraft(formatted)
+        props.onInput?.(event)
+        ctx.onInput?.(event)
+        return formatted
+      }}
+      onBlur={(event) => {
+        if (disabled) return
+        setDraft(undefined)
+        ctx.onSubmit?.(event.detail.value)
+        props.onBlur?.(event)
+        ctx.onBlur?.(event)
+      }}
     />
   )
 }

@@ -9,174 +9,225 @@ import {
   isValidElement,
   type ReactElement,
   type ReactNode,
-  useCallback,
-  useMemo,
+  useEffect,
+  useRef,
 } from "react"
 import { prefixClassname } from "../styles"
-import { addNumber, formatNumber } from "../utils/format/number"
 import { getLogger } from "../utils/logger"
-import { useToRef } from "../utils/state"
-import StepperButton from "./stepper-button"
+import StepperButton, { type StepperButtonProps } from "./stepper-button"
 import StepperInput from "./stepper-input"
-import StepperContext from "./stepper.context"
+import { addStep, formatValue, type StepperValue } from "./stepper-value"
+import StepperContext, { type StepperInputEvents } from "./stepper.context"
 import type { StepperActionType, StepperShape } from "./stepper.shared"
 
 const { deprecated } = getLogger("Stepper")
 
-interface StepperChildren {
-  decrease?: ReactNode
-  input?: ReactNode
-  increase?: ReactNode
-}
-
-function useStepperChildren(children?: ReactNode): StepperChildren {
-  return useMemo(() => {
-    const __children__: StepperChildren = {}
-
-    Children.forEach(children, (child: ReactNode) => {
-      if (!isValidElement(child)) {
-        return
-      }
-
-      const element = child as ReactElement
-      const elementType = element.type
-
-      if (elementType === StepperButton) {
-        if (__children__.decrease === undefined) {
-          __children__.decrease = cloneElement(element, {
-            type: "decrease",
-          })
-        } else if (__children__.increase === undefined) {
-          __children__.increase = cloneElement(element, {
-            type: "increase",
-          })
-        }
-      } else if (elementType === StepperInput) {
-        __children__.input = element
-      }
-    })
-
-    if (!children) {
-      const element = <StepperButton />
-      if (__children__.decrease === undefined) {
-        __children__.decrease = cloneElement(element, { type: "decrease" })
-      }
-
-      if (__children__.input === undefined) {
-        __children__.input = <StepperInput />
-      }
-
-      if (__children__.increase === undefined) {
-        __children__.increase = cloneElement(element, { type: "increase" })
-      }
+function getChildren(children?: ReactNode) {
+  if (!children) {
+    return {
+      decrease: <StepperButton type="decrease" />,
+      input: <StepperInput />,
+      increase: <StepperButton type="increase" />,
     }
-
-    return __children__
-  }, [children])
+  }
+  const buttons: Partial<Record<StepperActionType, ReactElement<StepperButtonProps>>> = {}
+  const unnamed: ReactElement<StepperButtonProps>[] = []
+  let input: ReactElement | undefined
+  Children.forEach(children, (child) => {
+    if (!isValidElement<StepperButtonProps>(child)) return
+    if (child.type === StepperButton) {
+      if (child.props.type) buttons[child.props.type] ??= child
+      else unnamed.push(child)
+    } else if (child.type === StepperInput) {
+      input = child
+    }
+  })
+  for (const type of ["decrease", "increase"] as const) {
+    const child = !buttons[type] && unnamed.shift()
+    if (child) buttons[type] = cloneElement(child, { type })
+  }
+  return { ...buttons, input }
 }
 
-export interface StepperProps extends ViewProps {
-  defaultValue?: number | string
-  value?: number | string
-  min?: number
-  max?: number
-  step?: number
+export interface StepperProps extends ViewProps, StepperInputEvents {
+  defaultValue?: StepperValue
+  value?: StepperValue
+  min?: StepperValue
+  max?: StepperValue
+  step?: StepperValue
   size?: number | string
   disabled?: boolean
-  precision?: number
+  /** @deprecated Use decimalLength instead. */
+  precision?: StepperValue
+  decimalLength?: StepperValue
+  integer?: boolean
+  allowEmpty?: boolean
+  autoFixed?: boolean
+  placeholder?: string
   longPress?: boolean
   shape?: StepperShape
-  children?: ReactNode
-
-  onChange?(value: number | string): void
+  beforeChange?(value: StepperValue): boolean | Promise<boolean>
+  onChange?(value: StepperValue): void
+  onOverlimit?(direction: StepperActionType): void
+  onPlus?(): void
+  onMinus?(): void
 }
 
 function Stepper(props: StepperProps) {
   const {
     className,
-    defaultValue,
+    defaultValue = 0,
     value: valueProp,
-    min = 1,
-    max = Number.MAX_VALUE,
+    min: minProp = 1,
+    max: maxProp = Number.MAX_VALUE,
     step = 1,
     size,
     disabled,
-    precision = 0,
+    precision,
+    decimalLength,
+    integer: integerProp,
+    allowEmpty = true,
+    autoFixed = true,
+    placeholder,
     longPress = true,
     shape = "rounded",
-    children: childrenProp,
-    onChange: onChangeProp,
+    children,
+    beforeChange,
+    onChange,
+    onOverlimit,
+    onPlus,
+    onMinus,
+    onInput,
+    onFocus,
+    onBlur,
+    ariaLabel,
     ...restProps
   } = props
 
-  if (shape === "round") {
+  if (shape === "round")
     deprecated('Use the shape="circular" prop instead of the shape="round" prop')
+
+  const { decrease, input, increase } = React.useMemo(() => getChildren(children), [children])
+  const length = decimalLength ?? precision
+  const decimals =
+    length === undefined
+      ? Number.POSITIVE_INFINITY
+      : Math.min(100, Math.max(0, Math.trunc(Number(length)) || 0))
+  const integer = integerProp ?? (length === undefined || decimals === 0)
+  const min = Number(minProp)
+  const max = Number(maxProp)
+  const rules = React.useMemo(
+    () => ({ min, max, integer, decimals, allowEmpty, autoFixed }),
+    [min, max, integer, decimals, allowEmpty, autoFixed],
+  )
+  const { value: storedValue, setValue } = useUncontrolled({
+    value: valueProp,
+    defaultValue: formatValue(defaultValue, rules, true),
+    onChange,
+  })
+  // Both controlled and uncontrolled paths have an initial value.
+  const rawValue = storedValue as StepperValue
+  const value = formatValue(rawValue, rules)
+  const previousRules = useRef(rules)
+  useEffect(() => {
+    if (rules !== previousRules.current) {
+      const previousValue = formatValue(rawValue, previousRules.current)
+      previousRules.current = rules
+      if (value !== previousValue && value !== rawValue) setValue(value)
+    }
+  }, [rules, rawValue, value, setValue])
+
+  // A new controlled value, configuration or unmount invalidates an outstanding decision.
+  const pending = useRef<symbol>()
+  // biome-ignore lint/correctness/useExhaustiveDependencies: discard pending validation when its source or constraints change.
+  useEffect(() => {
+    return () => {
+      pending.current = undefined
+    }
+  }, [
+    rawValue,
+    rules,
+    disabled,
+    step,
+    increase?.props.disabled,
+    decrease?.props.disabled,
+    input?.props.disabled,
+  ])
+
+  function requestChange(next: StepperValue, direction?: StepperActionType) {
+    if (pending.current || next === value) return
+    const commit = () => {
+      setValue(next)
+      if (direction === "increase") onPlus?.()
+      if (direction === "decrease") onMinus?.()
+    }
+    if (!beforeChange) {
+      commit()
+      return
+    }
+    const request = Symbol()
+    pending.current = request
+    const finish = (allowed: boolean) => {
+      if (pending.current !== request) return
+      pending.current = undefined
+      if (allowed) commit()
+    }
+    let decision: boolean | Promise<boolean>
+    try {
+      decision = beforeChange(next)
+    } catch {
+      finish(false)
+      return
+    }
+    if (typeof decision === "boolean") finish(decision)
+    else decision.then(finish, () => finish(false))
   }
 
-  const { decrease, input, increase } = useStepperChildren(childrenProp)
-
-  const { value = 0, setValue } = useUncontrolled({
-    value: valueProp,
-    defaultValue,
-    onChange: onChangeProp,
-  })
-
-  const formatValue = useCallback(
-    (value: string | number) => {
-      if (value === "") {
-        return value
-      }
-      let valueCache = value
-      valueCache = formatNumber(String(valueCache), precision > 0)
-      valueCache = valueCache === "" ? 0 : +valueCache
-      valueCache = Number.isNaN(valueCache) ? +min : valueCache
-      valueCache = Math.max(Math.min(+max, valueCache), +min)
-
-      // format decimal
-      if (precision > 0) {
-        valueCache = valueCache.toFixed(+precision)
-      }
-
-      return valueCache
-    },
-    [max, min, precision],
-  )
-
-  const valueRef = useToRef(formatValue(value))
-
-  const onStep = useCallback(
-    (actionType: StepperActionType) => {
-      const diff = actionType === "decrease" ? -step : +step
-      setValue(formatValue(addNumber(valueRef.current as number, diff)))
-    },
-    [formatValue, setValue, step, valueRef],
-  )
+  function onStep(direction: StepperActionType, draft?: string) {
+    const current = Number(draft === undefined ? value : formatValue(draft, rules))
+    const plus = direction === "increase"
+    const blocked = plus
+      ? increase?.props.disabled || current >= max
+      : decrease?.props.disabled || current <= min
+    if (disabled || blocked) {
+      onOverlimit?.(direction)
+      return false
+    }
+    const next = addStep(current, plus ? +step : -step)
+    requestChange(formatValue(next, rules, true), direction)
+    return true
+  }
 
   return (
     <StepperContext.Provider
       value={{
-        value: valueRef.current,
+        value,
         min,
         max,
         size,
         disabled,
-        precision,
+        integer,
+        decimals,
         longPress,
-        formatValue,
-        onChange: setValue,
+        placeholder,
+        ariaLabel,
         onStep,
+        onSubmit: (text) => requestChange(formatValue(text, rules)),
+        onInput,
+        onFocus,
+        onBlur,
       }}
     >
       <View
         className={classNames(
           prefixClassname("stepper"),
-          {
-            [prefixClassname("stepper--square")]: shape === "square",
-            [prefixClassname("stepper--rounded")]: shape === "rounded",
-            [prefixClassname("stepper--circular")]: shape === "circular" || shape === "round",
-          },
+          prefixClassname(`stepper--${shape === "round" ? "circular" : shape}`),
           className,
         )}
+        role="group"
+        ariaRole="group"
+        aria-label={ariaLabel}
+        ariaLabel={ariaLabel}
         {...restProps}
       >
         {decrease}
