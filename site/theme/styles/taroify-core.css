@@ -907,10 +907,21 @@
   border-radius: var(--switch-node-size, 1em);
   transition: background-color var(--switch-transition-duration, var(--animation-duration-base, 0.3s));
 }
+.taroify-switch__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .taroify-switch__node {
   position: absolute;
   top: 2px;
   left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: var(--switch-node-width, var(--switch-node-size, 1em));
   height: var(--switch-node-height, var(--switch-node-size, 1em));
   font-size: inherit;

@@ -7,8 +7,8 @@
     "guides": 1,
     "hooks": 1,
     "apiTables": 215,
-    "demos": 505,
-    "componentTokens": 805,
+    "demos": 512,
+    "componentTokens": 822,
     "globalTokens": 60
   },
   "categories": [
@@ -8371,7 +8371,7 @@
               },
               {
                 "name": "readonly",
-                "description": "是否只读，只读时禁止编辑和清空",
+                "description": "是否只读，只读时禁止编辑，并阻止清空已有内容",
                 "type": "boolean",
                 "defaultValue": "false",
                 "extra": []
@@ -8591,12 +8591,18 @@
         },
         {
           "id": "demo7",
+          "title": "取消按钮文案与清空行为",
+          "language": "tsx",
+          "code": "<Search action actionText=\"取消搜索\" clearOnCancel />"
+        },
+        {
+          "id": "demo8",
           "title": "自定义按钮",
           "language": "tsx",
           "code": "function CustomSearch() {\n  const [value, setValue] = useState(\"\")\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Toast open={open} onClose={() => setOpen(false)}>\n        搜索\n      </Toast>\n      <Search\n        value={value}\n        label=\"地址\"\n        placeholder=\"请输入搜索关键词\"\n        action={<View onClick={() => setOpen(true)}>搜索</View>}\n        onChange={(e) => setValue(e.detail.value)}\n      />\n    </>\n  )\n}"
         },
         {
-          "id": "demo8",
+          "id": "demo9",
           "title": "格式化输入与关联标签",
           "language": "tsx",
           "code": "<Search\n  id=\"product-search\"\n  inputId=\"product-code\"\n  label=\"商品编号\"\n  name=\"code\"\n  autoComplete=\"off\"\n  formatter={(value) => value.trim().toUpperCase()}\n  formatTrigger=\"onBlur\"\n/>"
@@ -8720,7 +8726,7 @@
         }
       ],
       "docs": {
-        "zhCN": "# Search 搜索\n\n### 介绍\n\n用于搜索场景的输入框组件。\n\n### 引入\n\n```tsx\nimport { Search } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n`value` 用于控制搜索框中的文字，`onChange` 可以获得改变的值。\n\n```tsx\nfunction BasicSearch() {\n  const [value, setValue] = useState(\"\")\n  return (\n    <Search\n      value={value}\n      placeholder=\"请输入搜索关键词\"\n      onChange={(e) => setValue(e.detail.value)}\n    />\n  )\n}\n```\n\n### 事件监听\n\nSearch 组件提供了 `onSearch` 和 `onCancel` 事件，`onSearch` 事件在点击键盘上的搜索/回车按钮后触发，`onCancel` 事件在点击搜索框右侧取消按钮时触发。\n\n```tsx\nfunction SearchWithEvents() {\n  const [value, setValue] = useState(\"\")\n  const [open, setOpen] = useState(false)\n\n  return (\n    <>\n      <Toast open={open} onClose={() => setOpen(false)}>\n        取消\n      </Toast>\n      <Search\n        value={value}\n        placeholder=\"请输入搜索关键词\"\n        action\n        onChange={(e) => setValue(e.detail.value)}\n        onSearch={(e) => console.log(e.detail.value)}\n        onCancel={() => setOpen(true)}\n      />\n    </>\n  )\n}\n```\n\n### 搜索框内容对齐\n\n通过 `inputAlign` 属性设置搜索框内容的对齐方式，可选值为 `center`、`right`。\n\n```tsx\nfunction InputCenterSearch() {\n  const [value, setValue] = useState(\"\")\n  return (\n    <Search\n      value={value}\n      placeholder=\"请输入搜索关键词\"\n      inputAlign=\"center\"\n      onChange={(e) => setValue(e.detail.value)}\n    />\n  )\n}\n```\n\n### 禁用搜索框\n\n通过 `disabled` 属性禁用搜索框。\n\n```tsx\n<Search disabled placeholder=\"请输入搜索关键词\" />\n```\n\n### 自定义背景色\n\n通过 `className` 属性可以设置搜索框外部的背景色，通过 `shape=\"rounded\"` 属性设置搜索框的形状。\n\n```tsx\n<Search className=\"background\" shape=\"rounded\" disabled placeholder=\"请输入搜索关键词\" />\n```\n\n```scss\n.background {\n  --search-background-color: #4fc08d;\n}\n```\n\n### 自定义按钮\n\n设置 `action` 为 `true` 时，使用 `actionText` 自定义取消文案。启用 `clearOnCancel` 后，可编辑的输入框会在触发 `onCancel` 前通过 `onChange` 通知清空，受控用法需在 `onChange` 中更新 `value`。\n\n将自定义内容传给 `action` 时，由自定义内容处理点击事件。\n\n```tsx\nfunction CustomSearch() {\n  const [value, setValue] = useState(\"\")\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Toast open={open} onClose={() => setOpen(false)}>\n        搜索\n      </Toast>\n      <Search\n        value={value}\n        label=\"地址\"\n        placeholder=\"请输入搜索关键词\"\n        action={<View onClick={() => setOpen(true)}>搜索</View>}\n        onChange={(e) => setValue(e.detail.value)}\n      />\n    </>\n  )\n}\n```\n\n### 格式化输入与关联标签\n\n设置 `formatter` 转换输入内容，设置 `formatTrigger=\"onBlur\"` 可在失焦时转换。H5 上同时设置 `label` 和 `inputId`，点击标签即可聚焦内部输入框。\n\n```tsx\n<Search\n  id=\"product-search\"\n  inputId=\"product-code\"\n  label=\"商品编号\"\n  name=\"code\"\n  autoComplete=\"off\"\n  formatter={(value) => value.trim().toUpperCase()}\n  formatTrigger=\"onBlur\"\n/>\n```\n\n## API\n\n### Props\n\n| 参数                              | 说明                                                                                          | 类型                                                                                  | 默认值       |\n| --------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------ |\n| label | 搜索框内左侧标签，H5 设置 `inputId` 时关联输入框 | _ReactNode_ | - |\n| left | 搜索框外左侧内容 | _ReactNode_ | - |\n| id | 外层容器的 ID | _string_ | - |\n| inputId | 内部输入框的 ID | _string_ | - |\n| name | 原生输入框的表单字段名 | _string_ | - |\n| autoComplete | 原生输入框的自动完成设置，仅 H5 | _string_ | - |\n| shape                             | 搜索框形状，可选值为 `square` `rounded`                                                       | _string_                                                                              | -            |\n| maxlength                         | 输入的最大字符数                                                                              | _number \\| string_                                                                    | -            |\n| placeholder                       | 占位提示文字                                                                                  | _string_                                                                              | -            |\n| autoFocus                         | 自动聚焦，iOS 系统不支持该属性                                                                | _boolean_                                                                             | `false`      |\n| focus                             | 获取焦点                                                                                      | _boolean_                                                                             | `false`      |\n| disabled                          | 是否禁用输入框                                                                                | _boolean_                                                                             | `false`      |\n| readonly | 是否只读，只读时禁止编辑和清空 | _boolean_ | `false` |\n| icon                              | 输入框左侧图标                                                                                | _ReactNode_                                                                           | `<Search />` |\n| rightIcon                         | 输入框右侧图标                                                                                | _ReactNode_                                                                           | -            |\n| action                            | 是否在搜索框右侧显示取消按钮                                                                  | _boolean \\| ReactNode_                                                                | `false`      |\n| actionText | 默认取消按钮的文案，`action` 为 `true` 时生效 | _string_ | `取消` |\n| clearOnCancel | 点击默认取消按钮时是否清空可编辑的输入框 | _boolean_ | `false` |\n| inputAlign                        | 输入框内容对齐方式，可选值为 `center` `right`                                                 | _string_                                                                              | `left`       |\n| inputColor                        | 输入框内容颜色，可选值为 `primary` `info` `success` `warning` `danger`                        | _string_                                                                              | -            |\n| clearable                         | 是否启用清除图标，点击清除图标后会清空输入框                                                  | _boolean_                                                                             | `true`       |\n| clearIcon                         | 清除图标                                                                                      | _string_                                                                              | `<Clear />`  |\n| clearTrigger                      | 显示清除图标的时机，`always` 表示输入框不为空时展示，<br>`focus` 表示输入框聚焦且不为空时展示 | _string_                                                                              | `focus`      |\n| formatter | 输入内容格式化函数 | _(value: string) => string_ | - |\n| formatTrigger | 格式化时机，可选值为 `onChange`、`onBlur` | _string_ | `onChange` |\n| feedback                          | 提示文案，为空时不展示                                                                        | _string \\| [FormFeedbackProps](/components/form/#formfeedback-props) \\| ReactElement_ | -            |\n| enableNative | 使用原生键盘（仅支付宝小程序）                                                                | _boolean_                                                                             | `true`       |\n\n### Events\n\n| 事件名   | 说明                 | 回调参数                                                 |\n| -------- | -------------------- | -------------------------------------------------------- |\n| onSearch | 确定搜索时触发       | _event: BaseEventOrig<InputProps.inputValueEventDetail>_ |\n| onChange | 输入框内容变化时触发 | _event: BaseEventOrig<InputProps.inputEventDetail>_      |\n| onFocus  | 输入框获得焦点时触发 | _event: BaseEventOrig<InputProps.inputForceEventDetail>_ |\n| onBlur | 输入框失去焦点时触发 | _event: BaseEventOrig<InputProps.inputValueEventDetail>_ |\n| onClear | 点击清除按钮后触发 | _event: ITouchEvent_ |\n| onCancel | 点击取消按钮时触发 | _event: ITouchEvent_ |\n| onClickInput | 点击输入区域时触发 | _event: ITouchEvent_ |\n| onClickLeftIcon | 点击左侧图标时触发 | _event: ITouchEvent_ |\n| onClickRightIcon | 点击右侧图标时触发 | _event: ITouchEvent_ |\n\n### 实例方法\n\n通过 `ref` 调用 `focus()` 和 `blur()`。在小程序中，传入 `focus` 属性时由该属性控制焦点。\n\n```tsx\nimport { Search, type SearchInstance } from \"@taroify/core\"\nimport { useRef } from \"react\"\n\nfunction FocusableSearch() {\n  const searchRef = useRef<SearchInstance>(null)\n  return <Search ref={searchRef} onSearch={() => searchRef.current?.blur()} />\n}\n```\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                                    | 默认值                                    | 描述 |\n| --------------------------------------- | ----------------------------------------- | ---- |\n| --search-padding                        | _10px \\* $hd var(--padding-sm)_           | -    |\n| --search-background-color               | _var(--white)_                            | -    |\n| --search-content-padding-left           | _var(--padding-sm)_                       | -    |\n| --search-content-background-color       | _var(--gray-1)_                           | -    |\n| --search-content-border-radius          | _var(--border-radius-sm)_                 | -    |\n| --search-content-square-border-radius   | _0_                                       | -    |\n| --search-content-rounded-border-radius  | _var(--border-radius-max)_                | -    |\n| --search-input-height                   | _34px \\* $hd_                             | -    |\n| --search-label-padding                  | _0 5px \\* $hd_                            | -    |\n| --search-label-color                    | _var(--text-color)_                       | -    |\n| --search-label-font-size                | _var(--font-size-md)_                     | -    |\n| --search-label-line-height              | _var(--search-input-height)_              | -    |\n| --search-field-padding                  | _5px * $hd var(--padding-xs) 5px * $hd 0_ | -    |\n| --search-left-icon-color                | _var(--gray-6)_                           | -    |\n| --search-action-padding                 | _0 var(--padding-xs)_                     | -    |\n| --search-action-color                   | _var(--text-color)_                       | -    |\n| --search-action-line-height             | _var(--search-input-height)_              | -    |\n| --search-action-font-size               | _var(--font-size-md)_                     | -    |\n| --search-action-active-background-color | _var(--active-color)_                     | -    |\n"
+        "zhCN": "# Search 搜索\n\n### 介绍\n\n用于搜索场景的输入框组件。\n\n### 引入\n\n```tsx\nimport { Search } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n`value` 用于控制搜索框中的文字，`onChange` 可以获得改变的值。\n\n```tsx\nfunction BasicSearch() {\n  const [value, setValue] = useState(\"\")\n  return (\n    <Search\n      value={value}\n      placeholder=\"请输入搜索关键词\"\n      onChange={(e) => setValue(e.detail.value)}\n    />\n  )\n}\n```\n\n### 事件监听\n\nSearch 组件提供了 `onSearch` 和 `onCancel` 事件，`onSearch` 事件在点击键盘上的搜索/回车按钮后触发，`onCancel` 事件在点击搜索框右侧取消按钮时触发。\n\n```tsx\nfunction SearchWithEvents() {\n  const [value, setValue] = useState(\"\")\n  const [open, setOpen] = useState(false)\n\n  return (\n    <>\n      <Toast open={open} onClose={() => setOpen(false)}>\n        取消\n      </Toast>\n      <Search\n        value={value}\n        placeholder=\"请输入搜索关键词\"\n        action\n        onChange={(e) => setValue(e.detail.value)}\n        onSearch={(e) => console.log(e.detail.value)}\n        onCancel={() => setOpen(true)}\n      />\n    </>\n  )\n}\n```\n\n### 搜索框内容对齐\n\n通过 `inputAlign` 属性设置搜索框内容的对齐方式，可选值为 `center`、`right`。\n\n```tsx\nfunction InputCenterSearch() {\n  const [value, setValue] = useState(\"\")\n  return (\n    <Search\n      value={value}\n      placeholder=\"请输入搜索关键词\"\n      inputAlign=\"center\"\n      onChange={(e) => setValue(e.detail.value)}\n    />\n  )\n}\n```\n\n### 禁用搜索框\n\n通过 `disabled` 属性禁用搜索框。\n\n```tsx\n<Search disabled placeholder=\"请输入搜索关键词\" />\n```\n\n### 自定义背景色\n\n通过 `className` 属性可以设置搜索框外部的背景色，通过 `shape=\"rounded\"` 属性设置搜索框的形状。\n\n```tsx\n<Search className=\"background\" shape=\"rounded\" disabled placeholder=\"请输入搜索关键词\" />\n```\n\n```scss\n.background {\n  --search-background-color: #4fc08d;\n}\n```\n\n### 取消按钮文案与清空行为 <Tag tag=\"v1.1.0\" />\n\n设置 `action` 为 `true` 时，使用 `actionText` 自定义取消文案。启用 `clearOnCancel` 后，可编辑的输入框会在触发 `onCancel` 前通过 `onChange` 通知清空，受控用法需在 `onChange` 中更新 `value`。\n\n```tsx\n<Search action actionText=\"取消搜索\" clearOnCancel />\n```\n\n### 自定义按钮\n\n将自定义内容传给 `action` 时，由自定义内容处理点击事件。\n\n```tsx\nfunction CustomSearch() {\n  const [value, setValue] = useState(\"\")\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Toast open={open} onClose={() => setOpen(false)}>\n        搜索\n      </Toast>\n      <Search\n        value={value}\n        label=\"地址\"\n        placeholder=\"请输入搜索关键词\"\n        action={<View onClick={() => setOpen(true)}>搜索</View>}\n        onChange={(e) => setValue(e.detail.value)}\n      />\n    </>\n  )\n}\n```\n\n### 格式化输入与关联标签 <Tag tag=\"v1.1.0\" />\n\n设置 `formatter` 转换输入内容，设置 `formatTrigger=\"onBlur\"` 可在失焦时转换。H5 上同时设置 `label` 和 `inputId`，点击标签即可聚焦内部输入框。\n\n```tsx\n<Search\n  id=\"product-search\"\n  inputId=\"product-code\"\n  label=\"商品编号\"\n  name=\"code\"\n  autoComplete=\"off\"\n  formatter={(value) => value.trim().toUpperCase()}\n  formatTrigger=\"onBlur\"\n/>\n```\n\n## API\n\n### Props\n\n| 参数                              | 说明                                                                                          | 类型                                                                                  | 默认值       |\n| --------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------ |\n| label | 搜索框内左侧标签，H5 设置 `inputId` 时关联输入框 <Tag tag=\"v1.1.0\" /> | _ReactNode_ | - |\n| left <Tag tag=\"v1.1.0\" /> | 搜索框外左侧内容 | _ReactNode_ | - |\n| id | 外层容器的 ID | _string_ | - |\n| inputId <Tag tag=\"v1.1.0\" /> | 内部输入框的 ID | _string_ | - |\n| name <Tag tag=\"v1.1.0\" /> | 原生输入框的表单字段名 | _string_ | - |\n| autoComplete <Tag tag=\"v1.1.0\" /> | 原生输入框的自动完成设置，仅 H5 | _string_ | - |\n| shape                             | 搜索框形状，可选值为 `square` `rounded`                                                       | _string_                                                                              | -            |\n| maxlength                         | 输入的最大字符数                                                                              | _number \\| string_                                                                    | -            |\n| placeholder                       | 占位提示文字                                                                                  | _string_                                                                              | -            |\n| autoFocus                         | 自动聚焦，iOS 系统不支持该属性                                                                | _boolean_                                                                             | `false`      |\n| focus                             | 获取焦点                                                                                      | _boolean_                                                                             | `false`      |\n| disabled                          | 是否禁用输入框                                                                                | _boolean_                                                                             | `false`      |\n| readonly | 是否只读，只读时禁止编辑，并阻止清空已有内容 <Tag tag=\"v1.1.0\" /> | _boolean_ | `false` |\n| icon                              | 输入框左侧图标                                                                                | _ReactNode_                                                                           | `<Search />` |\n| rightIcon                         | 输入框右侧图标                                                                                | _ReactNode_                                                                           | -            |\n| action                            | 是否在搜索框右侧显示取消按钮                                                                  | _boolean \\| ReactNode_                                                                | `false`      |\n| actionText <Tag tag=\"v1.1.0\" /> | 默认取消按钮的文案，`action` 为 `true` 时生效 | _string_ | `取消` |\n| clearOnCancel <Tag tag=\"v1.1.0\" /> | 点击默认取消按钮时是否清空可编辑的输入框 | _boolean_ | `false` |\n| inputAlign                        | 输入框内容对齐方式，可选值为 `center` `right`                                                 | _string_                                                                              | `left`       |\n| inputColor                        | 输入框内容颜色，可选值为 `primary` `info` `success` `warning` `danger`                        | _string_                                                                              | -            |\n| clearable                         | 是否启用清除图标，点击清除图标后会清空输入框                                                  | _boolean_                                                                             | `true`       |\n| clearIcon                         | 清除图标                                                                                      | _string_                                                                              | `<Clear />`  |\n| clearTrigger                      | 显示清除图标的时机，`always` 表示输入框不为空时展示，<br />`focus` 表示输入框聚焦且不为空时展示 | _string_                                                                              | `focus`      |\n| formatter <Tag tag=\"v1.1.0\" /> | 输入内容格式化函数 | _(value: string) => string_ | - |\n| formatTrigger <Tag tag=\"v1.1.0\" /> | 格式化时机，可选值为 `onChange`、`onBlur` | _string_ | `onChange` |\n| feedback                          | 提示文案，为空时不展示                                                                        | _string \\| [FormFeedbackProps](/components/form/#formfeedback-props) \\| ReactElement_ | -            |\n| enableNative | 使用原生键盘（仅支付宝小程序）                                                                | _boolean_                                                                             | `true`       |\n\n### Events\n\n| 事件名   | 说明                 | 回调参数                                                 |\n| -------- | -------------------- | -------------------------------------------------------- |\n| onSearch | 确定搜索时触发       | `event: BaseEventOrig<InputProps.inputValueEventDetail>` |\n| onChange | 输入框内容变化时触发 | `event: BaseEventOrig<InputProps.inputEventDetail>`      |\n| onFocus  | 输入框获得焦点时触发 | `event: BaseEventOrig<InputProps.inputForceEventDetail>` |\n| onBlur | 输入框失去焦点时触发 | `event: BaseEventOrig<InputProps.inputValueEventDetail>` |\n| onClear | 点击清除按钮后触发 | _event: ITouchEvent_ |\n| onCancel | 点击取消按钮时触发 | _event: ITouchEvent_ |\n| onClickInput <Tag tag=\"v1.1.0\" /> | 点击输入区域时触发 | _event: ITouchEvent_ |\n| onClickLeftIcon <Tag tag=\"v1.1.0\" /> | 点击左侧图标时触发 | _event: ITouchEvent_ |\n| onClickRightIcon <Tag tag=\"v1.1.0\" /> | 点击右侧图标时触发 | _event: ITouchEvent_ |\n\n### 实例方法 <Tag tag=\"v1.1.0\" />\n\n通过 `ref` 调用 `focus()` 和 `blur()`。在小程序中，传入 `focus` 属性时由该属性控制焦点。\n\n```tsx\nimport { Search, type SearchInstance } from \"@taroify/core\"\nimport { useRef } from \"react\"\n\nfunction FocusableSearch() {\n  const searchRef = useRef<SearchInstance>(null)\n  return <Search ref={searchRef} onSearch={() => searchRef.current?.blur()} />\n}\n```\n\n### 类型定义 <Tag tag=\"v1.1.0\" />\n\n可从包入口导入 Search 的属性、实例、形状和主题变量类型。\n\n```tsx\nimport type { SearchProps, SearchInstance, SearchShape, SearchThemeVars } from \"@taroify/core\"\n```\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                                    | 默认值                                    | 描述 |\n| --------------------------------------- | ----------------------------------------- | ---- |\n| --search-padding                        | _10px \\* $hd var(--padding-sm)_           | -    |\n| --search-background-color               | _var(--white)_                            | -    |\n| --search-content-padding-left           | _var(--padding-sm)_                       | -    |\n| --search-content-background-color       | _var(--gray-1)_                           | -    |\n| --search-content-border-radius          | _var(--border-radius-sm)_                 | -    |\n| --search-content-square-border-radius   | _0_                                       | -    |\n| --search-content-rounded-border-radius  | _var(--border-radius-max)_                | -    |\n| --search-input-height                   | _34px \\* $hd_                             | -    |\n| --search-label-padding                  | _0 5px \\* $hd_                            | -    |\n| --search-label-color                    | _var(--text-color)_                       | -    |\n| --search-label-font-size                | _var(--font-size-md)_                     | -    |\n| --search-label-line-height              | _var(--search-input-height)_              | -    |\n| --search-field-padding                  | _5px * $hd var(--padding-xs) 5px * $hd 0_ | -    |\n| --search-left-icon-color                | _var(--gray-6)_                           | -    |\n| --search-action-padding                 | _0 var(--padding-xs)_                     | -    |\n| --search-action-color                   | _var(--text-color)_                       | -    |\n| --search-action-line-height             | _var(--search-input-height)_              | -    |\n| --search-action-font-size               | _var(--font-size-md)_                     | -    |\n| --search-action-active-background-color | _var(--active-color)_                     | -    |\n"
       },
       "source": {
         "docs": "packages/core/src/search/README.md",
@@ -9261,28 +9267,34 @@
           "id": "demo1",
           "title": "基础用法",
           "language": "tsx",
-          "code": "import { Signature } from \"@taroify/core\"\nimport { Image } from \"@tarojs/components\"\nimport { useState } from \"react\"\n\nfunction BasicSignature() {\n  const [image, setImage] = useState(\"\")\n  return (\n    <>\n      <Signature\n        showToolbar\n        onSubmit={(result) => setImage(result.image)}\n        onClear={() => setImage(\"\")}\n      />\n      {image && <Image src={image} mode=\"widthFix\" />}\n    </>\n  )\n}"
+          "code": "<Signature />"
         },
         {
           "id": "demo2",
-          "title": "自定义操作及重绘",
+          "title": "内置操作栏",
+          "language": "tsx",
+          "code": "import { Signature } from \"@taroify/core\"\nimport { Image } from \"@tarojs/components\"\nimport { useState } from \"react\"\n\nfunction BasicSignature() {\n  const [image, setImage] = useState(\"\")\n  return (\n    <>\n      <Signature\n        showToolbar\n        onSubmit={(result) => setImage(result.image)}\n        onClear={() => setImage(\"\")}\n      />\n      {image && <Image src={image} mode=\"widthFix\" />}\n    </>\n  )\n}"
+        },
+        {
+          "id": "demo3",
+          "title": "逐笔撤销与画布重绘",
           "language": "tsx",
           "code": "import { Button, Signature, type SignatureInstance } from \"@taroify/core\"\nimport { useRef } from \"react\"\n\nfunction CustomSignature() {\n  const ref = useRef<SignatureInstance>(null)\n  return (\n    <>\n      <Signature ref={ref} historySize={5} />\n      <Button onClick={() => ref.current?.undo()}>撤销上一笔</Button>\n    </>\n  )\n}"
         },
         {
-          "id": "demo3",
+          "id": "demo4",
           "title": "自定义颜色",
           "language": "tsx",
           "code": "<Signature penColor=\"#ff0000\" />"
         },
         {
-          "id": "demo4",
+          "id": "demo5",
           "title": "自定义线宽",
           "language": "tsx",
           "code": "<Signature lineWidth={6} />"
         },
         {
-          "id": "demo5",
+          "id": "demo6",
           "title": "自定义背景颜色",
           "language": "tsx",
           "code": "<Signature backgroundColor=\"#eee\" />"
@@ -9322,7 +9334,7 @@
         }
       ],
       "docs": {
-        "zhCN": "# Signature 签名\n\n### 介绍\n\n用于签名场景的组件，基于 Canvas 实现。\n\n请升级 `taroify` 到 >= `v0.1.1-alpha.2` 版本来使用该组件。\n\n### 引入\n\n```ts\nimport { Signature } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n默认只显示画布。传入 `showToolbar` 显示清空、撤销和确认按钮。点击确认后，`onSubmit` 收到签名图片和 Canvas 节点。\n\n```tsx\nimport { Signature } from \"@taroify/core\"\nimport { Image } from \"@tarojs/components\"\nimport { useState } from \"react\"\n\nfunction BasicSignature() {\n  const [image, setImage] = useState(\"\")\n  return (\n    <>\n      <Signature\n        showToolbar\n        onSubmit={(result) => setImage(result.image)}\n        onClear={() => setImage(\"\")}\n      />\n      {image && <Image src={image} mode=\"widthFix\" />}\n    </>\n  )\n}\n```\n\n### 自定义操作及重绘\n\n通过实例方法连接自己的按钮。弹层打开、横竖屏切换或容器尺寸变化后，可调用 `await ref.current?.resize()` 重新测量画布。笔迹以左上角为原点等比缩放，重绘后仍可撤销。\n\n```tsx\nimport { Button, Signature, type SignatureInstance } from \"@taroify/core\"\nimport { useRef } from \"react\"\n\nfunction CustomSignature() {\n  const ref = useRef<SignatureInstance>(null)\n  return (\n    <>\n      <Signature ref={ref} historySize={5} />\n      <Button onClick={() => ref.current?.undo()}>撤销上一笔</Button>\n    </>\n  )\n}\n```\n\n### 自定义颜色\n\n通过 `penColor` 来自定义笔触颜色。\n\n```tsx\n<Signature penColor=\"#ff0000\" />\n```\n\n### 自定义线宽\n\n通过 `lineWidth` 来自定义线条宽度。\n\n```tsx\n<Signature lineWidth={6} />\n```\n\n### 自定义背景颜色\n\n通过 `backgroundColor` 来自定义背景颜色。\n\n```tsx\n<Signature backgroundColor=\"#eee\" />\n```\n\n## API\n\n### Signature Props\n\n| 参数            | 说明               | 类型     | 默认值           |\n| --------------- | ------------------ | -------- | ---------------- |\n| type            | 导出图片类型       | _string_ | `png`            |\n| penColor        | 笔触颜色，默认黑色 | _string_ | `#000`           |\n| lineWidth       | 线条宽度           | _number_ | `3`              |\n| backgroundColor | 背景颜色           | _string_ | -                |\n| canvasId        | 画布节点 ID | _string_ | 自动生成 |\n| historySize     | 最多可撤销的笔数，超过上限的笔迹仍保留。设为 0 可关闭撤销 | _number_ | `20` |\n| showToolbar     | 显示画布下方的操作栏 | _boolean_ | `false` |\n| clearButtonText | 清空按钮文案 | _string_ | `清空` |\n| undoButtonText  | 撤销按钮文案 | _string_ | `撤销` |\n| confirmButtonText | 确认按钮文案 | _string_ | `确认` |\n| tips | 画布初始化重试失败后显示的内容 | _ReactNode_ | `当前环境不支持签名` |\n\n### Signature Events\n\n| 事件名    | 说明           | 回调参数 |\n| --------- | -------------- | -------- |\n| onStart   | 开始签名时触发 | -        |\n| onEnd     | 结束签名时触发 | -        |\n| onSigning | 绘制笔迹时触发 | _event: CanvasTouchEvent_ |\n| onSubmit | 点击确认或调用 `submit()` 时触发 | _result: SignatureResult_ |\n| onClear | 点击清空或调用 `clear()` 时触发 | - |\n\n### Signature 实例方法\n\n| 方法 | 说明 | 返回值 |\n| --- | --- | --- |\n| getImage | 同步读取当前签名 | _SignatureResult_ |\n| submit | 画布就绪后，读取当前签名并触发 `onSubmit` | _void_ |\n| clear | 清空所有笔迹与撤销记录，恢复画布背景 | _void_ |\n| undo | 撤销最近一笔，到达历史上限后再次调用会保留现有笔迹 | _void_ |\n| resize | 重新测量并重绘，容器宽高为零时保留原画布 | _Promise&lt;void&gt;_ |\n\n`SignatureResult` 包含 `image` 和 `canvas`。有笔迹时，`image` 为图片的 base64 数据 URL，签名为空时为 `\"\"`。画布尚未就绪时，`getImage()` 返回 `{ image: \"\", canvas: null }`。\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                           | 默认值                      | 描述         |\n| ------------------------------ | --------------------------- | ------------ |\n| --signature-padding            | _var(--van-padding-xs)_     | -            |\n| --signature-content-height     | _200px_                     | 画布高度     |\n| --signature-content-background | _var(--background-color-2)_ | 画布背景色   |\n| --signature-content-border     | _1px dotted #dadada_        | 画布边框样式 |\n| --signature-border-radius      | _8px_                       | 画布圆角     |\n"
+        "zhCN": "# Signature 签名\n\n### 介绍\n\n用于签名场景的组件，基于 Canvas 实现。\n\n请升级 `taroify` 到 >= `v0.1.1-alpha.2` 版本来使用该组件。\n\n### 引入\n\n```ts\nimport { Signature } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n默认只显示签名画布。\n\n```tsx\n<Signature />\n```\n\n### 内置操作栏 <Tag tag=\"v1.1.0\" />\n\n传入 `showToolbar` 显示清空、撤销和确认按钮。点击确认后，`onSubmit` 收到签名图片和 Canvas 节点。\n\n```tsx\nimport { Signature } from \"@taroify/core\"\nimport { Image } from \"@tarojs/components\"\nimport { useState } from \"react\"\n\nfunction BasicSignature() {\n  const [image, setImage] = useState(\"\")\n  return (\n    <>\n      <Signature\n        showToolbar\n        onSubmit={(result) => setImage(result.image)}\n        onClear={() => setImage(\"\")}\n      />\n      {image && <Image src={image} mode=\"widthFix\" />}\n    </>\n  )\n}\n```\n\n### 逐笔撤销与画布重绘 <Tag tag=\"v1.1.0\" />\n\n通过实例方法连接自己的按钮。弹层打开、横竖屏切换或容器尺寸变化后，可调用 `await ref.current?.resize()` 重新测量画布。笔迹以左上角为原点等比缩放，重绘后仍可撤销。\n\n```tsx\nimport { Button, Signature, type SignatureInstance } from \"@taroify/core\"\nimport { useRef } from \"react\"\n\nfunction CustomSignature() {\n  const ref = useRef<SignatureInstance>(null)\n  return (\n    <>\n      <Signature ref={ref} historySize={5} />\n      <Button onClick={() => ref.current?.undo()}>撤销上一笔</Button>\n    </>\n  )\n}\n```\n\n### 自定义颜色\n\n通过 `penColor` 来自定义笔触颜色。\n\n```tsx\n<Signature penColor=\"#ff0000\" />\n```\n\n### 自定义线宽\n\n通过 `lineWidth` 来自定义线条宽度。\n\n```tsx\n<Signature lineWidth={6} />\n```\n\n### 自定义背景颜色\n\n通过 `backgroundColor` 来自定义背景颜色。\n\n```tsx\n<Signature backgroundColor=\"#eee\" />\n```\n\n## API\n\n### Signature Props\n\n| 参数            | 说明               | 类型     | 默认值           |\n| --------------- | ------------------ | -------- | ---------------- |\n| type            | 导出图片类型       | _string_ | `png`            |\n| penColor        | 笔触颜色，默认黑色 | _string_ | `#000`           |\n| lineWidth       | 线条宽度           | _number_ | `3`              |\n| backgroundColor | 背景颜色           | _string_ | -                |\n| canvasId        | 画布节点 ID | _string_ | 自动生成 |\n| historySize <Tag tag=\"v1.1.0\" /> | 最多可撤销的笔数，超过上限的笔迹仍保留。设为 0 可关闭撤销 | _number_ | `20` |\n| showToolbar <Tag tag=\"v1.1.0\" /> | 显示画布下方的操作栏 | _boolean_ | `false` |\n| clearButtonText <Tag tag=\"v1.1.0\" /> | 清空按钮文案 | _string_ | `清空` |\n| undoButtonText <Tag tag=\"v1.1.0\" /> | 撤销按钮文案 | _string_ | `撤销` |\n| confirmButtonText <Tag tag=\"v1.1.0\" /> | 确认按钮文案 | _string_ | `确认` |\n| tips <Tag tag=\"v1.1.0\" /> | 画布初始化重试失败后显示的内容 | _ReactNode_ | `当前环境不支持签名` |\n\n### Signature Events\n\n| 事件名    | 说明           | 回调参数 |\n| --------- | -------------- | -------- |\n| onStart   | 开始签名时触发 | -        |\n| onEnd     | 结束签名时触发 | -        |\n| onSigning | 绘制笔迹时触发 | _event: CanvasTouchEvent_ <Tag tag=\"v1.1.0\" /> |\n| onSubmit <Tag tag=\"v1.1.0\" /> | 点击确认或调用 `submit()` 时触发 | _result: SignatureResult_ |\n| onClear <Tag tag=\"v1.1.0\" /> | 点击清空或调用 `clear()` 时触发 | - |\n\n### Signature 实例方法\n\n| 方法 | 说明 | 返回值 |\n| --- | --- | --- |\n| getImage | 同步读取当前签名 | _SignatureResult_ |\n| submit <Tag tag=\"v1.1.0\" /> | 画布就绪后，读取当前签名并触发 `onSubmit` | _void_ |\n| clear | 清空所有笔迹与撤销记录，恢复画布背景 | _void_ |\n| undo <Tag tag=\"v1.1.0\" /> | 撤销最近一笔，到达历史上限后再次调用会保留现有笔迹 | _void_ |\n| resize <Tag tag=\"v1.1.0\" /> | 重新测量并重绘，容器宽高为零时保留原画布 | _Promise&lt;void&gt;_ |\n\n`SignatureResult` 包含 `image` 和 `canvas`。有笔迹时，`image` 为图片的 base64 数据 URL，签名为空时为 `\"\"`。画布尚未就绪时，`getImage()` 返回 `{ image: \"\", canvas: null }`。\n\n### 类型导出 <Tag tag=\"v1.1.0\" />\n\n可从包入口导入签名组件的属性类型和导出结果类型。\n\n```tsx\nimport type { SignatureProps, SignatureResult } from \"@taroify/core\"\n```\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                           | 默认值                      | 描述         |\n| ------------------------------ | --------------------------- | ------------ |\n| --signature-padding            | _var(--van-padding-xs)_     | -            |\n| --signature-content-height     | _200px_                     | 画布高度     |\n| --signature-content-background | _var(--background-color-2)_ | 画布背景色   |\n| --signature-content-border     | _1px dotted #dadada_        | 画布边框样式 |\n| --signature-border-radius      | _8px_                       | 画布圆角     |\n"
       },
       "source": {
         "docs": "packages/core/src/signature/README.md",
@@ -9375,21 +9387,21 @@
               },
               {
                 "name": "min",
-                "description": "最小值",
+                "description": "最小值，TypeScript 支持字符串参数",
                 "type": "number | string",
                 "defaultValue": "1",
                 "extra": []
               },
               {
                 "name": "max",
-                "description": "最大值",
+                "description": "最大值，TypeScript 支持字符串参数",
                 "type": "number | string",
                 "defaultValue": "-",
                 "extra": []
               },
               {
                 "name": "step",
-                "description": "步长，每次点击时改变的值",
+                "description": "每次点击时改变的步长，TypeScript 支持字符串参数",
                 "type": "number | string",
                 "defaultValue": "1",
                 "extra": []
@@ -9571,7 +9583,7 @@
             "rows": [
               {
                 "name": "onChange",
-                "description": "值提交或配置校正时触发。固定正数小数位时返回字符串，清空时返回空字符串，其余返回数字",
+                "description": "值提交时触发，也会在配置变化导致数值校正时触发 。固定正数小数位时返回字符串，清空时返回空字符串，其余返回数字",
                 "type": "value: number | string",
                 "defaultValue": "",
                 "extra": []
@@ -9826,7 +9838,7 @@
         }
       ],
       "docs": {
-        "zhCN": "---\ntitle: Stepper 步进器\ndescription: Taroify 步进器支持整数与小数、范围校正、长按和异步校验，可组合输入框与加减按钮。\n---\n\n# Stepper 步进器\n\n### 介绍\n\n步进器由增加按钮、减少按钮和输入框组成，用于在一定范围内输入、调整数字。\n\n### 引入\n\n```tsx\nimport { Stepper } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n```tsx\n<Stepper />\n```\n\n### 步长设置\n\n通过 `step` 属性设置每次点击增加或减少按钮时变化的值，默认为 `1`。\n\n```tsx\n<Stepper step={2} />\n```\n\n### 限制输入范围\n\n通过 `min` 和 `max` 属性限制输入值的范围。\n\n```tsx\n<Stepper min={5} max={8} />\n```\n\n### 禁用状态\n\n通过设置 `disabled` 属性来禁用步进器，禁用状态下无法点击按钮或修改输入框。\n\n```tsx\n<Stepper disabled />\n```\n\n### 禁用输入框\n\n通过设置 `Stepper.Input` 组件的 `disabled` 属性来禁用输入框，此时按钮仍然可以点击。\n\n```tsx\n<Stepper>\n  <Stepper.Button />\n  <Stepper.Input disabled />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 小数步长与固定精度\n\n默认按整数处理。设置 `integer={false}` 可以使用小数步长，设置 `decimalLength` 可以固定显示位数。正数位数会保留尾零，例如 `2.50`。显式设置 `integer` 时先取整数，再补足显示位数。\n\n```tsx\n<Stepper integer={false} step={0.1} />\n<Stepper decimalLength={2} step={0.25} />\n<Stepper integer decimalLength={2} />\n```\n\n旧属性 `precision` 已废弃，可直接换成 `decimalLength`。同时传入时以 `decimalLength` 为准，包括 `0`。\n\n### 空值与越界输入\n\n默认允许清空，输入过程中可以暂留小数点，失焦时再提交。设置 `allowEmpty={false}` 后，清空提交时会将零按当前范围校正。设置 `autoFixed={false}` 可以保留手动输入的越界值，供表单展示校验提示。加减按钮始终遵守上下限。\n\n```tsx\n<Stepper defaultValue=\"\" placeholder=\"请输入数量\" />\n<Stepper min={1} max={10} allowEmpty={false} />\n<Stepper min={1} max={10} autoFixed={false} />\n```\n\n`min`、`max` 或精度改变使当前值发生校正时，组件会触发一次 `onChange`。受控用法请通过 `onChange` 更新 `value`。例如限购量从 10 降到 5，当前数量为 8 时会收到 5。配置校正直接生效。\n\n### 异步变更\n\n按钮和输入框失焦提交前均会调用 `beforeChange`。返回 `true` 或 Promise 解析为 `true` 时提交。返回 `false`、抛错或 Promise 拒绝时保留原值。校验期间重复操作会被忽略。受控值或数值规则变化后，旧的校验结果失效。\n\n```tsx\n// checkStock 由业务提供，返回 Promise<boolean>\n<Stepper beforeChange={(quantity) => checkStock(Number(quantity))} />\n```\n\n### 只显示加号\n\n给按钮显式设置方向可以独立使用加号或减号。原有的两个无方向按钮仍按先减后加排列。\n\n```tsx\n<Stepper onPlus={() => console.log(\"数量已增加\")}>\n  <Stepper.Button type=\"increase\" />\n</Stepper>\n```\n\n### 自定义大小\n\n通过 `Stepper.Input` 组件的 `width` 属性设置输入框宽度，通过 `size` 属性设置按钮大小和输入框高度。\n\n```tsx\n<Stepper size=\"32\">\n  <Stepper.Button />\n  <Stepper.Input disabled width=\"40\" />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 圆角风格\n\n将 `shape` 设置为 `circular` 来展示圆角风格的步进器。\n\n```tsx\n<Stepper shape=\"circular\" size=\"22\" />\n```\n\n## API\n\n### Stepper Props\n\n| 参数         | 说明                                    | 类型               | 默认值    |\n| ------------ | --------------------------------------- | ------------------ | --------- |\n| defaultValue | 默认输入的值                            | _number \\| string_ | -         |\n| value        | 当前输入的值                            | _number \\| string_ | -         |\n| min          | 最小值                                  | _number \\| string_ | `1`       |\n| max          | 最大值                                  | _number \\| string_ | -         |\n| step         | 步长，每次点击时改变的值                | _number \\| string_ | `1`       |\n| size         | 按钮大小以及输入框高度，默认单位为 `px` | _number \\| string_ | `28px`    |\n| integer | 是否只允许整数。默认按整数处理，正数精度时默认允许小数 | _boolean_ | 按精度推断 |\n| decimalLength | 固定小数位数，支持 0 到 100 | _number \\| string_ | - |\n| precision | 已废弃，请使用 decimalLength | _number \\| string_ | - |\n| allowEmpty | 允许提交空字符串 | _boolean_ | `true` |\n| autoFixed | 将手输或受控值校正到当前范围 | _boolean_ | `true` |\n| beforeChange | 校验用户提交的候选值 | _(value: number \\| string) => boolean \\| Promise&lt;boolean&gt;_ | - |\n| shape | 可选 `square`、`rounded`、`circular` | _string_ | `rounded` |\n| placeholder | 输入框占位提示文字 | _string_ | - |\n| disabled | 禁用步进器 | _boolean_ | `false` |\n| longPress | 长按按钮时连续增减 | _boolean_ | `true` |\n| ariaLabel | 步进器的无障碍名称，同时作为输入框的默认名称 | _string_ | - |\n\n### Stepper.Input Props\n\n| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |\n| width | 输入框宽度，默认单位为 px | _number \\| string_ | `32px` |\n| disabled | 禁用输入框 | _boolean_ | `false` |\n| cursor | 指定聚焦时的光标位置 | _number_ | - |\n| placeholder | 覆盖 Stepper 的占位提示 | _string_ | - |\n| ariaLabel | 输入框的无障碍名称 | _string_ | - |\n\n### Stepper.Button Props\n\n| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |\n| type | 按钮方向，可选 `increase`、`decrease`。省略时依次填入空余的减号和加号位置 | _string_ | - |\n| disabled | 禁用此按钮 | _boolean_ | `false` |\n| ariaLabel | 按钮的无障碍名称 | _string_ | 增加或减少 |\n\n### Events\n\n| 事件名 | 说明 | 回调参数 |\n| --- | --- | --- |\n| onChange | 值提交或配置校正时触发。固定正数小数位时返回字符串，清空时返回空字符串，其余返回数字 | _value: number \\| string_ |\n| onPlus | 加号或键盘增加操作成功提交时触发，每步一次 | - |\n| onMinus | 减号或键盘减少操作成功提交时触发，每步一次 | - |\n| onOverlimit | 尝试使用已达边界或被禁用的按钮时触发 | _direction: \"increase\" \\| \"decrease\"_ |\n| onInput | 每次编辑时触发，可通过 event.detail.value 读取本次输入的原始文本 | _event_ |\n| onFocus | 输入框获得焦点时触发 | _event_ |\n| onBlur | 输入框失去焦点时触发 | _event_ |\n\n`onInput`、`onFocus` 和 `onBlur` 也可直接绑定到 `Stepper.Input`。H5 上可用 Tab 聚焦可用按钮，按 Enter 或空格执行加减。输入框支持上、下方向键，读屏软件可读取其名称、当前值和范围。\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                                                | 默认值                                        | 描述 |\n| --------------------------------------------------- | --------------------------------------------- | ---- |\n| --stepper-active-background-color                   | _#e8e8e8_                                     | -    |\n| --stepper-background-color                          | _var(--active-color)_                         | -    |\n| --stepper-input-width                               | _32px \\* $hd_                                 | -    |\n| --stepper-input-height                              | _28px \\* $hd_                                 | -    |\n| --stepper-input-margin                              | _0 2px \\* $hd_                                | -    |\n| --stepper-input-font-size                           | _var(--font-size-md)_                         | -    |\n| --stepper-input-line-height                         | _normal_                                      | -    |\n| --stepper-input-color                               | _var(--text-color)_                           | -    |\n| --stepper-input-background-color                    | _var(--stepper-background-color)_             | -    |\n| --stepper-input-disabled-color                      | _var(--gray-5)_                               | -    |\n| --stepper-input-disabled-background-color           | _var(--active-color)_                         | -    |\n| --stepper-button-icon-color                         | _var(--text-color)_                           | -    |\n| --stepper-button-disabled-color                     | _var(--gray-5)_                               | -    |\n| --stepper-button-disabled-background-color          | _var(--background-color)_                     | -    |\n| --stepper-rounded-button-border-radius              | _var(--border-radius-md)_                     | -    |\n| --stepper-rounded-decrease-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-rounded-increase-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-circular-decrease-button-color            | _var(--danger-color)_                         | -    |\n| --stepper-circular-decrease-button-background-color | _var(--white)_                                | -    |\n| --stepper-circular-decrease-button-border-color     | _var(--danger-color)_                         | -    |\n| --stepper-circular-increase-button-color            | _var(--white)_                                | -    |\n| --stepper-circular-increase-button-background-color | _var(--blue, $blue)_                          | -    |\n"
+        "zhCN": "---\ntitle: Stepper 步进器\ndescription: Taroify 步进器支持整数与小数、范围校正、长按和异步校验，可组合输入框与加减按钮。\n---\n\n# Stepper 步进器\n\n### 介绍\n\n步进器由增加按钮、减少按钮和输入框组成，用于在一定范围内输入、调整数字。\n\n### 引入\n\n```tsx\nimport { Stepper } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n```tsx\n<Stepper />\n```\n\n### 步长设置\n\n通过 `step` 属性设置每次点击增加或减少按钮时变化的值，默认为 `1`。\n\n```tsx\n<Stepper step={2} />\n```\n\n### 限制输入范围\n\n通过 `min` 和 `max` 属性限制输入值的范围。\n\n```tsx\n<Stepper min={5} max={8} />\n```\n\n### 禁用状态\n\n通过设置 `disabled` 属性来禁用步进器，禁用状态下无法点击按钮或修改输入框。\n\n```tsx\n<Stepper disabled />\n```\n\n### 禁用输入框\n\n通过设置 `Stepper.Input` 组件的 `disabled` 属性来禁用输入框，此时按钮仍然可以点击。\n\n```tsx\n<Stepper>\n  <Stepper.Button />\n  <Stepper.Input disabled />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 小数步长与固定精度 <Tag tag=\"v1.1.0\" />\n\n默认按整数处理。设置 `integer={false}` 可以使用小数步长，设置 `decimalLength` 可以固定显示位数。正数位数会保留尾零，例如 `2.50`。显式设置 `integer` 时先取整数，再补足显示位数。\n\n```tsx\n<Stepper integer={false} step={0.1} />\n<Stepper decimalLength={2} step={0.25} />\n<Stepper integer decimalLength={2} />\n```\n\n旧属性 `precision` 已废弃，可直接换成 `decimalLength`。同时传入时以 `decimalLength` 为准，包括 `0`。\n\n### 空值与越界输入 <Tag tag=\"v1.1.0\" />\n\n默认允许清空，输入过程中可以暂留小数点，失焦时再提交。设置 `allowEmpty={false}` 后，清空提交时会将零按当前范围校正。设置 `autoFixed={false}` 可以保留手动输入的越界值，供表单展示校验提示。加减按钮始终遵守上下限。\n\n```tsx\n<Stepper defaultValue=\"\" placeholder=\"请输入数量\" />\n<Stepper min={1} max={10} allowEmpty={false} />\n<Stepper min={1} max={10} autoFixed={false} />\n```\n\n`min`、`max` 或精度改变使当前值发生校正时，组件会触发一次 `onChange`。受控用法请通过 `onChange` 更新 `value`。例如限购量从 10 降到 5，当前数量为 8 时会收到 5。配置校正直接生效。\n\n### 异步变更 <Tag tag=\"v1.1.0\" />\n\n按钮和输入框失焦提交前均会调用 `beforeChange`。返回 `true` 或 Promise 解析为 `true` 时提交。返回 `false`、抛错或 Promise 拒绝时保留原值。校验期间重复操作会被忽略。受控值或数值规则变化后，旧的校验结果失效。\n\n```tsx\n// checkStock 由业务提供，返回 Promise<boolean>\n<Stepper beforeChange={(quantity) => checkStock(Number(quantity))} />\n```\n\n### 只显示加号 <Tag tag=\"v1.1.0\" />\n\n给按钮显式设置方向可以独立使用加号或减号。原有的两个无方向按钮仍按先减后加排列。\n\n```tsx\n<Stepper onPlus={() => console.log(\"数量已增加\")}>\n  <Stepper.Button type=\"increase\" />\n</Stepper>\n```\n\n### 自定义大小\n\n通过 `Stepper.Input` 组件的 `width` 属性设置输入框宽度，通过 `size` 属性设置按钮大小和输入框高度。\n\n```tsx\n<Stepper size=\"32\">\n  <Stepper.Button />\n  <Stepper.Input disabled width=\"40\" />\n  <Stepper.Button />\n</Stepper>\n```\n\n### 圆角风格\n\n将 `shape` 设置为 `circular` 来展示圆角风格的步进器。\n\n```tsx\n<Stepper shape=\"circular\" size=\"22\" />\n```\n\n## API\n\n### Stepper Props\n\n| 参数         | 说明                                    | 类型               | 默认值    |\n| ------------ | --------------------------------------- | ------------------ | --------- |\n| defaultValue | 默认输入的值                            | _number \\| string_ | -         |\n| value        | 当前输入的值                            | _number \\| string_ | -         |\n| min | 最小值，TypeScript 支持字符串参数 <Tag tag=\"v1.1.0\" /> | _number \\| string_ | `1` |\n| max | 最大值，TypeScript 支持字符串参数 <Tag tag=\"v1.1.0\" /> | _number \\| string_ | - |\n| step | 每次点击时改变的步长，TypeScript 支持字符串参数 <Tag tag=\"v1.1.0\" /> | _number \\| string_ | `1` |\n| size         | 按钮大小以及输入框高度，默认单位为 `px` | _number \\| string_ | `28px`    |\n| integer <Tag tag=\"v1.1.0\" /> | 是否只允许整数。默认按整数处理，正数精度时默认允许小数 | _boolean_ | 按精度推断 |\n| decimalLength <Tag tag=\"v1.1.0\" /> | 固定小数位数，支持 0 到 100 | _number \\| string_ | - |\n| precision | 已废弃，请使用 `decimalLength` <Tag tag=\"v1.1.0\" /> | _number \\| string_ | - |\n| allowEmpty <Tag tag=\"v1.1.0\" /> | 允许提交空字符串 | _boolean_ | `true` |\n| autoFixed <Tag tag=\"v1.1.0\" /> | 将手输或受控值校正到当前范围 | _boolean_ | `true` |\n| beforeChange <Tag tag=\"v1.1.0\" /> | 校验用户提交的候选值 | _(value: number \\| string) => boolean \\| Promise&lt;boolean&gt;_ | - |\n| shape | 可选 `square`、`rounded`、`circular` | _string_ | `rounded` |\n| placeholder <Tag tag=\"v1.1.0\" /> | 输入框占位提示文字 | _string_ | - |\n| disabled | 禁用步进器 | _boolean_ | `false` |\n| longPress | 长按按钮时连续增减 | _boolean_ | `true` |\n| ariaLabel <Tag tag=\"v1.1.0\" /> | 步进器的无障碍名称，同时作为输入框的默认名称 | _string_ | - |\n\n### Stepper.Input Props\n\n| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |\n| width | 输入框宽度，默认单位为 px | _number \\| string_ | `32px` |\n| disabled | 禁用输入框 | _boolean_ | `false` |\n| cursor | 指定聚焦时的光标位置 | _number_ | - |\n| placeholder <Tag tag=\"v1.1.0\" /> | 覆盖 Stepper 的占位提示 | _string_ | - |\n| ariaLabel <Tag tag=\"v1.1.0\" /> | 输入框的无障碍名称 | _string_ | - |\n\n### Stepper.Button Props\n\n| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |\n| type <Tag tag=\"v1.1.0\" /> | 按钮方向，可选 `increase`、`decrease`。省略时依次填入空余的减号和加号位置 | _string_ | - |\n| disabled | 禁用此按钮 | _boolean_ | `false` |\n| ariaLabel <Tag tag=\"v1.1.0\" /> | 按钮的无障碍名称 | _string_ | 增加或减少 |\n\n### Events\n\n| 事件名 | 说明 | 回调参数 |\n| --- | --- | --- |\n| onChange | 值提交时触发，也会在配置变化导致数值校正时触发 <Tag tag=\"v1.1.0\" />。固定正数小数位时返回字符串，清空时返回空字符串，其余返回数字 | _value: number \\| string_ |\n| onPlus <Tag tag=\"v1.1.0\" /> | 加号或键盘增加操作成功提交时触发，每步一次 | - |\n| onMinus <Tag tag=\"v1.1.0\" /> | 减号或键盘减少操作成功提交时触发，每步一次 | - |\n| onOverlimit <Tag tag=\"v1.1.0\" /> | 尝试使用已达边界或被禁用的按钮时触发 | _direction: \"increase\" \\| \"decrease\"_ |\n| onInput <Tag tag=\"v1.1.0\" /> | 每次编辑时触发，可通过 event.detail.value 读取本次输入的原始文本 | _event_ |\n| onFocus <Tag tag=\"v1.1.0\" /> | 输入框获得焦点时触发 | _event_ |\n| onBlur <Tag tag=\"v1.1.0\" /> | 输入框失去焦点时触发 | _event_ |\n\n`onInput`、`onFocus` 和 `onBlur` 也可直接绑定到 `Stepper.Input`。\n\n### H5 键盘操作与无障碍 <Tag tag=\"v1.1.0\" />\n\nH5 上可用 Tab 聚焦可用按钮，按 Enter 或空格执行加减。输入框支持上、下方向键，读屏软件可读取其名称、当前值和范围。\n\n### 按钮方向类型 <Tag tag=\"v1.1.0\" />\n\n```tsx\nimport type { StepperActionType } from \"@taroify/core/stepper\"\n```\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                                                | 默认值                                        | 描述 |\n| --------------------------------------------------- | --------------------------------------------- | ---- |\n| --stepper-active-background-color                   | _#e8e8e8_                                     | -    |\n| --stepper-background-color                          | _var(--active-color)_                         | -    |\n| --stepper-input-width                               | _32px \\* $hd_                                 | -    |\n| --stepper-input-height                              | _28px \\* $hd_                                 | -    |\n| --stepper-input-margin                              | _0 2px \\* $hd_                                | -    |\n| --stepper-input-font-size                           | _var(--font-size-md)_                         | -    |\n| --stepper-input-line-height                         | _normal_                                      | -    |\n| --stepper-input-color                               | _var(--text-color)_                           | -    |\n| --stepper-input-background-color                    | _var(--stepper-background-color)_             | -    |\n| --stepper-input-disabled-color                      | _var(--gray-5)_                               | -    |\n| --stepper-input-disabled-background-color           | _var(--active-color)_                         | -    |\n| --stepper-button-icon-color                         | _var(--text-color)_                           | -    |\n| --stepper-button-disabled-color                     | _var(--gray-5)_                               | -    |\n| --stepper-button-disabled-background-color          | _var(--background-color)_                     | -    |\n| --stepper-rounded-button-border-radius              | _var(--border-radius-md)_                     | -    |\n| --stepper-rounded-decrease-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-rounded-increase-button-border-radius     | _var(--stepper-rounded-button-border-radius)_ | -    |\n| --stepper-circular-decrease-button-color            | _var(--danger-color)_                         | -    |\n| --stepper-circular-decrease-button-background-color | _var(--white)_                                | -    |\n| --stepper-circular-decrease-button-border-color     | _var(--danger-color)_                         | -    |\n| --stepper-circular-increase-button-color            | _var(--white)_                                | -    |\n| --stepper-circular-increase-button-background-color | _var(--blue, $blue)_                          | -    |\n"
       },
       "source": {
         "docs": "packages/core/src/stepper/README.md",
@@ -9865,37 +9877,93 @@
             "rows": [
               {
                 "name": "defaultChecked",
-                "description": "默认开关选中状态",
-                "type": "boolean",
-                "defaultValue": "false",
+                "description": "非受控开关的初始值，支持自定义开关值",
+                "type": "当前开关的值类型",
+                "defaultValue": "初始关闭",
                 "extra": []
               },
               {
                 "name": "checked",
-                "description": "开关选中状态",
-                "type": "boolean",
+                "description": "受控开关的当前值，支持自定义开关值",
+                "type": "当前开关的值类型",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "activeValue",
+                "description": "打开时对应的值",
+                "type": "boolean | string | number",
+                "defaultValue": "true",
+                "extra": []
+              },
+              {
+                "name": "inactiveValue",
+                "description": "关闭时对应的值",
+                "type": "boolean | string | number",
                 "defaultValue": "false",
                 "extra": []
               },
               {
                 "name": "loading",
-                "description": "是否为加载状态",
+                "description": "是否显示加载状态",
                 "type": "boolean",
                 "defaultValue": "false",
                 "extra": []
               },
               {
                 "name": "disabled",
-                "description": "是否为禁用状态",
+                "description": "是否禁用",
                 "type": "boolean",
                 "defaultValue": "false",
                 "extra": []
               },
               {
                 "name": "size",
-                "description": "开关尺寸，默认单位为px",
+                "description": "开关尺寸，默认单位为 px",
                 "type": "number | string",
                 "defaultValue": "30px",
+                "extra": []
+              },
+              {
+                "name": "activeColor",
+                "description": "打开时的背景色和加载图标颜色",
+                "type": "string",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "inactiveColor",
+                "description": "关闭时的背景色和加载图标颜色",
+                "type": "string",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "renderNode",
+                "description": "渲染滑块内容",
+                "type": "(state: SwitchRenderProps) => ReactNode",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "renderBackground",
+                "description": "渲染轨道内容",
+                "type": "(state: SwitchRenderProps) => ReactNode",
+                "defaultValue": "-",
+                "extra": []
+              },
+              {
+                "name": "ariaLabel",
+                "description": "开关的无障碍名称，H5 支持 ariaLabel 和 aria-label",
+                "type": "string",
+                "defaultValue": "H5 为「开关」",
+                "extra": []
+              },
+              {
+                "name": "aria-labelledby",
+                "description": "H5 上用作无障碍名称的元素 ID",
+                "type": "string",
+                "defaultValue": "-",
                 "extra": []
               }
             ]
@@ -9911,8 +9979,22 @@
             "rows": [
               {
                 "name": "onChange",
-                "description": "开关状态切换时触发",
-                "type": "value: boolean",
+                "description": "用户请求切换时触发，参数为目标状态对应的值",
+                "type": "默认 boolean，自定义时为两种值的联合类型",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onClick",
+                "description": "点击根节点时触发，含禁用和加载状态",
+                "type": "ITouchEvent",
+                "defaultValue": "",
+                "extra": []
+              },
+              {
+                "name": "onKeyDown",
+                "description": "H5 上按下按键时触发，调用 event.preventDefault() 可阻止本次空格切换",
+                "type": "React.KeyboardEvent<HTMLElement>",
                 "defaultValue": "",
                 "extra": []
               }
@@ -9925,7 +10007,7 @@
           "id": "demo1",
           "title": "基础用法",
           "language": "tsx",
-          "code": "<Switch />"
+          "code": "function NotificationSwitch() {\n  const [checked, setChecked] = useState(false)\n  return <Switch ariaLabel=\"消息通知\" checked={checked} onChange={setChecked} />\n}"
         },
         {
           "id": "demo2",
@@ -9947,27 +10029,160 @@
         },
         {
           "id": "demo5",
+          "title": "自定义开关值",
+          "language": "tsx",
+          "code": "function SubscriptionSwitch() {\n  const [status, setStatus] = useState<\"Y\" | \"N\">(\"N\")\n  return <Switch ariaLabel=\"订阅\" activeValue=\"Y\" inactiveValue=\"N\" checked={status} onChange={setStatus} />\n}"
+        },
+        {
+          "id": "demo6",
+          "title": "自定义开关值",
+          "language": "tsx",
+          "code": "<Form defaultValues={{ notifications: 0 }}>\n  <Field name=\"notifications\" label=\"消息通知\">\n    <Switch ariaLabel=\"消息通知\" activeValue={1} inactiveValue={0} />\n  </Field>\n</Form>"
+        },
+        {
+          "id": "demo7",
           "title": "自定义颜色",
           "language": "tsx",
           "code": "<Switch className=\"custom-color\" />"
         },
         {
-          "id": "demo6",
+          "id": "demo8",
           "title": "自定义颜色",
           "language": "scss",
           "code": ".custom-color {\n  --switch-background-color: #dcdee0;\n  --switch-checked-color: #ee0a24;\n}"
         },
         {
-          "id": "demo7",
+          "id": "demo9",
+          "title": "颜色属性",
+          "language": "tsx",
+          "code": "<Switch activeColor=\"#ee0a24\" inactiveColor=\"#dcdee0\" />"
+        },
+        {
+          "id": "demo10",
+          "title": "自定义滑块和轨道",
+          "language": "tsx",
+          "code": "<Switch\n  ariaLabel=\"提醒\"\n  renderNode={({ checked }) => <Text>{checked ? \"✓\" : \"×\"}</Text>}\n  renderBackground={({ checked }) => (\n    <Text style={{ position: \"absolute\", [checked ? \"left\" : \"right\"]: 4, top: \"25%\", fontSize: 12 }}>\n      {checked ? \"开\" : \"关\"}\n    </Text>\n  )}\n/>"
+        },
+        {
+          "id": "demo11",
+          "title": "异步控制",
+          "language": "tsx",
+          "code": "function NotificationSwitch({ save }: { save: (enabled: boolean) => Promise<void> }) {\n  const [checked, setChecked] = useState(false)\n  const [loading, setLoading] = useState(false)\n\n  async function handleChange(next: boolean) {\n    setLoading(true)\n    try {\n      await save(next)\n      setChecked(next)\n    } catch {\n      Taro.showToast({ title: \"保存失败，请重试\", icon: \"none\" })\n    } finally {\n      setLoading(false)\n    }\n  }\n\n  return <Switch ariaLabel=\"消息通知\" checked={checked} loading={loading} onChange={handleChange} />\n}"
+        },
+        {
+          "id": "demo12",
           "title": "搭配单元格使用",
           "language": "tsx",
-          "code": "<Cell align=\"center\" title=\"标题\" extra={<Switch size=\"24\" />} />"
+          "code": "<Cell align=\"center\" title=\"消息通知\" extra={<Switch ariaLabel=\"消息通知\" size=\"24\" />} />"
         }
       ],
-      "demoPage": "import { Cell, Switch } from \"@taroify/core\"\nimport * as React from \"react\"\nimport Block from \"../../../components/block\"\nimport Page from \"../../../components/page\"\nimport \"./index.scss\"\n\ninterface SwitchListProps {\n  checked?: boolean\n\n  onChange?(checked: boolean): void\n}\n\nfunction BasicSwitch({ checked, onChange }: SwitchListProps) {\n  return <Switch checked={checked} onChange={onChange} />\n}\n\nfunction DisabledSwitch({ checked }: SwitchListProps) {\n  return <Switch checked={checked} disabled />\n}\n\nfunction LoadingSwitch({ checked }: SwitchListProps) {\n  return <Switch checked={checked} loading />\n}\n\nfunction SwitchList() {\n  const [checked, setChecked] = React.useState(false)\n  return (\n    <>\n      <Block title=\"基础用法\">\n        <BasicSwitch checked={checked} onChange={setChecked} />\n      </Block>\n      <Block title=\"禁用状态\">\n        <DisabledSwitch checked={checked} />\n      </Block>\n      <Block title=\"加载状态\">\n        <LoadingSwitch checked={checked} />\n      </Block>\n    </>\n  )\n}\n\nexport default function SwitchDemo() {\n  return (\n    <Page title=\"Switch 开关\" className=\"switch-demo\">\n      <SwitchList />\n      <Block title=\"自定义大小\">\n        <Switch size=\"24\" />\n      </Block>\n      <Block title=\"自定义颜色\">\n        <Switch className=\"custom-color\" defaultChecked />\n      </Block>\n      <Block title=\"搭配单元格使用\" className=\"switch-with-cell\">\n        <Cell align=\"center\" title=\"标题\" extra={<Switch size=\"24\" />} />\n      </Block>\n    </Page>\n  )\n}\n",
-      "tokens": [],
+      "demoPage": "import { Cell, Switch } from \"@taroify/core\"\nimport { Text } from \"@tarojs/components\"\nimport Taro from \"@tarojs/taro\"\nimport * as React from \"react\"\nimport Block from \"../../../components/block\"\nimport Page from \"../../../components/page\"\nimport \"./index.scss\"\n\nfunction AsyncSwitch() {\n  const [checked, setChecked] = React.useState(false)\n  const [loading, setLoading] = React.useState(false)\n\n  async function confirmChange(next: boolean) {\n    setLoading(true)\n    try {\n      const { confirm } = await Taro.showModal({\n        title: \"消息通知\",\n        content: next ? \"开启消息通知？\" : \"关闭消息通知？\",\n      })\n      if (confirm) setChecked(next)\n    } catch {\n      Taro.showToast({ title: \"未能确认，请重试\", icon: \"none\" })\n    } finally {\n      setLoading(false)\n    }\n  }\n\n  return <Switch ariaLabel=\"消息通知\" checked={checked} loading={loading} onChange={confirmChange} />\n}\n\nexport default function SwitchDemo() {\n  const [checked, setChecked] = React.useState(false)\n  const [status, setStatus] = React.useState<\"Y\" | \"N\">(\"N\")\n\n  return (\n    <Page title=\"Switch 开关\" className=\"switch-demo\">\n      <Block title=\"基础用法\">\n        <Switch ariaLabel=\"基础开关\" checked={checked} onChange={setChecked} />\n      </Block>\n      <Block title=\"禁用状态\">\n        <Switch ariaLabel=\"禁用开关\" checked={checked} disabled />\n      </Block>\n      <Block title=\"加载状态\">\n        <Switch ariaLabel=\"加载中的开关\" checked={checked} loading />\n      </Block>\n      <Block title=\"自定义大小\">\n        <Switch ariaLabel=\"小尺寸开关\" size=\"24\" />\n      </Block>\n      <Block title=\"自定义颜色\">\n        <Switch ariaLabel=\"自定义颜色\" activeColor=\"#ee0a24\" inactiveColor=\"#dcdee0\" defaultChecked />\n      </Block>\n      <Block title=\"自定义开关值\">\n        <Switch ariaLabel=\"订阅\" activeValue=\"Y\" inactiveValue=\"N\" checked={status} onChange={setStatus} />\n        <Text className=\"switch-value\">当前值 {status}</Text>\n      </Block>\n      <Block title=\"自定义滑块和轨道\">\n        <Switch\n          ariaLabel=\"提醒\"\n          className=\"switch-with-content\"\n          renderNode={({ checked }) => <Text>{checked ? \"✓\" : \"×\"}</Text>}\n          renderBackground={({ checked }) => (\n            <Text className={checked ? \"switch-track-on\" : \"switch-track-off\"}>\n              {checked ? \"开\" : \"关\"}\n            </Text>\n          )}\n        />\n      </Block>\n      <Block title=\"异步确认\">\n        <AsyncSwitch />\n      </Block>\n      <Block title=\"搭配单元格使用\" className=\"switch-with-cell\">\n        <Cell align=\"center\" title=\"消息通知\" extra={<Switch ariaLabel=\"消息通知\" size=\"24\" />} />\n      </Block>\n    </Page>\n  )\n}\n",
+      "tokens": [
+        {
+          "cssVar": "--switch-size",
+          "themeKey": "switchSize",
+          "defaultValue": "30px * $hd",
+          "description": "基准尺寸"
+        },
+        {
+          "cssVar": "--switch-font-size",
+          "themeKey": "switchFontSize",
+          "defaultValue": "var(--switch-size)",
+          "description": "用于计算 em 尺寸"
+        },
+        {
+          "cssVar": "--switch-width",
+          "themeKey": "switchWidth",
+          "defaultValue": "calc(1.8em + 4px * $hd)",
+          "description": "轨道宽度"
+        },
+        {
+          "cssVar": "--switch-height",
+          "themeKey": "switchHeight",
+          "defaultValue": "calc(1em + 4px * $hd)",
+          "description": "轨道高度"
+        },
+        {
+          "cssVar": "--switch-border",
+          "themeKey": "switchBorder",
+          "defaultValue": "0",
+          "description": "边框"
+        },
+        {
+          "cssVar": "--switch-background-color",
+          "themeKey": "switchBackgroundColor",
+          "defaultValue": "rgba(120, 120, 128, .16)",
+          "description": "关闭时的背景色"
+        },
+        {
+          "cssVar": "--switch-transition-duration",
+          "themeKey": "switchTransitionDuration",
+          "defaultValue": "var(--animation-duration-base)",
+          "description": "切换动画时长"
+        },
+        {
+          "cssVar": "--switch-node-size",
+          "themeKey": "switchNodeSize",
+          "defaultValue": "1em",
+          "description": "滑块基准尺寸"
+        },
+        {
+          "cssVar": "--switch-node-width",
+          "themeKey": "switchNodeWidth",
+          "defaultValue": "var(--switch-node-size)",
+          "description": "滑块宽度"
+        },
+        {
+          "cssVar": "--switch-node-height",
+          "themeKey": "switchNodeHeight",
+          "defaultValue": "var(--switch-node-size)",
+          "description": "滑块高度"
+        },
+        {
+          "cssVar": "--switch-node-translate-x",
+          "themeKey": "switchNodeTranslateX",
+          "defaultValue": "calc(var(--switch-width) - var(--switch-node-size) - 4px * $hd)",
+          "description": "打开时的水平位移距离"
+        },
+        {
+          "cssVar": "--switch-node-background-color",
+          "themeKey": "switchNodeBackgroundColor",
+          "defaultValue": "var(--white)",
+          "description": "滑块背景色"
+        },
+        {
+          "cssVar": "--switch-node-box-shadow",
+          "themeKey": "switchNodeBoxShadow",
+          "defaultValue": "0 3px * $hd 1px * $hd 0 rgba(0, 0, 0, .05)",
+          "description": "滑块阴影"
+        },
+        {
+          "cssVar": "--switch-checked-color",
+          "themeKey": "switchCheckedColor",
+          "defaultValue": "var(--primary-color)",
+          "description": "打开时的主题色"
+        },
+        {
+          "cssVar": "--switch-checked-background-color",
+          "themeKey": "switchCheckedBackgroundColor",
+          "defaultValue": "var(--switch-checked-color)",
+          "description": "打开时的背景色"
+        },
+        {
+          "cssVar": "--switch-loading-color",
+          "themeKey": "switchLoadingColor",
+          "defaultValue": "var(--switch-checked-color)",
+          "description": "打开时的加载图标颜色"
+        },
+        {
+          "cssVar": "--switch-disabled-opacity",
+          "themeKey": "switchDisabledOpacity",
+          "defaultValue": "var(--disabled-opacity)",
+          "description": "禁用时的透明度"
+        }
+      ],
       "docs": {
-        "zhCN": "# Switch 开关\n\n### 介绍\n\n用于在打开和关闭状态之间进行切换。\n\n### 引入\n\n```tsx\nimport { Switch } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n通过 `checked` 绑定开关的选中状态，`true` 表示开，`false` 表示关。\n\n```tsx\n<Switch />\n```\n\n### 禁用状态\n\n通过 `disabled` 属性来禁用开关，禁用状态下开关不可点击。\n\n```tsx\n<Switch disabled />\n```\n\n### 加载状态\n\n通过 `loading` 属性设置开关为加载状态，加载状态下开关不可点击。\n\n```tsx\n<Switch loading />\n```\n\n### 自定义大小\n\n通过 `size` 属性自定义开关的大小。\n\n```tsx\n<Switch size=\"24\" />\n```\n\n### 自定义颜色\n\n通过 `css` 设置打开与关闭时的背景色。\n\n```tsx\n<Switch className=\"custom-color\" />\n```\n\n```scss\n.custom-color {\n  --switch-background-color: #dcdee0;\n  --switch-checked-color: #ee0a24;\n}\n```\n\n### 搭配单元格使用\n\n```tsx\n<Cell align=\"center\" title=\"标题\" extra={<Switch size=\"24\" />} />\n```\n\n## API\n\n### Props\n\n| 参数           | 说明                     | 类型               | 默认值    |\n| -------------- | ------------------------ | ------------------ | --------- |\n| defaultChecked | 默认开关选中状态             | _boolean_              | `false`   |\n| checked        | 开关选中状态             | _boolean_              | `false`   |\n| loading        | 是否为加载状态           | _boolean_          | `false`   |\n| disabled       | 是否为禁用状态           | _boolean_          | `false`   |\n| size           | 开关尺寸，默认单位为`px` | _number \\| string_ | `30px`    |\n\n### Events\n\n| 事件名 | 说明               | 回调参数            |\n| ------ | ------------------ | ------------------- |\n| onChange | 开关状态切换时触发 | _value: boolean_        |\n\n## 主题定制\n\n### 样式变量\n\n组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 [ConfigProvider](/components/config-provider/) 组件。\n\n| 名称                              | 默认值                                                                                                                                              | 描述  |\n|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-----|\n| switch-size                     | _30px * $hd_                                                                                                                                     | -   |\n| switch-font-size                | _var(--switch-size)_                                                                                                                             | -   |\n| switch-width                    | _2em_                                                                                                                                            | -   |\n| switch-height                   | _1em_                                                                                                                                            | -   |\n| switch-border                   | _var(--border-width-base) solid rgba(0, 0, 0, 0.1)_                                                                                              | -   |\n| switch-background-color         | _var(--white)_                                                                                                                                   | -   |\n| switch-transition-duration      | _var(--animation-duration-base)_                                                                                                                 | -   |\n| switch-node-size                | _1em_                                                                                                                                            | -   |\n| switch-node-width               | _var(--switch-node-size)_                                                                                                                        | -   |\n| switch-node-height              | _var(--switch-node-size)_                                                                                                                        | -   |\n| switch-node-translate-x         | _translateX(calc(var(--switch-width) - var(--switch-node-size)))_                                                                                | -   |\n| switch-node-background-color    | _var(--white)_                                                                                                                                   | -   |\n| switch-node-box-shadow          | _0 3px * $hd 1px * $hd 0 rgba(0, 0, 0, 0.05), <br/>0 2px * $hd 2px * $hd 0 rgba(0, 0, 0, 0.1),<br/> 0 3px * $hd 3px * $hd 0 rgba(0, 0, 0, 0.05)_ | -   |\n| switch-checked-color            | _var(var(--primary-color)_                                                                                                                       | -   |\n| switch-checked-background-color | _var(--switch-checked-color)_                                                                                                                    | -   |\n| switch-loading-color            | _var(--switch-checked-color)_                                                                                                                    | -   |\n| switch-disabled-opacity         | _var(--disabled-opacity)_                                                                                                                        | -   |\n"
+        "zhCN": "# Switch 开关\n\n### 介绍\n\n用于在打开和关闭状态之间进行切换。\n\n### 引入\n\n```tsx\nimport { Switch } from \"@taroify/core\"\n```\n\n## 代码演示\n\n### 基础用法\n\n使用 `defaultChecked` 设置非受控开关的初始值，或使用 `checked` 和 `onChange` 由父组件管理状态。\n\n```tsx\nfunction NotificationSwitch() {\n  const [checked, setChecked] = useState(false)\n  return <Switch ariaLabel=\"消息通知\" checked={checked} onChange={setChecked} />\n}\n```\n\n### 禁用状态\n\n`disabled` 会阻止状态切换。H5 上，禁用的开关会跳过 Tab 聚焦。\n\n```tsx\n<Switch disabled />\n```\n\n### 加载状态\n\n`loading` 会在滑块内显示加载图标，并阻止状态切换。\n\n```tsx\n<Switch loading />\n```\n\n### 自定义大小\n\n通过 `size` 自定义开关的大小。\n\n```tsx\n<Switch size=\"24\" />\n```\n\n### 自定义开关值 <Tag tag=\"v1.1.0\" />\n\n`activeValue` 和 `inactiveValue` 分别指定打开和关闭对应的值。组件用严格相等判断当前值是否等于 `activeValue`。请使用两个不同的值。省略其中一侧时，该侧沿用默认布尔值。\n\n```tsx\nfunction SubscriptionSwitch() {\n  const [status, setStatus] = useState<\"Y\" | \"N\">(\"N\")\n  return <Switch ariaLabel=\"订阅\" activeValue=\"Y\" inactiveValue=\"N\" checked={status} onChange={setStatus} />\n}\n```\n\n在表单中，通过 `Form` 的 `defaultValues` 初始化字段。提交时，字段保留对应值的类型，包括数值 `0`。\n\n```tsx\n<Form defaultValues={{ notifications: 0 }}>\n  <Field name=\"notifications\" label=\"消息通知\">\n    <Switch ariaLabel=\"消息通知\" activeValue={1} inactiveValue={0} />\n  </Field>\n</Form>\n```\n\n### 自定义颜色\n\n多个开关共用配色时，可以通过 CSS 变量设置主题。\n\n```tsx\n<Switch className=\"custom-color\" />\n```\n\n```scss\n.custom-color {\n  --switch-background-color: #dcdee0;\n  --switch-checked-color: #ee0a24;\n}\n```\n\n### 颜色属性 <Tag tag=\"v1.1.0\" />\n\n用 `activeColor` 和 `inactiveColor` 设置单个开关的打开和关闭颜色。加载图标跟随当前状态的颜色。\n\n```tsx\n<Switch activeColor=\"#ee0a24\" inactiveColor=\"#dcdee0\" />\n```\n\n### 自定义滑块和轨道 <Tag tag=\"v1.1.0\" />\n\n`renderNode` 和 `renderBackground` 都接收布尔状态 `checked`，受控和非受控开关均可使用。加载期间滑块显示加载图标，轨道继续显示自定义内容。\n\n```tsx\n<Switch\n  ariaLabel=\"提醒\"\n  renderNode={({ checked }) => <Text>{checked ? \"✓\" : \"×\"}</Text>}\n  renderBackground={({ checked }) => (\n    <Text style={{ position: \"absolute\", [checked ? \"left\" : \"right\"]: 4, top: \"25%\", fontSize: 12 }}>\n      {checked ? \"开\" : \"关\"}\n    </Text>\n  )}\n/>\n```\n\n### 异步控制\n\n在受控模式下，`onChange` 提供目标值。下面的示例在保存成功后更新 `checked`。请求期间显示加载状态，失败时保留原值并提示重试。\n\n```tsx\nfunction NotificationSwitch({ save }: { save: (enabled: boolean) => Promise<void> }) {\n  const [checked, setChecked] = useState(false)\n  const [loading, setLoading] = useState(false)\n\n  async function handleChange(next: boolean) {\n    setLoading(true)\n    try {\n      await save(next)\n      setChecked(next)\n    } catch {\n      Taro.showToast({ title: \"保存失败，请重试\", icon: \"none\" })\n    } finally {\n      setLoading(false)\n    }\n  }\n\n  return <Switch ariaLabel=\"消息通知\" checked={checked} loading={loading} onChange={handleChange} />\n}\n```\n\n### 搭配单元格使用\n\n```tsx\n<Cell align=\"center\" title=\"消息通知\" extra={<Switch ariaLabel=\"消息通知\" size=\"24\" />} />\n```\n\n### H5 键盘操作与无障碍 <Tag tag=\"v1.1.0\" />\n\n用 Tab 聚焦开关，按空格切换。读屏软件可读取开关名称及当前开关状态。用 `ariaLabel` 描述开关用途，也可以用 `aria-labelledby` 引用页面上已有的标题。\n\n## API\n\n### Props\n\n| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |\n| defaultChecked | 非受控开关的初始值，支持自定义开关值 <Tag tag=\"v1.1.0\" /> | 当前开关的值类型 | 初始关闭 |\n| checked | 受控开关的当前值，支持自定义开关值 <Tag tag=\"v1.1.0\" /> | 当前开关的值类型 | - |\n| activeValue <Tag tag=\"v1.1.0\" /> | 打开时对应的值 | _boolean \\| string \\| number_ | `true` |\n| inactiveValue <Tag tag=\"v1.1.0\" /> | 关闭时对应的值 | _boolean \\| string \\| number_ | `false` |\n| loading | 是否显示加载状态 | _boolean_ | `false` |\n| disabled | 是否禁用 | _boolean_ | `false` |\n| size | 开关尺寸，默认单位为 px | _number \\| string_ | `30px` |\n| activeColor <Tag tag=\"v1.1.0\" /> | 打开时的背景色和加载图标颜色 | _string_ | - |\n| inactiveColor <Tag tag=\"v1.1.0\" /> | 关闭时的背景色和加载图标颜色 | _string_ | - |\n| renderNode <Tag tag=\"v1.1.0\" /> | 渲染滑块内容 | _(state: SwitchRenderProps) => ReactNode_ | - |\n| renderBackground <Tag tag=\"v1.1.0\" /> | 渲染轨道内容 | _(state: SwitchRenderProps) => ReactNode_ | - |\n| ariaLabel | 开关的无障碍名称，H5 支持 `ariaLabel` 和 `aria-label` <Tag tag=\"v1.1.0\" /> | _string_ | H5 为「开关」 |\n| aria-labelledby <Tag tag=\"v1.1.0\" /> | H5 上用作无障碍名称的元素 ID | _string_ | - |\n\n### Events\n\n| 事件名 | 说明 | 回调参数 |\n| --- | --- | --- |\n| onChange | 用户请求切换时触发，参数为目标状态对应的值 | 默认 _boolean_，自定义时为两种值的联合类型 <Tag tag=\"v1.1.0\" /> |\n| onClick | 点击根节点时触发，含禁用和加载状态 | _ITouchEvent_ |\n| onKeyDown <Tag tag=\"v1.1.0\" /> | H5 上按下按键时触发，调用 `event.preventDefault()` 可阻止本次空格切换 | _React.KeyboardEvent&lt;HTMLElement&gt;_ |\n\n### 类型定义 <Tag tag=\"v1.1.0\" />\n\n```tsx\nimport type { SwitchProps, SwitchRenderProps, SwitchThemeVars, SwitchValue } from \"@taroify/core\"\n```\n\n## 主题定制\n\n### 样式变量\n\n组件提供下列 CSS 变量，可通过 [ConfigProvider](/components/config-provider/) 统一配置。`$hd` 是编译样式时使用的尺寸倍率。\n\n| 名称 | 默认值 | 描述 |\n| --- | --- | --- |\n| --switch-size | `30px * $hd` | 基准尺寸 |\n| --switch-font-size | `var(--switch-size)` | 用于计算 em 尺寸 |\n| --switch-width | `calc(1.8em + 4px * $hd)` | 轨道宽度 |\n| --switch-height | `calc(1em + 4px * $hd)` | 轨道高度 |\n| --switch-border | `0` | 边框 |\n| --switch-background-color | `rgba(120, 120, 128, .16)` | 关闭时的背景色 |\n| --switch-transition-duration | `var(--animation-duration-base)` | 切换动画时长 |\n| --switch-node-size | `1em` | 滑块基准尺寸 |\n| --switch-node-width | `var(--switch-node-size)` | 滑块宽度 |\n| --switch-node-height | `var(--switch-node-size)` | 滑块高度 |\n| --switch-node-translate-x | `calc(var(--switch-width) - var(--switch-node-size) - 4px * $hd)` | 打开时的水平位移距离 |\n| --switch-node-background-color | `var(--white)` | 滑块背景色 |\n| --switch-node-box-shadow | `0 3px * $hd 1px * $hd 0 rgba(0, 0, 0, .05)` | 滑块阴影 |\n| --switch-checked-color | `var(--primary-color)` | 打开时的主题色 |\n| --switch-checked-background-color | `var(--switch-checked-color)` | 打开时的背景色 |\n| --switch-loading-color | `var(--switch-checked-color)` | 打开时的加载图标颜色 |\n| --switch-disabled-opacity | `var(--disabled-opacity)` | 禁用时的透明度 |\n"
       },
       "source": {
         "docs": "packages/core/src/switch/README.md",

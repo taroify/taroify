@@ -5,13 +5,13 @@ import {
 } from "@tarojs/components"
 import type { SwitchProps as TaroSwitchProps } from "@tarojs/components/types/Switch"
 import { cloneElement, type ReactElement, type ReactNode } from "react"
-import Checkbox, { type CheckboxGroupProps, type CheckboxProps } from "../../checkbox"
+import Checkbox, { type CheckboxGroupProps } from "../../checkbox"
 import Input, { type InputProps } from "../../input"
 import Radio, { type RadioGroupProps } from "../../radio"
 import Rate, { type RateProps } from "../../rate"
 import Slider, { type SliderProps } from "../../slider"
 import Stepper, { type StepperProps } from "../../stepper"
-import Switch, { type SwitchProps } from "../../switch"
+import Switch, { type SwitchProps, type SwitchValue } from "../../switch"
 import Textarea from "../../textarea"
 import Uploader, { type UploaderProps } from "../../uploader"
 import type { FormController } from "../form.shared"
@@ -101,16 +101,21 @@ registerFormControlHandler(
   })(),
 )
 
+type CheckedControlProps = Pick<
+  SwitchProps<SwitchValue, SwitchValue>,
+  "checked" | "disabled" | "onChange"
+>
+
 registerFormControlHandler(
-  new (class implements FormControlHandler<CheckboxProps | SwitchProps> {
+  new (class implements FormControlHandler<CheckedControlProps> {
     doControlRender(
-      element: ReactElement<CheckboxProps | SwitchProps>,
+      element: ReactElement<CheckedControlProps>,
       controller: FormController<any>,
     ): ReactNode {
       const { value, onChange: onDelegatingChange, disabled: disabledProp } = controller
       const { props: elementProps } = element
       const { checked: checkedProp, onChange, disabled } = elementProps
-      return cloneElement<CheckboxProps | SwitchProps>(element, {
+      return cloneElement<CheckedControlProps>(element, {
         checked: checkedProp ?? value,
         disabled: disabled ?? disabledProp,
         onChange: (checked) => {
