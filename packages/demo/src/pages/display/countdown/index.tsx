@@ -1,5 +1,5 @@
 import { Countdown, Grid, Toast } from "@taroify/core"
-import { CountdownInstance } from "@taroify/core/countdown"
+import type { CountdownInstance } from "@taroify/core/countdown"
 import { PauseCircleOutlined, PlayCircleOutlined, Replay } from "@taroify/icons"
 import { View } from "@tarojs/components"
 import { useRef } from "react"

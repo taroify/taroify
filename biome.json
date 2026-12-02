@@ -5,7 +5,7 @@
     "includes": [
       "**",
       "!**/*.svg",
-      "!**/packages/demo",
+      "!packages/demo/src/index.html",
       "!**/packages/cli/meta",
       "!**/site/theme/styles/taroify-core.css"
     ]
@@ -61,6 +61,12 @@
     }
   },
   "assist": { "actions": { "source": { "organizeImports": "off" } } },
+  "overrides": [
+    {
+      "includes": ["packages/demo/**/*.tsx"],
+      "javascript": { "jsxRuntime": "reactClassic" }
+    }
+  ],
   "formatter": {
     "lineWidth": 100,
     "indentStyle": "space"

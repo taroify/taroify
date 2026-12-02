@@ -1,9 +1,4 @@
-import {
-  Cell,
-  NumberKeyboard,
-  Toast,
-  type NumberKeyboardKeyCode,
-} from "@taroify/core"
+import { Cell, NumberKeyboard, Toast, type NumberKeyboardKeyCode } from "@taroify/core"
 import { useState } from "react"
 import BlockCard from "../../../components/block-card"
 import Page from "../../../components/page"
@@ -21,12 +16,7 @@ function BasicNumberKeyboard(props: KeyboardProps) {
   const { keyboard, onKeyboard, onKeyPress } = props
   return (
     <>
-      <Cell
-        clickable
-        title="弹出默认键盘"
-        isLink
-        onClick={() => onKeyboard?.("basic")}
-      />
+      <Cell clickable title="弹出默认键盘" isLink onClick={() => onKeyboard?.("basic")} />
       <NumberKeyboard
         open={keyboard === "basic"}
         hideOnClickOutside
@@ -41,12 +31,7 @@ function SidebarNumberKeyboard(props: KeyboardProps) {
   const { keyboard, onKeyboard, onKeyPress } = props
   return (
     <>
-      <Cell
-        clickable
-        title="弹出带右侧栏的键盘"
-        isLink
-        onClick={() => onKeyboard?.("sidebar")}
-      />
+      <Cell clickable title="弹出带右侧栏的键盘" isLink onClick={() => onKeyboard?.("sidebar")} />
       <NumberKeyboard
         open={keyboard === "sidebar"}
         extraKey={[undefined, "."]}
@@ -68,12 +53,7 @@ function IdCardNumberKeyboard(props: KeyboardProps) {
   const { keyboard, onKeyboard, onKeyPress } = props
   return (
     <>
-      <Cell
-        clickable
-        title="弹出身份证号键盘"
-        isLink
-        onClick={() => onKeyboard?.("idCard")}
-      />
+      <Cell clickable title="弹出身份证号键盘" isLink onClick={() => onKeyboard?.("idCard")} />
       <NumberKeyboard
         open={keyboard === "idCard"}
         extraKey="X"
@@ -92,12 +72,7 @@ function TitleNumberKeyboard(props: KeyboardProps) {
   const { keyboard, onKeyboard, onKeyPress } = props
   return (
     <>
-      <Cell
-        clickable
-        title="弹出带标题的键盘"
-        isLink
-        onClick={() => onKeyboard?.("title")}
-      />
+      <Cell clickable title="弹出带标题的键盘" isLink onClick={() => onKeyboard?.("title")} />
       <NumberKeyboard
         open={keyboard === "title"}
         title="键盘标题"
@@ -117,12 +92,7 @@ function NumberKeyboardWithKeys(props: KeyboardProps) {
   const { keyboard, onKeyboard, onKeyPress } = props
   return (
     <>
-      <Cell
-        clickable
-        title="弹出配置多个按键的键盘"
-        isLink
-        onClick={() => onKeyboard?.("keys")}
-      />
+      <Cell clickable title="弹出配置多个按键的键盘" isLink onClick={() => onKeyboard?.("keys")} />
       <NumberKeyboard
         open={keyboard === "keys"}
         extraKey={["00", "."]}

@@ -26,9 +26,7 @@ function BasicCascader() {
           onSelect={setValue}
           onChange={(_values_, options) => {
             setOpen(false)
-            setFieldValue(
-              options.map(item => item.children).join("/")
-            )
+            setFieldValue(options.map((item) => item.children).join("/"))
           }}
         />
       </Popup>
@@ -56,12 +54,9 @@ function CustomColorCascader() {
           onSelect={setValue}
           onChange={(_values_, options) => {
             setOpen(false)
-            setFieldValue(
-              options.map(item => item.children).join("/")
-            )
+            setFieldValue(options.map((item) => item.children).join("/"))
           }}
-        >
-        </Cascader>
+        ></Cascader>
       </Popup>
     </>
   )
@@ -118,10 +113,14 @@ function DynamicCascader() {
           loadData={(_values_) => {
             const len = _values_.length
             return new Promise((resolve) => {
-              resolve(len > 3 ? [] : [
-                { label: `动态${len}-1`, value: Math.random() },
-                { label: `动态${len}-2`, value: Math.random() }
-              ])
+              resolve(
+                len > 3
+                  ? []
+                  : [
+                      { label: `动态${len}-1`, value: Math.random() },
+                      { label: `动态${len}-2`, value: Math.random() },
+                    ],
+              )
             })
           }}
           title="请选择"
@@ -130,9 +129,7 @@ function DynamicCascader() {
           onSelect={setValue}
           onChange={(_values_, options) => {
             setOpen(false)
-            setFieldValue(
-              options.map(item => item.children).join("/")
-            )
+            setFieldValue(options.map((item) => item.children).join("/"))
           }}
         />
       </Popup>
@@ -227,7 +224,7 @@ function AutoScrollCascader() {
 const fieldNames = {
   label: "name",
   value: "code",
-  children: "data"
+  children: "data",
 }
 function CustomFieldCascader() {
   const [open, setOpen] = useState(false)
@@ -249,9 +246,7 @@ function CustomFieldCascader() {
           onSelect={setValue}
           onChange={(_values_, options) => {
             setOpen(false)
-            setFieldValue(
-              options.map(item => item.children).join("/")
-            )
+            setFieldValue(options.map((item) => item.children).join("/"))
           }}
         />
       </Popup>

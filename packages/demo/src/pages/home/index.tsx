@@ -1,14 +1,14 @@
 import { Image, Text, View } from "@tarojs/components"
 import * as _ from "lodash"
 import { demoPrefixClassname } from "../../styles/prefix"
-import subpackages, { Page } from "../../subpackages"
+import subpackages, { type Page } from "../../subpackages"
 import "./index.scss"
 
 import Nav, { NavBlock } from "./nav"
 
 function renderNavBlocks(root: string, pages: Page[]) {
   return _.map(pages, ({ name, path, title }) => (
-    <NavBlock key={title} component={name} href={"/" + root + "/" + path} title={title} />
+    <NavBlock key={title} component={name} href={`/${root}/${path}`} title={title} />
   ))
 }
 

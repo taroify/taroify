@@ -1,10 +1,5 @@
 import { ScrollView } from "@tarojs/components"
-import {
-  Cell,
-  Popup,
-  type PopupCloseAction,
-  type PopupPlacement,
-} from "@taroify/core"
+import { Cell, Popup, type PopupCloseAction, type PopupPlacement } from "@taroify/core"
 import { Close } from "@taroify/icons"
 import { type CSSProperties, useState } from "react"
 import Block from "../../../components/block"
@@ -33,12 +28,7 @@ function CenterRoundPopup() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Cell
-        clickable
-        title="圆角弹窗（居中）"
-        isLink
-        onClick={() => setOpen(true)}
-      />
+      <Cell clickable title="圆角弹窗（居中）" isLink onClick={() => setOpen(true)} />
       <Popup
         open={open}
         style={{
@@ -58,12 +48,7 @@ function LockPopup() {
   const [data] = useState(new Array(30).fill(0))
   return (
     <>
-      <Cell
-        clickable
-        title="弹窗（禁止滚动穿透）"
-        isLink
-        onClick={() => setOpen(true)}
-      />
+      <Cell clickable title="弹窗（禁止滚动穿透）" isLink onClick={() => setOpen(true)} />
       <Popup
         open={open}
         style={{
@@ -129,24 +114,14 @@ export default function PopupDemo() {
         <BasicPopup />
       </Block>
       <Block variant="card" title="弹出位置">
-        <Cell
-          clickable
-          title="顶部弹出"
-          isLink
-          onClick={() => handleOpen({ placement: "top" })}
-        />
+        <Cell clickable title="顶部弹出" isLink onClick={() => handleOpen({ placement: "top" })} />
         <Cell
           clickable
           title="底部弹出"
           isLink
           onClick={() => handleOpen({ placement: "bottom" })}
         />
-        <Cell
-          clickable
-          title="左侧弹出"
-          isLink
-          onClick={() => handleOpen({ placement: "left" })}
-        />
+        <Cell clickable title="左侧弹出" isLink onClick={() => handleOpen({ placement: "left" })} />
         <Cell
           clickable
           title="右侧弹出"

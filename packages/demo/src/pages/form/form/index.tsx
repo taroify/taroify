@@ -17,10 +17,10 @@ import {
   Uploader,
   Field,
 } from "@taroify/core"
-import { FormItemInstance, FormValidError, FormInstance } from "@taroify/core/form"
+import type { FormItemInstance, FormValidError, FormInstance } from "@taroify/core/form"
 import { View } from "@tarojs/components"
-import { BaseEventOrig } from "@tarojs/components/types/common"
-import { FormProps } from "@tarojs/components/types/Form"
+import type { BaseEventOrig } from "@tarojs/components/types/common"
+import type { FormProps } from "@tarojs/components/types/Form"
 import { chooseImage } from "@tarojs/taro"
 import * as _ from "lodash"
 import { useRef, useState, Fragment, useMemo } from "react"
@@ -28,7 +28,6 @@ import Block from "../../../components/block"
 import CustomWrapper from "../../../components/custom-wrapper"
 import Page from "../../../components/page"
 import "./index.scss"
-
 
 function BasicForm() {
   const onSubmit = (event: BaseEventOrig<FormProps.onSubmitEventDetail>) => {
@@ -39,7 +38,7 @@ function BasicForm() {
     <Form onSubmit={onSubmit}>
       <Toast id="toast" />
       <Cell.Group inset>
-        <Field  label="用户名" name="username" rules={[{ required: true, message: "请填写用户名" }]}>
+        <Field label="用户名" name="username" rules={[{ required: true, message: "请填写用户名" }]}>
           <Input placeholder="用户名" />
         </Field>
         <Field label="密码" name="password" rules={[{ required: true, message: "请填写密码" }]}>
@@ -79,7 +78,11 @@ function FormWithRules() {
     <Form defaultValues={{ validatorMessage: "abc" }} onValidate={onValidate}>
       <Toast id="toast" />
       <Cell.Group inset>
-        <Field label="文本" name="pattern" rules={[{ pattern: /\d{6}/, message: "请输入正确内容" }]}>
+        <Field
+          label="文本"
+          name="pattern"
+          rules={[{ pattern: /\d{6}/, message: "请输入正确内容" }]}
+        >
           <Input placeholder="正则校验" />
         </Field>
         <Field
@@ -123,7 +126,7 @@ function UploaderField() {
       sourceType: ["album", "camera"],
     }).then(({ tempFiles }) => {
       itemRef.current?.setValue([
-        ...(itemRef.current?.getValue() ? [...itemRef.current?.getValue()] : []),
+        ...(itemRef.current?.getValue() ?? []),
         {
           url: tempFiles[0].path,
           type: tempFiles[0].type,
@@ -143,14 +146,16 @@ function UploaderField() {
 function PickerField() {
   const itemRef = useRef<FormItemInstance>()
   const [open, setOpen] = useState(false)
-  const columns = useMemo(() => [
-    { label: "杭州", value: "Hangzhou" },
-    { label: "宁波", value: "Ningbo" },
-    { label: "温州", value: "Wenzhou" },
-    { label: "绍兴", value: "Shaoxing" },
-    { label: "湖州", value: "Huzhou" }
-  ], [])
-
+  const columns = useMemo(
+    () => [
+      { label: "杭州", value: "Hangzhou" },
+      { label: "宁波", value: "Ningbo" },
+      { label: "温州", value: "Wenzhou" },
+      { label: "绍兴", value: "Shaoxing" },
+      { label: "湖州", value: "Huzhou" },
+    ],
+    [],
+  )
 
   return (
     <>
@@ -166,8 +171,7 @@ function PickerField() {
             itemRef.current?.setValue(newValue)
             setOpen(false)
           }}
-        >
-        </Picker>
+        ></Picker>
       </Popup>
     </>
   )
@@ -206,8 +210,7 @@ function DatetimePickerField() {
             itemRef.current?.setValue(newValue)
             setOpen(false)
           }}
-        >
-        </DatetimePicker>
+        ></DatetimePicker>
       </Popup>
     </>
   )
@@ -246,8 +249,7 @@ function CalendarField() {
           itemRef.current?.setValue(newValue)
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -255,8 +257,13 @@ function CalendarField() {
 function FormWithFields() {
   const [disabled, setDisabled] = useState(false)
   return (
-    <Form disabled={disabled} onSubmit={(e) => Toast.open(JSON.stringify(e.detail.value, undefined, 2))}>
-      <Checkbox shape="square" style={{ marginLeft: "1rem" }} onChange={(e) => setDisabled(e)}>禁用</Checkbox>
+    <Form
+      disabled={disabled}
+      onSubmit={(e) => Toast.open(JSON.stringify(e.detail.value, undefined, 2))}
+    >
+      <Checkbox shape="square" style={{ marginLeft: "1rem" }} onChange={(e) => setDisabled(e)}>
+        禁用
+      </Checkbox>
       <Cell.Group inset>
         <Field label="开关" name="switch">
           <Switch size={20} />
@@ -320,48 +327,72 @@ function DynamicForm() {
     ref.current?.setValues({
       contacts: [
         { name: "小红", phone: "10000" },
-        { name: "小绿", phone: "10086" }
-      ]
+        { name: "小绿", phone: "10086" },
+      ],
     })
   }
-  return <Form ref={ref}  onSubmit={(e) => {
-    Toast.open(JSON.stringify(e.detail.value, undefined, 2))
-  }}
-  >
-    <Form.List name="contacts" defaultValue={[{name: "小明", phone: "10086"}]}>
-      {
-        (fields, { add, remove }) => <Cell.Group inset>
-          {
-            fields.map((field, idx) => <Fragment key={field.key}>
-              <Field label="姓名" name={`${field.name}.name`} key={`${field.key}.name`}>
-                {
-                  ({ value, onChange }) => <>
-                    <Input placeholder="请输入姓名" value={value} onChange={(e) => { onChange?.(e.detail.value) }} />
-                    <View style={{ flexShrink: 0 }} onClick={() => { remove(idx) }}>删除</View>
-                  </>
-                }
-              </Field>
-              <Field label="电话" name={`${field.name}.phone`} key={`${field.key}.phone`} rules={[{ required: true, message: "必填" }]}>
-                <Input placeholder="请输入电话" />
-              </Field>
-            </Fragment>)
-          }
-          <Button variant="text" color="primary" onClick={() => add({})} >添加联系人</Button>
-        </Cell.Group>
-      }
-    </Form.List>
-    <View style={{ margin: "16px" }}>
-      <Button shape="round" block color="primary" formType="submit">
-        提交
-      </Button>
-      <Button style={{ marginTop: "16px" }} shape="round" block color="info" onClick={onManual}>
-        手动
-      </Button>
-      <Button style={{ marginTop: "16px" }} shape="round" block color="warning" formType="reset">
-        重置
-      </Button>
-    </View>
-  </Form>
+  return (
+    <Form
+      ref={ref}
+      onSubmit={(e) => {
+        Toast.open(JSON.stringify(e.detail.value, undefined, 2))
+      }}
+    >
+      <Form.List name="contacts" defaultValue={[{ name: "小明", phone: "10086" }]}>
+        {(fields, { add, remove }) => (
+          <Cell.Group inset>
+            {fields.map((field, idx) => (
+              <Fragment key={field.key}>
+                <Field label="姓名" name={`${field.name}.name`} key={`${field.key}.name`}>
+                  {({ value, onChange }) => (
+                    <>
+                      <Input
+                        placeholder="请输入姓名"
+                        value={value}
+                        onChange={(e) => {
+                          onChange?.(e.detail.value)
+                        }}
+                      />
+                      <View
+                        style={{ flexShrink: 0 }}
+                        onClick={() => {
+                          remove(idx)
+                        }}
+                      >
+                        删除
+                      </View>
+                    </>
+                  )}
+                </Field>
+                <Field
+                  label="电话"
+                  name={`${field.name}.phone`}
+                  key={`${field.key}.phone`}
+                  rules={[{ required: true, message: "必填" }]}
+                >
+                  <Input placeholder="请输入电话" />
+                </Field>
+              </Fragment>
+            ))}
+            <Button variant="text" color="primary" onClick={() => add({})}>
+              添加联系人
+            </Button>
+          </Cell.Group>
+        )}
+      </Form.List>
+      <View style={{ margin: "16px" }}>
+        <Button shape="round" block color="primary" formType="submit">
+          提交
+        </Button>
+        <Button style={{ marginTop: "16px" }} shape="round" block color="info" onClick={onManual}>
+          手动
+        </Button>
+        <Button style={{ marginTop: "16px" }} shape="round" block color="warning" formType="reset">
+          重置
+        </Button>
+      </View>
+    </Form>
+  )
 }
 
 function DependenciesDemo() {
@@ -389,11 +420,14 @@ function DependenciesDemo() {
         <Form.Item
           name="confirmPassword"
           dependencies={["password"]}
-          rules={[{ required: true, message: "请再次输入密码" }, {
-            validator: (val) => {
-              return formRef.current?.getValues<any>()?.password === val ? true : "密码不一致"
-            }
-          }]}
+          rules={[
+            { required: true, message: "请再次输入密码" },
+            {
+              validator: (val) => {
+                return formRef.current?.getValues<any>()?.password === val ? true : "密码不一致"
+              },
+            },
+          ]}
         >
           <Form.Label>确认密码</Form.Label>
           <Form.Control>
@@ -412,67 +446,77 @@ function DependenciesDemo() {
 
 function ShouldUpdateDemo() {
   const formRef = useRef<FormInstance>()
-  return <Form
-    ref={formRef}
-    onSubmit={(e) => {
-      Toast.open(JSON.stringify(e.detail.value, undefined, 2))
-    }}
-  >
-    <Toast id="toast" />
-    <Cell.Group inset>
-      <Form.Item name="type">
-        <Form.Label>复选框</Form.Label>
-        <Form.Control>
-          <Checkbox shape="square" />
-        </Form.Control>
-      </Form.Item>
-      <Form.Item name="radio">
-        <Form.Label>单选框</Form.Label>
-        <Form.Control>
-          <Radio.Group direction="horizontal">
-            <Radio name="1">单选框 1</Radio>
-            <Radio name="2">单选框 2</Radio>
-          </Radio.Group>
-        </Form.Control>
-      </Form.Item>
-      <Form.Item noStyle shouldUpdate={(prev, cur) => prev.type !== cur.type}>
-        {
-          () => {
+  return (
+    <Form
+      ref={formRef}
+      onSubmit={(e) => {
+        Toast.open(JSON.stringify(e.detail.value, undefined, 2))
+      }}
+    >
+      <Toast id="toast" />
+      <Cell.Group inset>
+        <Form.Item name="type">
+          <Form.Label>复选框</Form.Label>
+          <Form.Control>
+            <Checkbox shape="square" />
+          </Form.Control>
+        </Form.Item>
+        <Form.Item name="radio">
+          <Form.Label>单选框</Form.Label>
+          <Form.Control>
+            <Radio.Group direction="horizontal">
+              <Radio name="1">单选框 1</Radio>
+              <Radio name="2">单选框 2</Radio>
+            </Radio.Group>
+          </Form.Control>
+        </Form.Item>
+        <Form.Item noStyle shouldUpdate={(prev, cur) => prev.type !== cur.type}>
+          {() => {
             const type = formRef.current?.getValues<any>()?.type
             if (type) {
-              return <Form.Item name="a1">
-                <Form.Label>复选框选中</Form.Label>
-                <Form.Control><Input /></Form.Control>
-              </Form.Item>
+              return (
+                <Form.Item name="a1">
+                  <Form.Label>复选框选中</Form.Label>
+                  <Form.Control>
+                    <Input />
+                  </Form.Control>
+                </Form.Item>
+              )
             } else {
-              return <>
-                <Form.Item name="a2">
-                  <Form.Label>复选框未选中</Form.Label>
-                  <Form.Control><Input /></Form.Control>
-                </Form.Item>
-                <Form.Item name="a3">
-                  <Form.Label>复选框未选中</Form.Label>
-                  <Form.Control><Input /></Form.Control>
-                </Form.Item>
-              </>
+              return (
+                <>
+                  <Form.Item name="a2">
+                    <Form.Label>复选框未选中</Form.Label>
+                    <Form.Control>
+                      <Input />
+                    </Form.Control>
+                  </Form.Item>
+                  <Form.Item name="a3">
+                    <Form.Label>复选框未选中</Form.Label>
+                    <Form.Control>
+                      <Input />
+                    </Form.Control>
+                  </Form.Item>
+                </>
+              )
             }
-          }
-        }
-      </Form.Item>
-      <Form.Item noStyle shouldUpdate={(prev, cur) => prev.radio !== cur.radio}>
-        {
-          () =>  <Field name="cc" label={`单选框${formRef.current?.getValues<any>()?.radio}`}>
-            <Input placeholder={`结果${JSON.stringify(formRef.current?.getValues<any>())}`} />
-          </Field>
-        }
-      </Form.Item>
-    </Cell.Group>
-    <View style={{ margin: "16px" }}>
-      <Button shape="round" block color="primary" formType="submit">
-        提交
-      </Button>
-    </View>
-  </Form>
+          }}
+        </Form.Item>
+        <Form.Item noStyle shouldUpdate={(prev, cur) => prev.radio !== cur.radio}>
+          {() => (
+            <Field name="cc" label={`单选框${formRef.current?.getValues<any>()?.radio}`}>
+              <Input placeholder={`结果${JSON.stringify(formRef.current?.getValues<any>())}`} />
+            </Field>
+          )}
+        </Form.Item>
+      </Cell.Group>
+      <View style={{ margin: "16px" }}>
+        <Button shape="round" block color="primary" formType="submit">
+          提交
+        </Button>
+      </View>
+    </Form>
+  )
 }
 
 export default function FormDemo() {

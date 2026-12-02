@@ -138,12 +138,7 @@ export default function ButtonDemo() {
       </Block>
       <Block title="图标按钮">
         <Space>
-          <Button
-            variant="contained"
-            color="primary"
-            icon={<ShopOutlined />}
-            ariaLabel="购物车"
-          />
+          <Button variant="contained" color="primary" icon={<ShopOutlined />} ariaLabel="购物车" />
           <Button variant="contained" color="primary" icon={<ShopOutlined />}>
             主要按钮
           </Button>
@@ -180,9 +175,7 @@ export default function ButtonDemo() {
           <Button variant="outlined" color="#7232dd">
             轮廓按钮
           </Button>
-          <Button color="linear-gradient(to right, #ff6034, #ee0a24)">
-            渐变色按钮
-          </Button>
+          <Button color="linear-gradient(to right, #ff6034, #ee0a24)">渐变色按钮</Button>
         </Space>
       </Block>
       <Block title="按钮组">

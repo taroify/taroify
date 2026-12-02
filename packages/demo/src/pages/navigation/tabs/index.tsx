@@ -19,10 +19,18 @@ function BasicTabs() {
 function BadgeTabs() {
   return (
     <Tabs>
-      <Tabs.TabPanel title="标签 1" dot>内容 1</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 2" badge={8}>内容 2</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 3" badge="Hot">内容 3</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 4" badge={<Success className="badge-icon" />}>内容 4</Tabs.TabPanel>
+      <Tabs.TabPanel title="标签 1" dot>
+        内容 1
+      </Tabs.TabPanel>
+      <Tabs.TabPanel title="标签 2" badge={8}>
+        内容 2
+      </Tabs.TabPanel>
+      <Tabs.TabPanel title="标签 3" badge="Hot">
+        内容 3
+      </Tabs.TabPanel>
+      <Tabs.TabPanel title="标签 4" badge={<Success className="badge-icon" />}>
+        内容 4
+      </Tabs.TabPanel>
     </Tabs>
   )
 }
@@ -110,18 +118,18 @@ function StickyTabs() {
 function ShrinkTabs() {
   return (
     <>
-    <Tabs shrink>
-      <Tabs.TabPanel title="标签 1">内容 1</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 2">内容 2</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 3">内容 3</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 4">内容 4</Tabs.TabPanel>
-    </Tabs>
-    <Tabs shrink theme="card">
-      <Tabs.TabPanel title="标签 1">内容 1</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 2">内容 2</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 3">内容 3</Tabs.TabPanel>
-      <Tabs.TabPanel title="标签 4">内容 4</Tabs.TabPanel>
-    </Tabs>
+      <Tabs shrink>
+        <Tabs.TabPanel title="标签 1">内容 1</Tabs.TabPanel>
+        <Tabs.TabPanel title="标签 2">内容 2</Tabs.TabPanel>
+        <Tabs.TabPanel title="标签 3">内容 3</Tabs.TabPanel>
+        <Tabs.TabPanel title="标签 4">内容 4</Tabs.TabPanel>
+      </Tabs>
+      <Tabs shrink theme="card">
+        <Tabs.TabPanel title="标签 1">内容 1</Tabs.TabPanel>
+        <Tabs.TabPanel title="标签 2">内容 2</Tabs.TabPanel>
+        <Tabs.TabPanel title="标签 3">内容 3</Tabs.TabPanel>
+        <Tabs.TabPanel title="标签 4">内容 4</Tabs.TabPanel>
+      </Tabs>
     </>
   )
 }

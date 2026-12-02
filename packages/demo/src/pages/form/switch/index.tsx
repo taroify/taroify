@@ -25,32 +25,45 @@ function AsyncSwitch() {
     }
   }
 
-  return <Switch ariaLabel="消息通知" checked={checked} loading={loading} onChange={confirmChange} />
+  return (
+    <Switch ariaLabel="消息通知" checked={checked} loading={loading} onChange={confirmChange} />
+  )
 }
 
 export default function SwitchDemo() {
-  const [checked, setChecked] = React.useState(false)
+  const [basicChecked, setBasicChecked] = React.useState(false)
   const [status, setStatus] = React.useState<"Y" | "N">("N")
 
   return (
     <Page title="Switch 开关" className="switch-demo">
       <Block title="基础用法">
-        <Switch ariaLabel="基础开关" checked={checked} onChange={setChecked} />
+        <Switch ariaLabel="基础开关" checked={basicChecked} onChange={setBasicChecked} />
       </Block>
       <Block title="禁用状态">
-        <Switch ariaLabel="禁用开关" checked={checked} disabled />
+        <Switch ariaLabel="禁用开关" checked={basicChecked} disabled />
       </Block>
       <Block title="加载状态">
-        <Switch ariaLabel="加载中的开关" checked={checked} loading />
+        <Switch ariaLabel="加载中的开关" checked={basicChecked} loading />
       </Block>
       <Block title="自定义大小">
         <Switch ariaLabel="小尺寸开关" size="24" />
       </Block>
       <Block title="自定义颜色">
-        <Switch ariaLabel="自定义颜色" activeColor="#ee0a24" inactiveColor="#dcdee0" defaultChecked />
+        <Switch
+          ariaLabel="自定义颜色"
+          activeColor="#ee0a24"
+          inactiveColor="#dcdee0"
+          defaultChecked
+        />
       </Block>
       <Block title="自定义开关值">
-        <Switch ariaLabel="订阅" activeValue="Y" inactiveValue="N" checked={status} onChange={setStatus} />
+        <Switch
+          ariaLabel="订阅"
+          activeValue="Y"
+          inactiveValue="N"
+          checked={status}
+          onChange={setStatus}
+        />
         <Text className="switch-value">当前值 {status}</Text>
       </Block>
       <Block title="自定义滑块和轨道">

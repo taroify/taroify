@@ -16,11 +16,7 @@ function BasicPasswordInput(props: OpenKeyboardProps) {
 
   return (
     <>
-      <PasswordInput
-        focus={open === "basic"}
-        value={value}
-        onFocus={() => onOpen?.("basic")}
-      />
+      <PasswordInput focus={open === "basic"} value={value} onFocus={() => onOpen?.("basic")} />
       <NumberKeyboard
         open={open === "basic"}
         value={value}

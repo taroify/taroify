@@ -25,7 +25,7 @@ function BasicPullRefresh() {
         }, 1000)
       }}
     >
-      <View className="pull-text">{counter ? "刷新次数：" + counter : "下拉试试"}</View>
+      <View className="pull-text">{counter ? `刷新次数：${counter}` : "下拉试试"}</View>
     </PullRefresh>
   )
 }
@@ -50,7 +50,7 @@ function CompletedPullRefresh() {
       }}
     >
       <PullRefresh.Completed>刷新成功</PullRefresh.Completed>
-      <View className="pull-text">{counter ? "刷新次数：" + counter : "下拉试试"}</View>
+      <View className="pull-text">{counter ? `刷新次数：${counter}` : "下拉试试"}</View>
     </PullRefresh>
   )
 }
@@ -90,11 +90,10 @@ function CustomPullRefresh() {
       <PullRefresh.Loading>
         <Image className="doge" src="https://img.yzcdn.cn/vant/doge-fire.jpg" />
       </PullRefresh.Loading>
-      <View className="pull-text">{counter ? "刷新次数：" + counter : "下拉试试"}</View>
+      <View className="pull-text">{counter ? `刷新次数：${counter}` : "下拉试试"}</View>
     </PullRefresh>
   )
 }
-
 
 function ScrollViewPullRefresh() {
   const [loading, setLoading] = useState(false)
@@ -116,7 +115,7 @@ function ScrollViewPullRefresh() {
           }, 1000)
         }}
       >
-        <View className="pull-text">{counter ? "刷新次数：" + counter : "下拉试试"}</View>
+        <View className="pull-text">{counter ? `刷新次数：${counter}` : "下拉试试"}</View>
       </PullRefresh>
     </ScrollView>
   )

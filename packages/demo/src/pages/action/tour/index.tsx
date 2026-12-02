@@ -70,12 +70,7 @@ function StepTour() {
       <Button block color="primary" onClick={() => setOpen(true)}>
         开始引导
       </Button>
-      <Tour
-        open={open}
-        title="功能介绍"
-        list={steps}
-        onClose={() => setOpen(false)}
-      />
+      <Tour open={open} title="功能介绍" list={steps} onClose={() => setOpen(false)} />
     </>
   )
 }

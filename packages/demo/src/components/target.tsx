@@ -1,4 +1,4 @@
-import { ReactNode } from "react"
+import type { ReactNode } from "react"
 
 /* eslint-disable  no-shadow */
 export enum TargetType {

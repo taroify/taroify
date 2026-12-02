@@ -1,5 +1,5 @@
 import { CustomWrapper as TaroCustomWrapper } from "@tarojs/components"
-import { ReactNode } from "react"
+import type { ReactNode } from "react"
 
 interface CustomWrapperProps {
   children?: ReactNode

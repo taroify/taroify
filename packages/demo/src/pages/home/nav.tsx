@@ -1,6 +1,6 @@
 import ArrowRight from "@taroify/icons/ArrowRight"
 import { Navigator, View } from "@tarojs/components"
-import { ReactNode } from "react"
+import type { ReactNode } from "react"
 import { demoPrefixClassname } from "../../styles/prefix"
 import { framedWrapper, navigateTo } from "../../utils/framed-router"
 import "./nav.scss"

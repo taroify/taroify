@@ -4,11 +4,7 @@ import Page from "../../../components/page"
 import "./index.scss"
 
 function BasicNotify() {
-  return (
-    <>
-      <Cell title="基础用法" clickable isLink onClick={() => Notify.open("文字提示")} />
-    </>
-  )
+  return <Cell title="基础用法" clickable isLink onClick={() => Notify.open("文字提示")} />
 }
 
 function CustomNotify() {

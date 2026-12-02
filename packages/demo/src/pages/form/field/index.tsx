@@ -1,7 +1,7 @@
 import { Button, Cell, Field, Form, Input, Textarea } from "@taroify/core"
 import { getEnv } from "@tarojs/taro"
 import { MusicOutlined, SmileOutlined, WarningOutlined } from "@taroify/icons"
-import { useState } from "react"
+import { type CSSProperties, useState } from "react"
 import Block from "../../../components/block"
 import CustomWrapper from "../../../components/custom-wrapper"
 import Page from "../../../components/page"
@@ -212,11 +212,13 @@ function FieldWithTopLabel() {
 }
 
 function TextareaWithAutoHeight() {
-  const env = getEnv();
+  const env = getEnv()
 
   return (
-    // @ts-ignore
-    <Cell.Group inset style={{ "--textarea-line-height": env === "WEB" ? "1.2rem" : "1" }}>
+    <Cell.Group
+      inset
+      style={{ "--textarea-line-height": env === "WEB" ? "1.2rem" : "1" } as CSSProperties}
+    >
       <Field align="start" label="留言">
         <Textarea autoHeight placeholder="请输入留言" />
       </Field>
@@ -225,10 +227,12 @@ function TextareaWithAutoHeight() {
 }
 
 function TextareaWithLimit() {
-  const env = getEnv();
+  const env = getEnv()
   return (
-    // @ts-ignore
-    <Cell.Group inset style={{ "--textarea-line-height": env === "WEB" ? "1.2rem" : "1" }}>
+    <Cell.Group
+      inset
+      style={{ "--textarea-line-height": env === "WEB" ? "1.2rem" : "1" } as CSSProperties}
+    >
       <Field align="start" label="留言">
         <Textarea style={{ height: "48px" }} limit={50} placeholder="请输入留言" />
       </Field>
