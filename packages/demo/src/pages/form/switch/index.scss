@@ -10,8 +10,31 @@
     }
   }
 
-  .custom-color {
-    --switch-background-color: #dcdee0;
-    --switch-checked-color: #ee0a24;
+  .switch-value {
+    margin-left: $padding-sm;
+    font-size: $font-size-md;
+    vertical-align: middle;
+  }
+
+  .switch-with-content {
+    --switch-width: 2.4em;
+
+    .switch-track-on,
+    .switch-track-off {
+      position: absolute;
+      top: 50%;
+      font-size: $font-size-sm;
+      transform: translateY(-50%);
+    }
+
+    .switch-track-on {
+      left: $padding-xs;
+      color: $white;
+    }
+
+    .switch-track-off {
+      right: $padding-xs;
+      color: $gray-7;
+    }
   }
 }

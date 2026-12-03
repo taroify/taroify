@@ -1,6 +1,6 @@
 import { Calendar, Cell } from "@taroify/core"
 import type { CalendarInstance } from "@taroify/core/calendar"
-import { useRef, useState } from "react"
+import { type CSSProperties, useRef, useState } from "react"
 import Block from "../../../components/block"
 import CustomWrapper from "../../../components/custom-wrapper"
 import Page from "../../../components/page"
@@ -70,12 +70,7 @@ function SingleCalendar() {
 
   return (
     <>
-      <Cell
-        title="选择单个日期"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="选择单个日期" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="single"
         value={value}
@@ -87,8 +82,7 @@ function SingleCalendar() {
           setOpen(false)
           setFormatValue(formatFullDate(newValue))
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -100,12 +94,7 @@ function MultipleCalendar() {
 
   return (
     <>
-      <Cell
-        title="选择多个日期"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="选择多个日期" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="multiple"
         value={value}
@@ -117,8 +106,7 @@ function MultipleCalendar() {
           setFormatValue(formatMultiple(newValue))
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -130,12 +118,7 @@ function RangeCalendar() {
 
   return (
     <>
-      <Cell
-        title="选择日期区间"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="选择日期区间" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="range"
         value={value}
@@ -147,8 +130,7 @@ function RangeCalendar() {
           setFormatValue(formatRange(newValue))
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -212,12 +194,7 @@ function SingleQuicklyCalendar() {
 
   return (
     <>
-      <Cell
-        title="选择单个日期"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="选择单个日期" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="single"
         value={value}
@@ -242,12 +219,7 @@ function RangeQuicklyCalendar() {
 
   return (
     <>
-      <Cell
-        title="选择日期区间"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="选择日期区间" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="range"
         value={value}
@@ -272,17 +244,9 @@ function CustomColorCalendar() {
 
   return (
     <>
-      <Cell
-        title="自定义颜色"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="自定义颜色" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
-        style={{
-          // @ts-ignore
-          "--calendar-active-color": "red",
-        }}
+        style={{ "--calendar-active-color": "red" } as CSSProperties}
         type="single"
         value={value}
         onChange={setValue}
@@ -307,12 +271,7 @@ function CustomRangeCalendar() {
 
   return (
     <>
-      <Cell
-        title="自定义日期范围"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="自定义日期范围" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="range"
         min={minDate}
@@ -326,8 +285,7 @@ function CustomRangeCalendar() {
           setFormatValue(formatRange(newValue))
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -339,12 +297,7 @@ function CustomConfirmCalendar() {
 
   return (
     <>
-      <Cell
-        title="自定义按钮"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="自定义按钮" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="range"
         value={value}
@@ -359,8 +312,7 @@ function CustomConfirmCalendar() {
           setFormatValue(formatRange(newValue))
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -374,12 +326,7 @@ function CustomDayCalendar() {
 
   return (
     <>
-      <Cell
-        title="自定义日期文案"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="自定义日期文案" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         type="range"
         min={minDate}
@@ -394,8 +341,7 @@ function CustomDayCalendar() {
           setFormatValue(formatRange(newValue))
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -407,12 +353,7 @@ function CustomPositionCalendar() {
 
   return (
     <>
-      <Cell
-        title="自定义弹出位置"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="自定义弹出位置" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         popupPlacement="right"
         type="single"
@@ -425,8 +366,7 @@ function CustomPositionCalendar() {
           setFormatValue(formatFullDate(newValue))
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
@@ -438,12 +378,7 @@ function CustomFirstDayOfWeekCalendar() {
 
   return (
     <>
-      <Cell
-        title="自定义周起始日"
-        isLink
-        children={formatValue}
-        onClick={() => setOpen(true)}
-      />
+      <Cell title="自定义周起始日" isLink children={formatValue} onClick={() => setOpen(true)} />
       <Calendar
         popupCloseIcon={false}
         popupRounded={false}
@@ -458,12 +393,10 @@ function CustomFirstDayOfWeekCalendar() {
           setFormatValue(formatFullDate(newValue))
           setOpen(false)
         }}
-      >
-      </Calendar>
+      ></Calendar>
     </>
   )
 }
-
 
 function CustomWithoutTitleCalendar() {
   const [minDate] = useState(new Date(2025, 6, 1))

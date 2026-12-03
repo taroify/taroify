@@ -85,10 +85,7 @@ function configureWorkspaceModules(chain) {
   configureWorkspaceScss(chain, "scss")
 }
 
-const taroRouterPath = path.resolve(
-  __dirname,
-  "../node_modules/@tarojs/router/dist/index.esm.js",
-)
+const taroRouterPath = path.resolve(__dirname, "../node_modules/@tarojs/router/dist/index.esm.js")
 
 const config = {
   compiler: "webpack5",
@@ -175,7 +172,7 @@ const config = {
   },
 }
 
-module.exports = function (merge) {
+module.exports = (merge) => {
   if (process.env.NODE_ENV === "development") {
     return merge({}, config, require("./dev"))
   }

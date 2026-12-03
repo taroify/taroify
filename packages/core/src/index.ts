@@ -139,6 +139,7 @@ export { default as Signature } from "./signature"
 export type { SignatureProps, SignatureInstance, SignatureResult } from "./signature"
 export { default as Stepper } from "./stepper"
 export { default as Switch } from "./switch"
+export type { SwitchProps, SwitchRenderProps, SwitchThemeVars, SwitchValue } from "./switch"
 export { default as Uploader } from "./uploader"
 // Action Components
 export { default as Sheet } from "./sheet"

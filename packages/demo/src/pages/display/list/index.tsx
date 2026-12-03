@@ -1,4 +1,13 @@
-import { Cell, List, ListInstance, Loading, PullRefresh, Tabs, Button, Flex } from "@taroify/core"
+import {
+  Cell,
+  List,
+  type ListInstance,
+  Loading,
+  PullRefresh,
+  Tabs,
+  Button,
+  Flex,
+} from "@taroify/core"
 import { usePageScroll } from "@tarojs/taro"
 import { useRef, useState } from "react"
 import Page from "../../../components/page"
@@ -18,7 +27,7 @@ function BasicList({ disabled }) {
         setTimeout(() => {
           for (let i = 0; i < 10; i++) {
             const text = list.length + 1
-            list.push(text < 10 ? "0" + text : String(text))
+            list.push(text < 10 ? `0${text}` : String(text))
           }
           setList([...list])
           setHasMore(list.length < 40)
@@ -61,7 +70,7 @@ function FixedHeightList({ disabled }) {
           setTimeout(() => {
             for (let i = 0; i < 10; i++) {
               const text = list.length + 1
-              list.push(text < 10 ? "0" + text : String(text))
+              list.push(text < 10 ? `0${text}` : String(text))
             }
             setList([...list])
             setHasMore(list.length < 40)
@@ -112,7 +121,7 @@ function ErrorList({ disabled }) {
         setTimeout(() => {
           for (let i = 0; i < 10; i++) {
             const text = list.length + 1
-            list.push(text < 10 ? "0" + text : String(text))
+            list.push(text < 10 ? `0${text}` : String(text))
           }
           const newList = [...list]
 
@@ -160,7 +169,7 @@ function PullRefreshList({ disabled }) {
       refreshingRef.current = false
       for (let i = 0; i < 10; i++) {
         const text = newList.length + 1
-        newList.push(text < 10 ? "0" + text : String(text))
+        newList.push(text < 10 ? `0${text}` : String(text))
       }
       setList(newList)
       setLoading(false)

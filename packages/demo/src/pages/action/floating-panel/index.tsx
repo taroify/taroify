@@ -85,26 +85,30 @@ function CustomHeight() {
     floatingPanelRef.current?.setHeight(100)
   }
 
-  return (<>
-  <Button color="default" onClick={resetHeight}>重置高度</Button>
-  <FloatingPanel ref={floatingPanelRef}>
-    <Cell.Group>
-      <Cell>1</Cell>
-      <Cell>2</Cell>
-      <Cell>3</Cell>
-      <Cell>4</Cell>
-      <Cell>5</Cell>
-      <Cell>6</Cell>
-      <Cell>7</Cell>
-      <Cell>8</Cell>
-      <Cell>9</Cell>
-      <Cell>10</Cell>
-      <Cell>11</Cell>
-      <Cell>12</Cell>
-      <Cell>13</Cell>
-    </Cell.Group>
-  </FloatingPanel>
-</>)
+  return (
+    <>
+      <Button color="default" onClick={resetHeight}>
+        重置高度
+      </Button>
+      <FloatingPanel ref={floatingPanelRef}>
+        <Cell.Group>
+          <Cell>1</Cell>
+          <Cell>2</Cell>
+          <Cell>3</Cell>
+          <Cell>4</Cell>
+          <Cell>5</Cell>
+          <Cell>6</Cell>
+          <Cell>7</Cell>
+          <Cell>8</Cell>
+          <Cell>9</Cell>
+          <Cell>10</Cell>
+          <Cell>11</Cell>
+          <Cell>12</Cell>
+          <Cell>13</Cell>
+        </Cell.Group>
+      </FloatingPanel>
+    </>
+  )
 }
 
 export default function FloatingPanelDemo() {

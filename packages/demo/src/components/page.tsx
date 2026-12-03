@@ -2,7 +2,7 @@ import ArrowLeft from "@taroify/icons/ArrowLeft"
 import { View } from "@tarojs/components"
 import { navigateTo } from "@tarojs/taro"
 import classNames from "classnames"
-import { ReactNode } from "react"
+import type { ReactNode } from "react"
 import { demoPrefixClassname } from "../styles/prefix"
 import { navigateBack } from "../utils/framed-router"
 import "./page.scss"
@@ -25,10 +25,7 @@ export default function Page(props: PageProps) {
     <View className={classNames(demoPrefixClassname("page"), className)}>
       <Target type="h5">
         <View className={demoPrefixClassname("page__nav")}>
-          <ArrowLeft
-            className={demoPrefixClassname("page__nav__back")}
-            onClick={onClickBack}
-          />
+          <ArrowLeft className={demoPrefixClassname("page__nav__back")} onClick={onClickBack} />
           <View className={demoPrefixClassname("page__nav__title")}>{title} </View>
         </View>
       </Target>

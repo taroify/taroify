@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef } from "react"
 import { View } from "@tarojs/components"
 import { RollingText, Button } from "@taroify/core"
 import type { RollingTextRef } from "@taroify/core/rolling-text"
@@ -6,19 +6,20 @@ import Page from "../../../components/page"
 import Block from "../../../components/block"
 import "./index.scss"
 
-
 function BasicRollingText() {
   const ref = useRef<RollingTextRef>()
 
   const onClick = () => {
-    ref.current?.start();
+    ref.current?.start()
   }
 
   return (
     <View>
       <RollingText ref={ref} targetNum={123} autoStart={false} />
       <View className="rolling-text-btn">
-        <Button color="primary" onClick={onClick}>向下翻滚</Button>
+        <Button color="primary" onClick={onClick}>
+          向下翻滚
+        </Button>
       </View>
     </View>
   )
@@ -28,14 +29,16 @@ function SetDirectionRollingText() {
   const ref = useRef<RollingTextRef>()
 
   const onClick = () => {
-    ref.current?.start();
+    ref.current?.start()
   }
 
   return (
     <View>
       <RollingText ref={ref} targetNum={432} autoStart={false} direction="up" />
       <View className="rolling-text-btn">
-        <Button color="primary" onClick={onClick}>向上翻滚</Button>
+        <Button color="primary" onClick={onClick}>
+          向上翻滚
+        </Button>
       </View>
     </View>
   )
@@ -45,41 +48,37 @@ function StopOrderRollingText() {
   const ref = useRef<RollingTextRef>()
 
   const onClick = () => {
-    ref.current?.start();
+    ref.current?.start()
   }
 
   return (
     <View>
       <RollingText ref={ref} targetNum={54321} autoStart={false} stopOrder="rtl" />
       <View className="rolling-text-btn">
-        <Button color="primary" onClick={onClick}>从个位停止</Button>
+        <Button color="primary" onClick={onClick}>
+          从个位停止
+        </Button>
       </View>
     </View>
   )
 }
 
-const textList = [
-  "aaaaa",
-  "bbbbb",
-  "ccccc",
-  "ddddd",
-  "eeeee",
-  "fffff",
-  "ggggg",
-]
+const textList = ["aaaaa", "bbbbb", "ccccc", "ddddd", "eeeee", "fffff", "ggggg"]
 
 function TextListRollingText() {
   const ref = useRef<RollingTextRef>()
 
   const onClick = () => {
-    ref.current?.start();
+    ref.current?.start()
   }
 
   return (
     <View>
       <RollingText ref={ref} textList={textList} duration={1} autoStart={false} />
       <View className="rolling-text-btn">
-        <Button color="primary" onClick={onClick}>开始</Button>
+        <Button color="primary" onClick={onClick}>
+          开始
+        </Button>
       </View>
     </View>
   )
@@ -89,14 +88,23 @@ function CustomerRollingText() {
   const ref = useRef<RollingTextRef>()
 
   const onClick = () => {
-    ref.current?.start();
+    ref.current?.start()
   }
 
   return (
     <View>
-      <RollingText ref={ref} className="my-rolling-text" height={54} startNum={12345} targetNum={54321} autoStart={false} />
+      <RollingText
+        ref={ref}
+        className="my-rolling-text"
+        height={54}
+        startNum={12345}
+        targetNum={54321}
+        autoStart={false}
+      />
       <View className="rolling-text-btn">
-        <Button color="primary" onClick={onClick}>开始</Button>
+        <Button color="primary" onClick={onClick}>
+          开始
+        </Button>
       </View>
     </View>
   )
@@ -106,19 +114,30 @@ function HandRollingText() {
   const ref = useRef<RollingTextRef>()
 
   const start = () => {
-    ref.current?.start();
+    ref.current?.start()
   }
 
   const reset = () => {
-    ref.current?.reset();
+    ref.current?.reset()
   }
 
   return (
     <View>
-      <RollingText ref={ref} className="my-rolling-text" height={54} startNum={0} targetNum={54321} autoStart={false} />
+      <RollingText
+        ref={ref}
+        className="my-rolling-text"
+        height={54}
+        startNum={0}
+        targetNum={54321}
+        autoStart={false}
+      />
       <View className="rolling-text-btn">
-        <Button color="primary" onClick={start}>开始</Button>
-        <Button color="primary" className="rolling-text-right" onClick={reset}>重置</Button>
+        <Button color="primary" onClick={start}>
+          开始
+        </Button>
+        <Button color="primary" className="rolling-text-right" onClick={reset}>
+          重置
+        </Button>
       </View>
     </View>
   )

@@ -1,6 +1,6 @@
 import { ConfigProvider, type ConfigProviderTheme } from "@taroify/core"
 import { View } from "@tarojs/components"
-import { ReactNode, useEffect, useState } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import { framedWrapper, listeningThemeChanges, type ThemeMode } from "./utils/framed-router"
 import "./app.scss"
 import "./emulator"

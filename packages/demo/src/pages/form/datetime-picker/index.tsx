@@ -1,5 +1,4 @@
 import { DatetimePicker } from "@taroify/core"
-// biome-ignore lint/correctness/noUnusedImports: the classic JSX runtime requires React in scope
 import * as React from "react"
 import { useState } from "react"
 import Block from "../../../components/block"
@@ -194,13 +193,13 @@ function DatePickerWithFields() {
       max={maxDate}
       formatter={(type, val) => {
         if (type === "year") {
-          return val + "年"
+          return `${val}年`
         }
         if (type === "month") {
-          return val + "月"
+          return `${val}月`
         }
         if (type === "day") {
-          return val + "日"
+          return `${val}日`
         }
         return val
       }}

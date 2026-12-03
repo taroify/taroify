@@ -24,7 +24,13 @@ function CustomCircle({ percent }: PercentProps) {
       <Circle strokeLinecap="square" percent={percent} strokeWidth={60}>
         宽度定制 top
       </Circle>
-      <Circle strokeLinecap="butt" startPosition="bottom" percent={percent} color="#ee0a24" layerColor="#ebedf0">
+      <Circle
+        strokeLinecap="butt"
+        startPosition="bottom"
+        percent={percent}
+        color="#ee0a24"
+        layerColor="#ebedf0"
+      >
         颜色定制 bottom
       </Circle>
       <Circle

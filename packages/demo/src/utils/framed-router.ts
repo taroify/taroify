@@ -73,6 +73,6 @@ export function listeningThemeChanges(onThemeChange: (themeMode: ThemeMode) => v
 
 export function framedWrapper() {
   /* eslint-disable no-restricted-globals */
-  return process.env.TARO_ENV === "h5" && parent != window
+  return process.env.TARO_ENV === "h5" && parent !== window
   /* eslint-enable no-restricted-globals */
 }

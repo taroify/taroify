@@ -1,6 +1,5 @@
 import { Cell, Transition } from "@taroify/core"
 import { TransitionName } from "@taroify/core/transition"
-import ArrowRight from "@taroify/icons/ArrowRight"
 import { View } from "@tarojs/components"
 import classNames from "classnames"
 import { useState } from "react"
@@ -31,12 +30,7 @@ export default function TransitionDemo() {
         <View className={classNames("taroify-hairline--top", "hairline-line")} />
       </Block>
       <Block variant="card" title="动画">
-        <Cell
-          clickable
-          title="Fade"
-          isLink
-          onClick={() => toggleTransition(TransitionName.Fade)}
-        />
+        <Cell clickable title="Fade" isLink onClick={() => toggleTransition(TransitionName.Fade)} />
         <Cell
           clickable
           title="Slide Up"

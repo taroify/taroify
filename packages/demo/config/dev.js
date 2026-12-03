@@ -1,6 +1,4 @@
-// eslint-disable-next-line import/no-commonjs
-const TerserPlugin = require("terser-webpack-plugin")
-
+// const TerserPlugin = require("terser-webpack-plugin")
 module.exports = {
   env: {
     // eslint-disable-next-line

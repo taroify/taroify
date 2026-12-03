@@ -1,5 +1,4 @@
 import { Cell, Image, ShareSheet } from "@taroify/core"
-import { ArrowRight } from "@taroify/icons"
 import { useState } from "react"
 import Block from "../../../components/block"
 import Page from "../../../components/page"
@@ -9,12 +8,7 @@ function BasicShareSheet() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Cell
-        clickable
-        title="显示分享面板"
-        isLink
-        onClick={() => setOpen(true)}
-      />
+      <Cell clickable title="显示分享面板" isLink onClick={() => setOpen(true)} />
       <ShareSheet
         open={open}
         onSelect={() => setOpen(false)}
@@ -41,12 +35,7 @@ function MultilineShareSheet() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Cell
-        clickable
-        title="显示分享面板"
-        isLink
-        onClick={() => setOpen(true)}
-      />
+      <Cell clickable title="显示分享面板" isLink onClick={() => setOpen(true)} />
       <ShareSheet open={open} onSelect={() => setOpen(false)} onClose={setOpen}>
         <ShareSheet.Header title="立即分享给好友" />
         <ShareSheet.Options>
@@ -71,12 +60,7 @@ function CustomShareSheet() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Cell
-        clickable
-        title="显示分享面板"
-        isLink
-        onClick={() => setOpen(true)}
-      />
+      <Cell clickable title="显示分享面板" isLink onClick={() => setOpen(true)} />
       <ShareSheet open={open} onSelect={() => setOpen(false)} onClose={setOpen}>
         <ShareSheet.Options>
           <ShareSheet.Option
@@ -102,12 +86,7 @@ function ShareSheetWithDescription() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Cell
-        clickable
-        title="显示分享面板"
-        isLink
-        onClick={() => setOpen(true)}
-      />
+      <Cell clickable title="显示分享面板" isLink onClick={() => setOpen(true)} />
       <ShareSheet open={open} onSelect={() => setOpen(false)} onClose={setOpen}>
         <ShareSheet.Header title="立即分享给好友">描述信息</ShareSheet.Header>
         <ShareSheet.Options>

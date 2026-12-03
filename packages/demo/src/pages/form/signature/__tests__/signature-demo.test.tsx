@@ -4,13 +4,25 @@ import * as React from "react"
 import SignatureDemo from ".."
 
 jest.mock("@taroify/core", () => ({ Signature: jest.fn(() => null) }))
-jest.mock("../../../../components/block", () => ({ children }) => children)
-jest.mock("../../../../components/page", () => ({ children }) => children)
+jest.mock(
+  "../../../../components/block",
+  () =>
+    ({ children }) =>
+      children,
+)
+jest.mock(
+  "../../../../components/page",
+  () =>
+    ({ children }) =>
+      children,
+)
 jest.mock("../index.scss", () => ({}))
 
 it("previews a submitted signature and removes the preview on clear", () => {
   const { container } = render(<SignatureDemo />)
-  const props = jest.mocked(Signature).mock.calls.map(([props]) => props as SignatureProps)
+  const props = jest
+    .mocked(Signature)
+    .mock.calls.map(([signatureProps]) => signatureProps as SignatureProps)
   expect(props).toEqual([
     expect.objectContaining({ showToolbar: true }),
     { penColor: "#ff0000" },

@@ -1,11 +1,10 @@
 import { Badge, Flex, Notify, Tabs } from "@taroify/core"
 import { inBrowser } from "@taroify/core/utils/base"
-import * as icons from "@taroify/icons"
 import { CartOutlined, ChatOutlined, FireOutlined, Icon } from "@taroify/icons"
 import names from "@taroify/icons/van/names"
 import { View } from "@tarojs/components"
 import * as _ from "lodash"
-import { createElement, useState } from "react"
+import { useState } from "react"
 import Block from "../../../components/block"
 import Page from "../../../components/page"
 import "./index.scss"
@@ -38,9 +37,7 @@ function copyToClipboard(str: string) {
 }
 
 function convertIconComponentName(name: string) {
-  const isOutline = _.endsWith(name, "-o")
-  name = isOutline ? name.substring(0, _.size(name) - 2) + "-outlined" : name
-  return _.upperFirst(_.camelCase(name))
+  return _.upperFirst(_.camelCase(name.replace(/-o$/, "-outlined")))
 }
 
 interface VanIconProps {
@@ -54,10 +51,7 @@ function VanIcon(props: VanIconProps) {
   const iconName = convertIconComponentName(name)
   return (
     <Flex.Item span={6} onClick={() => onClick?.(iconName)}>
-      {
-        // @ts-ignore
-        createElement(icons[iconName])
-      }
+      <Icon name={name} />
       <View className="icon-name">{iconName}</View>
     </Flex.Item>
   )
@@ -94,7 +88,9 @@ export default function IconDemo() {
               <Flex.Item span={6}>
                 <ChatOutlined />
               </Flex.Item>
-              <Flex.Item span={6}>{createElement(icons.ChatOutlined)}</Flex.Item>
+              <Flex.Item span={6}>
+                <Icon name="chat-o" />
+              </Flex.Item>
             </Flex>
           </Block>
           <Block title="徽标提示">

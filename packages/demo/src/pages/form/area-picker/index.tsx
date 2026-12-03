@@ -1,5 +1,5 @@
 import { AreaPicker, Toast } from "@taroify/core"
-import { PickerOptionObject } from "@taroify/core/picker"
+import type { PickerOptionObject } from "@taroify/core/picker"
 import { areaList } from "@vant/area-data"
 import * as _ from "lodash"
 import Block from "../../../components/block"
@@ -16,12 +16,22 @@ function BasicAreaPicker() {
 }
 
 function AreaPickerWithValue() {
-  return <AreaPicker defaultValue={["330000", "330300", "330305"]} onConfirm={(_values_, options) => toastOptions(options)} areaList={areaList} />
+  return (
+    <AreaPicker
+      defaultValue={["330000", "330300", "330305"]}
+      onConfirm={(_values_, options) => toastOptions(options)}
+      areaList={areaList}
+    />
+  )
 }
 
 function AreaPickerWithColumns() {
   return (
-    <AreaPicker depth={2} onConfirm={(_values_, options) => toastOptions(options)} areaList={areaList} />
+    <AreaPicker
+      depth={2}
+      onConfirm={(_values_, options) => toastOptions(options)}
+      areaList={areaList}
+    />
   )
 }
 
@@ -37,7 +47,6 @@ function ManualAreaPicker() {
     </AreaPicker>
   )
 }
-
 
 export default function AreaPickerDemo() {
   return (

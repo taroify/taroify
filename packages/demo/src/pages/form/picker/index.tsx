@@ -8,13 +8,16 @@ import Page from "../../../components/page"
 import "./index.scss"
 
 function BasicPicker() {
-  const columns = useMemo(() => [
-    { label2: "杭州", value: "Hangzhou" },
-    { label2: "宁波", value: "Ningbo" },
-    { label2: "温州", value: "Wenzhou" },
-    { label2: "绍兴", value: "Shaoxing" },
-    { label2: "湖州", value: "Huzhou" }
-  ], [])
+  const columns = useMemo(
+    () => [
+      { label2: "杭州", value: "Hangzhou" },
+      { label2: "宁波", value: "Ningbo" },
+      { label2: "温州", value: "Wenzhou" },
+      { label2: "绍兴", value: "Shaoxing" },
+      { label2: "湖州", value: "Huzhou" },
+    ],
+    [],
+  )
 
   return (
     <>
@@ -25,20 +28,22 @@ function BasicPicker() {
         columnsFieldNames={{ label: "label2" }}
         onChange={(value) => Toast.open(`当前值：${value}`)}
         onConfirm={(value) => Toast.open(`当前值：${value}`)}
-      >
-      </Picker>
+      ></Picker>
     </>
   )
 }
 
 function DefaultPicker() {
-  const columns = useMemo(() => [
-    { label: "杭州", value: "Hangzhou" },
-    { label: "宁波", value: "Ningbo" },
-    { label: "温州", value: "Wenzhou" },
-    { label: "绍兴", value: "Shaoxing" },
-    { label: "湖州", value: "Huzhou" }
-  ], [])
+  const columns = useMemo(
+    () => [
+      { label: "杭州", value: "Hangzhou" },
+      { label: "宁波", value: "Ningbo" },
+      { label: "温州", value: "Wenzhou" },
+      { label: "绍兴", value: "Shaoxing" },
+      { label: "湖州", value: "Huzhou" },
+    ],
+    [],
+  )
   return (
     <>
       <Toast id="toast" />
@@ -48,27 +53,29 @@ function DefaultPicker() {
         columns={columns}
         onChange={(value) => Toast.open(`当前值：${value}`)}
         onConfirm={(value) => Toast.open(`当前值：${value}`)}
-      >
-      </Picker>
+      ></Picker>
     </>
   )
 }
 
 function PickerWithMultiColumns() {
-  const columns = useMemo(() => [
-    [
-      { label: "周一", value: "Monday" },
-      { label: "周二", value: "Tuesday" },
-      { label: "周三", value: "Wednesday" },
-      { label: "周四", value: "Thursday" },
-      { label: "周五", value: "Friday" }
+  const columns = useMemo(
+    () => [
+      [
+        { label: "周一", value: "Monday" },
+        { label: "周二", value: "Tuesday" },
+        { label: "周三", value: "Wednesday" },
+        { label: "周四", value: "Thursday" },
+        { label: "周五", value: "Friday" },
+      ],
+      [
+        { label: "上午", value: "morning" },
+        { label: "下午", value: "afternoon" },
+        { label: "晚上", value: "evening" },
+      ],
     ],
-    [
-      { label: "上午", value: "morning" },
-      { label: "下午", value: "afternoon"},
-      { label: "晚上", value: "evening"}
-    ]
-  ], [])
+    [],
+  )
   return (
     <>
       <Toast id="toast" />
@@ -78,38 +85,42 @@ function PickerWithMultiColumns() {
         columns={columns}
         onChange={(value) => Toast.open(`当前值：${value}`)}
         onConfirm={(value) => Toast.open(`当前值：${value}`)}
-      >
-      </Picker>
+      ></Picker>
     </>
   )
 }
 
 function DisabledPicker() {
-  const columns = useMemo(() => [
-    { label: "杭州", value: "Hangzhou" },
-    { label: "宁波", value: "Ningbo" },
-    { label: "温州", value: "Wenzhou", disabled: true },
-    { label: "绍兴", value: "Shaoxing" },
-    { label: "湖州", value: "Huzhou" }
-  ], [])
+  const columns = useMemo(
+    () => [
+      { label: "杭州", value: "Hangzhou" },
+      { label: "宁波", value: "Ningbo" },
+      { label: "温州", value: "Wenzhou", disabled: true },
+      { label: "绍兴", value: "Shaoxing" },
+      { label: "湖州", value: "Huzhou" },
+    ],
+    [],
+  )
   return (
     <Picker
       columns={columns}
       onChange={(value) => Toast.open(`当前值：${value}`)}
       onConfirm={(value) => Toast.open(`当前值：${value}`)}
-    >
-    </Picker>
+    ></Picker>
   )
 }
 
 function LoadingPicker() {
-  const columns = useMemo(() => [
-    { label: "杭州", value: "Hangzhou" },
-    { label: "宁波", value: "Ningbo" },
-    { label: "温州", value: "Wenzhou" },
-    { label: "绍兴", value: "Shaoxing" },
-    { label: "湖州", value: "Huzhou" }
-  ], [])
+  const columns = useMemo(
+    () => [
+      { label: "杭州", value: "Hangzhou" },
+      { label: "宁波", value: "Ningbo" },
+      { label: "温州", value: "Wenzhou" },
+      { label: "绍兴", value: "Shaoxing" },
+      { label: "湖州", value: "Huzhou" },
+    ],
+    [],
+  )
 
   return (
     <>
@@ -120,8 +131,7 @@ function LoadingPicker() {
         columns={columns}
         onChange={(value) => Toast.open(`当前值：${value}`)}
         onConfirm={(value) => Toast.open(`当前值：${value}`)}
-      >
-      </Picker>
+      ></Picker>
     </>
   )
 }
@@ -159,9 +169,7 @@ function PickerWithContent() {
       columns={columns}
       swipeDuration={800}
       columnsTop={<View className="picker-demo__columns-title">请选择城市</View>}
-      columnsBottom={
-        <View className="picker-demo__columns-hint">点击选项也可以完成选择</View>
-      }
+      columnsBottom={<View className="picker-demo__columns-hint">点击选项也可以完成选择</View>}
       onClickOption={({ currentOption }) => Toast.open(`点击了：${currentOption.label}`)}
     />
   )
@@ -170,13 +178,16 @@ function PickerWithContent() {
 function PickerPopup() {
   const [value, setValue] = useState("")
   const [openPicker, setOpenPicker] = useState(false)
-  const columns = useMemo(() => [
-    { label: "杭州", value: "Hangzhou" },
-    { label: "宁波", value: "Ningbo" },
-    { label: "温州", value: "Wenzhou" },
-    { label: "绍兴", value: "Shaoxing" },
-    { label: "湖州", value: "Huzhou" }
-  ], [])
+  const columns = useMemo(
+    () => [
+      { label: "杭州", value: "Hangzhou" },
+      { label: "宁波", value: "Ningbo" },
+      { label: "温州", value: "Wenzhou" },
+      { label: "绍兴", value: "Shaoxing" },
+      { label: "湖州", value: "Huzhou" },
+    ],
+    [],
+  )
   return (
     <>
       <Field label="城市" isLink onClick={() => setOpenPicker(true)}>
@@ -194,8 +205,7 @@ function PickerPopup() {
             setValue(String(values[0] ?? ""))
             setOpenPicker(false)
           }}
-        >
-        </Picker>
+        ></Picker>
       </Popup>
     </>
   )

@@ -35,7 +35,9 @@ function LoadingSkeleton() {
             <View className="demo-title">关于 Taroify</View>
             <View className="demo-content">
               <View>Taroify 是移动端组件库 Vant 的 Taro React 版本。</View>
-              <View>两者基于相同的视觉规范，提供近似一致的 API 接口，助力开发者快速搭建小程序应用。</View>
+              <View>
+                两者基于相同的视觉规范，提供近似一致的 API 接口，助力开发者快速搭建小程序应用。
+              </View>
             </View>
           </View>
         </Flex>
@@ -51,9 +53,7 @@ function CustomSkeleton() {
         template={
           <View style={{ display: "flex", width: "100%" }}>
             <Skeleton.Image />
-            <View
-              style={{ flex: 1, marginLeft: 16 }}
-            >
+            <View style={{ flex: 1, marginLeft: 16 }}>
               <Skeleton.Paragraph rowWidth="60%" />
               <Skeleton.Paragraph />
               <Skeleton.Paragraph />

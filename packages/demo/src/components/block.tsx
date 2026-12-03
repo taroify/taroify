@@ -1,6 +1,6 @@
 import { View } from "@tarojs/components"
 import classNames from "classnames"
-import { ReactNode } from "react"
+import type { ReactNode } from "react"
 import { demoPrefixClassname } from "../styles/prefix"
 import "./block.scss"
 

@@ -13,10 +13,22 @@
   border-radius: $switch-node-size;
   transition: background-color $switch-transition-duration;
 
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
   &__node {
     position: absolute;
     top: 2px * $hd;
     left: 2px * $hd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: $switch-node-width;
     height: $switch-node-height;
     // https://github.com/youzan/vant/issues/9839

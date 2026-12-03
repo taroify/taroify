@@ -1,6 +1,6 @@
 import { Button, Cell, DropdownMenu, Switch } from "@taroify/core"
 import { View, PageMeta } from "@tarojs/components"
-import { Key, useCallback, useState } from "react"
+import { type CSSProperties, type Key, useCallback, useState } from "react"
 import Block from "../../../components/block"
 import Page from "../../../components/page"
 
@@ -12,7 +12,7 @@ function BasicDropdownMenu() {
       { title: "默认排序", value: 0 },
       { title: "好评排序", value: 1 },
       { title: "销量排序", value: 2 },
-    ].concat(Array.from({ length: 20 }, (_, i) => ({ title: "选项" + i, value: 3 + i }))),
+    ].concat(Array.from({ length: 20 }, (_, i) => ({ title: `选项${i}`, value: 3 + i }))),
   )
   const [opened, setOpened] = useState(false)
   const getScrollHeight = useCallback((len) => {
@@ -22,17 +22,23 @@ function BasicDropdownMenu() {
     <>
       <PageMeta pageStyle={opened ? "overflow: hidden;" : ""} />
       <DropdownMenu>
-        {/* @ts-ignore */}
         <DropdownMenu.Item
-          style={{ "--dropdown-menu-item-content-max-height": getScrollHeight(23) + "px" }}
+          style={
+            {
+              "--dropdown-menu-item-content-max-height": `${getScrollHeight(23)}px`,
+            } as CSSProperties
+          }
           options={options}
           lock
           onOpen={() => setOpened(true)}
           onClose={() => setOpened(false)}
         />
-        {/* @ts-ignore */}
         <DropdownMenu.Item
-          style={{ "--dropdown-menu-item-content-max-height": getScrollHeight(4) + "px" }}
+          style={
+            {
+              "--dropdown-menu-item-content-max-height": `${getScrollHeight(4)}px`,
+            } as CSSProperties
+          }
           lock
           onOpen={() => setOpened(true)}
           onClose={() => setOpened(false)}

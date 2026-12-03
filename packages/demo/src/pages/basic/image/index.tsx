@@ -29,13 +29,7 @@ export default function ImageDemo() {
         <Flex wrap="wrap" gutter={20}>
           {modes.map((mode) => (
             <Flex.Item span={8} key={mode}>
-              <Image
-                width={200}
-                height={200}
-                mode={mode}
-                src={imageUrl}
-                shape="circle"
-              />
+              <Image width={200} height={200} mode={mode} src={imageUrl} shape="circle" />
               <Text className="text">{mode}</Text>
             </Flex.Item>
           ))}
@@ -44,13 +38,7 @@ export default function ImageDemo() {
       <Block title="圆角图片">
         <Flex wrap="wrap" gutter={20}>
           <Flex.Item span={8}>
-            <Image
-              width={200}
-              height={200}
-              mode="aspectFill"
-              src={imageUrl}
-              shape="rounded"
-            />
+            <Image width={200} height={200} mode="aspectFill" src={imageUrl} shape="rounded" />
             <Text className="text">默认圆角</Text>
           </Flex.Item>
           <Flex.Item span={8}>
