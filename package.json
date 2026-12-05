@@ -3,7 +3,7 @@
   "version": "1.0.3",
   "license": "MIT",
   "private": true,
-  "packageManager": "pnpm@10.34.5",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=22.22.2"
   },
