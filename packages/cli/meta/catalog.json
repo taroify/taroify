@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "libraryVersion": "1.0.6",
+  "libraryVersion": "1.1.0",
   "statistics": {
     "entries": 74,
     "components": 72,
@@ -504,7 +504,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -1067,7 +1067,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -1567,7 +1567,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -1626,7 +1626,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/icons",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -1760,7 +1760,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -2089,7 +2089,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -2220,7 +2220,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -2726,7 +2726,7 @@
       ],
       "kind": "guide",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -2758,7 +2758,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -3164,7 +3164,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -3374,7 +3374,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -3440,7 +3440,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "basic",
         "name": "基础组件"
@@ -3520,7 +3520,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -3975,7 +3975,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -4719,7 +4719,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -5231,7 +5231,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -5490,7 +5490,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -6049,7 +6049,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -6297,7 +6297,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -6508,7 +6508,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -6663,7 +6663,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -7207,7 +7207,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -7416,7 +7416,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -7613,7 +7613,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -7963,7 +7963,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -8267,7 +8267,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -8745,7 +8745,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -9071,7 +9071,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -9353,7 +9353,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -9857,7 +9857,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -10201,7 +10201,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "form",
         "name": "表单组件"
@@ -10700,7 +10700,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -11143,7 +11143,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -11675,7 +11675,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -12000,7 +12000,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -12218,7 +12218,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -12385,7 +12385,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -12744,7 +12744,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -12909,7 +12909,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -13171,7 +13171,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -13322,7 +13322,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -13501,7 +13501,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -13863,7 +13863,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "action",
         "name": "反馈组件"
@@ -13994,7 +13994,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -14289,7 +14289,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -14490,7 +14490,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -14716,7 +14716,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -14957,7 +14957,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -15252,7 +15252,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -15435,7 +15435,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -15624,7 +15624,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -15860,7 +15860,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -16087,7 +16087,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -16265,7 +16265,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -16478,7 +16478,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -16784,7 +16784,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -17008,7 +17008,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -17131,7 +17131,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -17380,7 +17380,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -17708,7 +17708,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -17894,7 +17894,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -18191,7 +18191,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "display",
         "name": "展示组件"
@@ -18358,7 +18358,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -18596,7 +18596,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -18874,7 +18874,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -19099,7 +19099,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -19302,7 +19302,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -19552,7 +19552,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -19954,7 +19954,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -20191,7 +20191,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -20401,7 +20401,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -20573,7 +20573,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/core",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "navigation",
         "name": "导航组件"
@@ -20761,7 +20761,7 @@
       ],
       "kind": "component",
       "packageName": "@taroify/commerce",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "commerce",
         "name": "电商组件"
@@ -21034,7 +21034,7 @@
       ],
       "kind": "hook",
       "packageName": "@taroify/hooks",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "category": {
         "id": "hooks",
         "name": "Hooks"
