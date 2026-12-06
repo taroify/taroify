@@ -1,6 +1,6 @@
 {
   "name": "@taroify/babel-preset",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "private": true,
   "dependencies": {
     "@babel/cli": "^7.15.0",
