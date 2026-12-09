@@ -2,6 +2,14 @@
   "name": "@taroify/commerce",
   "version": "1.1.0",
   "license": "MIT",
+  "main": "index.js",
+  "module": "index.js",
+  "types": "index.d.ts",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss",
+    "**/style/**"
+  ],
   "keywords": [
     "ui",
     "taro",

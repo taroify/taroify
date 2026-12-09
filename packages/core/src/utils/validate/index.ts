@@ -1,4 +1,3 @@
-import * as _ from "lodash"
 import {
   isValidElement,
   type JSXElementConstructor,
@@ -6,16 +5,39 @@ import {
   type ReactNode,
 } from "react"
 
+export function isPlainObject(val: unknown): val is Record<PropertyKey, any> {
+  if (val === null || typeof val !== "object") {
+    return false
+  }
+  if (Object.prototype.toString.call(val) !== "[object Object]") {
+    return false
+  }
+  const proto = Object.getPrototypeOf(val)
+  if (proto === null) {
+    return true
+  }
+  let baseProto = proto
+  while (Object.getPrototypeOf(baseProto) !== null) {
+    baseProto = Object.getPrototypeOf(baseProto)
+  }
+  return proto === baseProto
+}
+
 export function isNoneElement(node: ReactNode) {
-  return _.isUndefined(node) || _.isNull(node)
+  return node === undefined || node === null
 }
 
 export function isTextElement(node: ReactNode) {
-  return _.isNumber(node) || _.isString(node)
+  return typeof node === "number" || typeof node === "string"
 }
 
 export function isObjectElement(node?: ReactNode) {
-  return !isValidElement(node) && _.isObject(node) && !_.isArray(node)
+  return (
+    !isValidElement(node) &&
+    node !== null &&
+    (typeof node === "object" || typeof node === "function") &&
+    !Array.isArray(node)
+  )
 }
 
 export function isElementOf(node?: ReactNode, type?: JSXElementConstructor<any>) {
@@ -25,13 +47,17 @@ export function isElementOf(node?: ReactNode, type?: JSXElementConstructor<any>)
       return true
     }
 
-    const displayName = _.get(element.type, "displayName")
-    if (
-      _.isFunction(element.type) &&
-      !_.isEmpty(displayName) &&
-      _.endsWith(displayName, _.get(type, "displayName"))
-    ) {
-      return true
+    if (typeof element.type === "function") {
+      const displayName = (element.type as { displayName?: unknown }).displayName
+      const targetDisplayName = (type as { displayName?: unknown } | undefined)?.displayName
+      if (
+        typeof displayName === "string" &&
+        displayName.length > 0 &&
+        typeof targetDisplayName === "string" &&
+        displayName.endsWith(targetDisplayName)
+      ) {
+        return true
+      }
     }
   }
   return false
