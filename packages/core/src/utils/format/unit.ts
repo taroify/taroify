@@ -1,5 +1,4 @@
 import { getWindowInfo } from "@tarojs/taro"
-import * as _ from "lodash"
 import type { CSSProperties } from "react"
 
 export function addUnit(value?: string | number): string {
@@ -15,7 +14,7 @@ export function addUnitPx(value?: string | number): string {
 }
 
 export function getSizeStyle(originSize?: string | number): CSSProperties | undefined {
-  if (_.isNumber(originSize) || _.isString(originSize)) {
+  if (typeof originSize === "number" || typeof originSize === "string") {
     const size = addUnitPx(originSize)
     return {
       width: size,
