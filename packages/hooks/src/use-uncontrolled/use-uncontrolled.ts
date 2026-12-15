@@ -1,4 +1,3 @@
-import * as _ from "lodash"
 import { useCallback, useMemo, useRef } from "react"
 import useForceUpdate from "../use-force-update"
 import useToRef from "../use-to-ref"
@@ -20,26 +19,25 @@ export default function useUncontrolled<S>(options: UseUncontrolledOptions<S> = 
     stateRef.current = valueRef.current
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   const setValue = useCallback(
     (newValue: S, emitChange?: (aValue: S) => void) => {
       // When state was changed,
       // does set value and trigger onChange event
       const changed = stateRef.current !== newValue
       if (changed) {
-        if (_.isUndefined(valueRef.current)) {
+        if (valueRef.current === undefined) {
           stateRef.current = newValue
           forceUpdate()
         }
         ;(emitChange ?? onChange)?.(newValue)
       }
     },
-    [onChange],
+    [forceUpdate, onChange, valueRef],
   )
 
   const getValue = useCallback(() => stateRef.current as S, [])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Recompute the result when the current value changes.
   return useMemo(
     () => ({
       value: stateRef.current,

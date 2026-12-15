@@ -1,5 +1,4 @@
 import classNames from "classnames"
-import * as _ from "lodash"
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react"
 import { ICON_TYPE, type IconProps } from "../shared"
 
@@ -8,8 +7,10 @@ export function isIconElement(node?: ReactNode): boolean {
   if (!isValidElement(node)) {
     return false
   }
-  const element = node as ReactElement
-  return _.hasIn(element.type, ICON_TYPE)
+  const { type } = node as ReactElement
+  return (
+    (typeof type === "function" || (typeof type === "object" && type !== null)) && ICON_TYPE in type
+  )
 }
 
 export function cloneIconElement(node: ReactNode, props: IconProps): ReactNode {

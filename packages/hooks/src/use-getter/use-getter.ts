@@ -1,10 +1,9 @@
-import * as _ from "lodash"
 import { useMemo } from "react"
 
 export default function useGetter<T>(state?: T | (() => T)) {
   return useMemo(() => {
-    if (_.isFunction(state)) {
-      return state
+    if (typeof state === "function") {
+      return state as () => T
     }
     return () => state
   }, [state])

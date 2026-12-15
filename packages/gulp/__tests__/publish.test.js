@@ -113,4 +113,36 @@ describe("gulp publish", () => {
     expect(pipe).toHaveBeenCalledWith("destination")
     expect(result).toBe("stream")
   })
+
+  it("preserves tree-shaking entry and sideEffects fields in library publish manifests", () => {
+    const actualFs = jest.requireActual("node:fs")
+    const path = jest.requireActual("node:path")
+
+    fs.readFileSync.mockImplementation((file, encoding) => actualFs.readFileSync(file, encoding))
+
+    const expectedSideEffects = {
+      core: [
+        "**/*.css",
+        "**/*.scss",
+        "**/style/**",
+        "**/form/control/index.*",
+        "**/form/control/form-control-handlers.*",
+        "**/utils/lodash-polyfill.*",
+      ],
+      icons: ["**/*.css", "**/*.scss", "**/style/**"],
+      hooks: false,
+      commerce: ["**/*.css", "**/*.scss", "**/style/**"],
+    }
+
+    for (const [pkgName, sideEffects] of Object.entries(expectedSideEffects)) {
+      const manifestPath = path.resolve(__dirname, `../../${pkgName}/package.json`)
+      const sourceManifest = JSON.parse(actualFs.readFileSync(manifestPath, "utf8"))
+      const publishManifest = publish.createPublishPackageJson(sourceManifest)
+
+      expect(publishManifest.main).toBe("index.js")
+      expect(publishManifest.module).toBe("index.js")
+      expect(publishManifest.types).toBe("index.d.ts")
+      expect(publishManifest.sideEffects).toEqual(sideEffects)
+    }
+  })
 })

@@ -1,5 +1,4 @@
 import type { ViewProps } from "@tarojs/components/types/View"
-import * as _ from "lodash"
 import type { ReactNode } from "react"
 
 export interface CascaderOption extends Omit<ViewProps, "children"> {
@@ -9,11 +8,20 @@ export interface CascaderOption extends Omit<ViewProps, "children"> {
   children?: CascaderOption[]
 }
 
+// Both cascader APIs use an empty array for each missing column.
+export function padColumns(columns: (CascaderOption | CascaderOption[])[], depth: number) {
+  if (Number.isFinite(depth)) {
+    while (columns.length < depth) {
+      columns.push([])
+    }
+  }
+}
+
 export function findCascadeOption(
   options: CascaderOption[],
   value: any,
   defaultFirst = false,
 ): CascaderOption | undefined {
-  const option = _.find(options, (option) => option.value === value)
-  return _.isUndefined(option) && defaultFirst ? _.first(options) : option
+  const option = options.find((option) => option.value === value)
+  return option === undefined && defaultFirst ? options[0] : option
 }

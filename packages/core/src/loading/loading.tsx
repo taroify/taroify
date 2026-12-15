@@ -1,13 +1,12 @@
 import { View } from "@tarojs/components"
 import type { ViewProps } from "@tarojs/components/types/View"
 import classNames from "classnames"
-import * as _ from "lodash"
 import * as React from "react"
 import { type ReactNode, useMemo } from "react"
 import { prefixClassname } from "../styles"
 import { addUnitPx } from "../utils/format/unit"
 
-const SpinIcon = _.range(0, 12).map((key) => (
+const SpinIcon = Array.from({ length: 12 }, (_, key) => (
   <View key={key} className={prefixClassname("loading__spinner__item")} />
 ))
 

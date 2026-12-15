@@ -1,7 +1,6 @@
 import { cloneIconElement, isIconElement } from "@taroify/icons/utils"
 import { type ButtonProps as TaroButtonProps, View } from "@tarojs/components"
 import classNames from "classnames"
-import * as _ from "lodash"
 import * as React from "react"
 import {
   cloneElement,
@@ -15,7 +14,7 @@ import ButtonBase from "../button-base"
 import Loading, { type LoadingProps } from "../loading"
 import { prefixClassname } from "../styles"
 import Children from "../utils/children"
-import { isElementOf, isObjectElement } from "../utils/validate"
+import { isElementOf, isObjectElement, isPlainObject } from "../utils/validate"
 import ButtonContent from "./button-content"
 import ButtonGroupContext from "./button-group.context"
 import ButtonContext from "./button.context"
@@ -42,7 +41,7 @@ function useButtonLoading(loading?: boolean | LoadingProps | ReactElement): Butt
       prefixClassname("button__loading--right"),
     )
 
-    if (_.isBoolean(loading) && loading) {
+    if (typeof loading === "boolean" && loading) {
       return { active, icon: <Loading className={loadingClassName} /> }
     }
 
@@ -76,7 +75,7 @@ function useButtonLoading(loading?: boolean | LoadingProps | ReactElement): Butt
 }
 
 function renderButtonIcon(icon?: ReactNode, className?: string) {
-  if (icon === undefined || icon === null || _.isBoolean(icon)) {
+  if (icon === undefined || icon === null || typeof icon === "boolean") {
     return null
   }
 
@@ -114,7 +113,7 @@ function useButtonChildren(options: UseButtonChildrenOptions) {
 
   const content = loading.active && loadingText !== undefined ? loadingText : children
   const childrenArray = Children.toArray(content)
-  const lastIndex = _.size(childrenArray) - 1
+  const lastIndex = childrenArray.length - 1
 
   const icon = loading.active
     ? null
@@ -128,7 +127,7 @@ function useButtonChildren(options: UseButtonChildrenOptions) {
       {iconPosition === "left" && icon}
       {
         //
-        _.map(childrenArray, (child, index) => {
+        childrenArray.map((child, index) => {
           if (isIconElement(child) && index === 0) {
             return renderButtonIcon(child, prefixClassname("button__icon--right"))
           }
@@ -153,11 +152,11 @@ function resolveButtonPropertyValue<T>(value1?: T, value2?: T, defaultValue?: T)
 }
 
 function getButtonTextContent(node?: ReactNode): string {
-  if (_.isString(node) || _.isNumber(node)) {
+  if (typeof node === "string" || typeof node === "number") {
     return String(node)
   }
-  if (_.isArray(node)) {
-    return _.map(node, getButtonTextContent).join("")
+  if (Array.isArray(node)) {
+    return node.map((child) => getButtonTextContent(child)).join("")
   }
   if (React.isValidElement<{ children?: ReactNode }>(node)) {
     return getButtonTextContent(node.props.children)
@@ -173,7 +172,7 @@ function getButtonStyle(
     return style
   }
 
-  if (_.isString(style)) {
+  if (typeof style === "string") {
     return `--button-custom-color: ${customColor};${style}`
   }
 
@@ -318,7 +317,7 @@ export default function Button(props: ButtonProps) {
 }
 
 export function createButton(children: ReactNode | ButtonProps, props?: ButtonProps) {
-  if (_.isPlainObject(children)) {
+  if (isPlainObject(children)) {
     return <Button {...(children as ButtonProps)} {...props} />
   }
   return <Button children={children as ReactNode} {...props} />
