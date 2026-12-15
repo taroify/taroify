@@ -29,7 +29,6 @@
   },
   "peerDependencies": {
     "@tarojs/taro": ">=3",
-    "lodash": "^4.17.21",
     "react": "^18.2.0"
   },
   "dependencies": {
@@ -41,9 +40,7 @@
     "@tarojs/runtime": "3.6.23",
     "@tarojs/shared": "3.6.23",
     "@tarojs/taro": "3.6.23",
-    "@types/lodash": "^4.14.178",
     "@types/react": "18.2.0",
-    "lodash": "^4.17.21",
     "react": "18.2.0",
     "react-dom": "18.2.0"
   }

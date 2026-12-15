@@ -1,4 +1,3 @@
-import * as _ from "lodash"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import useForceUpdate from "../use-force-update"
 import useToRef from "../use-to-ref"
@@ -13,21 +12,25 @@ const DEFAULT_AREA_DATA: AreaData = {
 }
 
 function defaultFormatter(list?: Record<string, string>): AreaDivision[] {
-  let index = 0
-  return _.map(list, (label, value) => ({ index: index++, value, label, children: label }))
+  return Object.entries(list ?? {}).map(([value, label], index) => ({
+    index,
+    value,
+    label,
+    children: label,
+  }))
 }
 
-function padAreaPrefixToValue(prefix: any) {
-  return _.padEnd(prefix, 6, "0")
+function padAreaPrefixToValue(prefix?: string) {
+  return (prefix ?? "").padEnd(6, "0")
 }
 
 function filterAreaList(list?: Record<string, string>, prefix?: string) {
   const newRecord: Record<string, string> = {}
-  _.forEach(list, (name, code) => {
-    if (_.startsWith(code, prefix)) {
+  for (const [code, name] of Object.entries(list ?? {})) {
+    if (code.startsWith(prefix ?? "")) {
       newRecord[code] = name
     }
-  })
+  }
   return newRecord
 }
 
@@ -36,7 +39,7 @@ function getAreaPrefix(value: any, depth: number) {
 }
 
 function getFirstDivisionPrefix(divisions: AreaDivision[], depth: number) {
-  return getAreaPrefix(_.first(divisions)?.value, depth)
+  return getAreaPrefix(divisions[0]?.value, depth)
 }
 
 function getAreaPrefixDivision(
@@ -45,7 +48,7 @@ function getAreaPrefixDivision(
   values: any[],
   index: number,
 ): AreaDivision {
-  const value = _.get(values, index)
+  const value = values[index]
   const depth = index + 1
   const valuePrefix = getAreaPrefix(value, depth)
 
@@ -62,7 +65,7 @@ function getAreaPrefixDivision(
     }
   }
   const valuePad = padAreaPrefixToValue(prefixes[index])
-  return _.find(divisions, (division) => division.value === valuePad) as AreaDivision
+  return divisions.find((division) => division.value === valuePad) as AreaDivision
 }
 
 interface UseAreaSelectOptions {
@@ -82,15 +85,8 @@ function doAreaSelect(options: UseAreaSelectOptions) {
   const nextValueOptions: AreaDivision[] = []
   const nextValues: string[] = []
 
-  _.forEach(data, (record, index) => {
-    // const divisions = formatter?.(index === 0 ? record : filterAreaList(record, prefixes[index - 1]))
-    // Easy to debug code
-    let divisions: AreaDivision[]
-    if (index === 0) {
-      divisions = formatter?.(record)
-    } else {
-      divisions = formatter?.(filterAreaList(record, prefixes[index - 1]))
-    }
+  for (const [index, record] of data.entries()) {
+    const divisions = formatter(index === 0 ? record : filterAreaList(record, prefixes[index - 1]))
     const division = getAreaPrefixDivision(prefixes, divisions, unverifiedValues, index)
     nextValueOptions[index] = division
     nextValues[index] = division.value
@@ -98,7 +94,7 @@ function doAreaSelect(options: UseAreaSelectOptions) {
       index,
       children: divisions,
     }
-  })
+  }
   return {
     columns,
     values: nextValues,
@@ -121,7 +117,22 @@ function useAreaSelect(options: UseAreaSelectOptions) {
 }
 
 function useAreaValues(value: any | any[]) {
-  return useMemo(() => (_.isArray(value) ? value : [value]), [value])
+  return useMemo(() => (Array.isArray(value) ? value : [value]), [value])
+}
+
+function sameAreaCodes(a: string[], b: string[]) {
+  if (a === b) {
+    return true
+  }
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
+    return false
+  }
+  for (let index = 0; index < a.length; index++) {
+    if (a[index] !== b[index]) {
+      return false
+    }
+  }
+  return true
 }
 
 interface UseAreaOptions {
@@ -158,7 +169,11 @@ export default function useArea(unverifiedValue: any[] = [], options: UseAreaOpt
   )
   //
   useEffect(() => {
-    if (!_.isEqual(valuesRef.current, unverifiedValue)) {
+    // A partial input can resolve to more codes when the first child is selected.
+    if (
+      !sameAreaCodes(unverifiedValueRef.current, unverifiedValue) &&
+      !sameAreaCodes(valuesRef.current, unverifiedValue)
+    ) {
       setValues(unverifiedValue)
     }
   }, [setValues, unverifiedValue, valuesRef])

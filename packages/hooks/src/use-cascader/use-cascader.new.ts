@@ -1,7 +1,7 @@
-import * as _ from "lodash"
 import { useEffect, useMemo } from "react"
 import useToRef from "../use-to-ref"
-import { type CascaderOption, findCascadeOption } from "./use-cascader.shared"
+import { isEqualValue } from "./is-equal-value"
+import { type CascaderOption, findCascadeOption, padColumns } from "./use-cascader.shared"
 
 interface UseCascadeSelectOptions {
   data: CascaderOption[]
@@ -9,23 +9,26 @@ interface UseCascadeSelectOptions {
   depth: number
 }
 
-function doCascadeSelect({ value: values, data: options }: UseCascadeSelectOptions) {
+function doCascadeSelect({
+  value: values,
+  data: options,
+  depth: maxDepth,
+}: UseCascadeSelectOptions) {
   const newValues: any[] = []
-  const newColumns: CascaderOption[] = []
-  newColumns.push({ children: options })
+  const newColumns: CascaderOption[] = [{ children: options }]
 
   let cursorOptions: CascaderOption[] = options
   let depth = 0
 
   for (;;) {
-    const value = _.get(values, depth)
+    const value = values?.[depth]
     const nextOption = findCascadeOption(cursorOptions, value, true)
-    if (_.isUndefined(nextOption)) {
+    if (nextOption === undefined) {
       break
     }
     const { value: newValue, children: nextOptions } = nextOption
     newValues.push(newValue)
-    if (!nextOptions || _.isEmpty(nextOptions)) {
+    if (!nextOptions?.length) {
       break
     }
     newColumns.push(nextOption)
@@ -33,7 +36,8 @@ function doCascadeSelect({ value: values, data: options }: UseCascadeSelectOptio
     depth++
   }
 
-  return [newColumns, newValues]
+  padColumns(newColumns, maxDepth)
+  return [newColumns, newValues] as const
 }
 
 function useCascadeSelect(options: UseCascadeSelectOptions) {
@@ -67,22 +71,14 @@ export default function useCascaderNew({
   data = [],
   onChange,
 }: UseCascaderNewOptions): CascaderObjectNew {
-  maxDepth = _.clamp(maxDepth, 0, maxDepth)
   const onChangeRef = useToRef(onChange)
   const [columns, newValues] = useCascadeSelect({ value: values, depth: maxDepth, data })
 
   useEffect(() => {
-    if (maxDepth !== 0 && maxDepth > _.size(columns)) {
-      // biome-ignore lint/complexity/noForEach: <explanation>
-      _.range(maxDepth - _.size(columns))
-        .map(() => [])
-        .forEach((e) => columns.push(e))
-    }
-
-    if (!_.isEqual(values, newValues)) {
+    if (!isEqualValue(values, newValues)) {
       onChangeRef.current?.(newValues)
     }
-  }, [columns, maxDepth, newValues, onChangeRef, values])
+  }, [newValues, onChangeRef, values])
 
   return {
     columns,

@@ -1,6 +1,5 @@
-import * as _ from "lodash"
 import { useEffect, useState, useRef } from "react"
-import type { CascaderOption } from "./use-cascader.shared"
+import { type CascaderOption, padColumns } from "./use-cascader.shared"
 
 interface CascaderFieldNames {
   label?: string
@@ -36,52 +35,38 @@ export default function useCascaderOld({
   fieldNames = defaultFieldNames,
   refreshKey = 0,
 }: UseCascaderOldOptions): CascaderObjectOld {
-  depth = _.clamp(depth, 0, depth)
   const cacheMapRef = useRef(new Map())
   const [columns, setColumns] = useState<CascaderOption[][]>([])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Invalidate cached options when the data changes.
   useEffect(() => {
     return () => {
       cacheMapRef.current.clear()
     }
   }, [options])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshKey also signals changes to nested options.
   useEffect(() => {
     if (options === undefined) {
       return
     }
 
-    const newColumns: CascaderOption[][] = []
-    newColumns.push(options)
-
-    if (!_.isEmpty(values)) {
-      let cursorOptions: CascaderOption[] = options
-
-      for (const value of values) {
-        if (!cacheMapRef.current.has(value)) {
-          // biome-ignore lint/complexity/noForEach: <explanation>
-          cursorOptions.forEach((item) => {
-            cacheMapRef.current.set(item[fieldNames.value!], item)
-          })
+    const newColumns: CascaderOption[][] = [options]
+    let cursorOptions = options
+    for (const value of values ?? []) {
+      if (!cacheMapRef.current.has(value)) {
+        for (const item of cursorOptions) {
+          cacheMapRef.current.set(item[fieldNames.value!], item)
         }
-        const nextOption = cacheMapRef.current.get(value)
-        if (_.isUndefined(nextOption)) {
-          break
-        }
-        const nextOptions = nextOption[fieldNames.children!]
-        if (!nextOptions || _.isEmpty(nextOptions)) {
-          break
-        }
-        cursorOptions = nextOptions
-        newColumns.push(nextOptions)
       }
+      const nextOptions = cacheMapRef.current.get(value)?.[fieldNames.children!]
+      if (!nextOptions?.length) {
+        break
+      }
+      cursorOptions = nextOptions
+      newColumns.push(nextOptions)
     }
-    if (depth !== 0 && depth > _.size(newColumns)) {
-      // biome-ignore lint/complexity/noForEach: <explanation>
-      _.range(depth - _.size(newColumns)).forEach(() => newColumns.push([]))
-    }
+    padColumns(newColumns, depth)
     setColumns(newColumns)
   }, [depth, options, values, fieldNames, refreshKey])
 
